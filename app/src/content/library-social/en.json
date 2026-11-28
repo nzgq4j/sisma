@@ -13,6 +13,40 @@
       "khaolak": "Khao Lak",
       "bangkok": "Bangkok",
       "bandaaceh": "Banda Aceh"
+    },
+    "lights_title": "Earthquake lights: fact or fiction?",
+    "lights_source": "Sources cited in the article",
+    "lights_events": {
+      "helice": {
+        "when": "373 BCE",
+        "place": "Helice, Greece",
+        "note": "columns of fire (Seneca)"
+      },
+      "sanfrancisco": {
+        "when": "1906",
+        "place": "San Francisco",
+        "note": "streams of light along the ground"
+      },
+      "matsushiro": {
+        "when": "1966",
+        "place": "Matsushiro, Japan",
+        "note": "the first photographs"
+      },
+      "saguenay": {
+        "when": "1988",
+        "place": "Saguenay, Quebec",
+        "note": "the best-documented modern case"
+      },
+      "pisco": {
+        "when": "2007",
+        "place": "Pisco and Lima, Peru",
+        "note": "flashes on a security camera"
+      },
+      "laquila": {
+        "when": "2009",
+        "place": "L'Aquila, Italy",
+        "note": "sightings from nine months before"
+      }
     }
   },
   "articles": {
@@ -103,6 +137,14 @@
         "Thailand"
       ],
       "image": "an outline map of Thailand with Phuket and Phang Nga provinces highlighted, the USGS epicentre of the M9.1 earthquake off northern Sumatra, and a dashed line to Phuket marking the tsunami's travel time of about 100 minutes; Khao Lak, Banda Aceh and Bangkok are labelled"
+    },
+    "earthquake-lights": {
+      "tags": [
+        "EarthquakeLights",
+        "earthquake",
+        "geophysics"
+      ],
+      "image": "a timeline of reported earthquake lights discussed in the article: Helice, Greece, 373 BCE; San Francisco, 1906; Matsushiro, Japan, 1966, the first photographs; Saguenay, Quebec, 1988; Pisco and Lima, Peru, 2007, flashes on a security camera; and L'Aquila, Italy, 2009"
     }
   }
 }
