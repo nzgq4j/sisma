@@ -13,6 +13,40 @@
       "khaolak": "Khao Lak",
       "bangkok": "Bangkok",
       "bandaaceh": "Banda Aceh"
+    },
+    "lights_title": "Cahaya gempa: fakta atau fiksi?",
+    "lights_source": "Sumber yang dikutip dalam artikel",
+    "lights_events": {
+      "helice": {
+        "when": "373 SM",
+        "place": "Helike, Yunani",
+        "note": "tiang-tiang api (Seneca)"
+      },
+      "sanfrancisco": {
+        "when": "1906",
+        "place": "San Francisco",
+        "note": "aliran cahaya di sepanjang tanah"
+      },
+      "matsushiro": {
+        "when": "1966",
+        "place": "Matsushiro, Jepang",
+        "note": "foto-foto pertama"
+      },
+      "saguenay": {
+        "when": "1988",
+        "place": "Saguenay, Quebec",
+        "note": "kasus modern terdokumentasi terbaik"
+      },
+      "pisco": {
+        "when": "2007",
+        "place": "Pisco dan Lima, Peru",
+        "note": "kilatan di kamera keamanan"
+      },
+      "laquila": {
+        "when": "2009",
+        "place": "L'Aquila, Italia",
+        "note": "terlihat sejak sembilan bulan sebelumnya"
+      }
     }
   },
   "articles": {
@@ -103,6 +137,14 @@
         "Thailand"
       ],
       "image": "peta garis besar Thailand dengan Provinsi Phuket dan Phang Nga disorot, episentrum gempa M9,1 di lepas pantai Sumatra bagian utara menurut USGS, dan garis putus-putus ke Phuket yang menandai waktu tempuh tsunami sekitar 100 menit; Khao Lak, Banda Aceh, dan Bangkok diberi label"
+    },
+    "earthquake-lights": {
+      "tags": [
+        "CahayaGempa",
+        "gempabumi",
+        "geofisika"
+      ],
+      "image": "linimasa cahaya gempa yang dilaporkan dan dibahas dalam artikel: Helike, Yunani, 373 SM; San Francisco, 1906; Matsushiro, Jepang, 1966, foto-foto pertama; Saguenay, Quebec, 1988; Pisco dan Lima, Peru, 2007, kilatan yang terekam kamera keamanan; dan L'Aquila, Italia, 2009"
     }
   }
 }

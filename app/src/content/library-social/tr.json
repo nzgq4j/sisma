@@ -13,6 +13,40 @@
       "khaolak": "Khao Lak",
       "bangkok": "Bangkok",
       "bandaaceh": "Banda Aceh"
+    },
+    "lights_title": "Deprem ışıkları: gerçek mi kurgu mu?",
+    "lights_source": "Makalede atıf yapılan kaynaklar",
+    "lights_events": {
+      "helice": {
+        "when": "MÖ 373",
+        "place": "Helike, Yunanistan",
+        "note": "ateş sütunları (Seneca)"
+      },
+      "sanfrancisco": {
+        "when": "1906",
+        "place": "San Francisco",
+        "note": "zemin boyunca akan ışık huzmeleri"
+      },
+      "matsushiro": {
+        "when": "1966",
+        "place": "Matsushiro, Japonya",
+        "note": "ilk fotoğraflar"
+      },
+      "saguenay": {
+        "when": "1988",
+        "place": "Saguenay, Quebec",
+        "note": "en iyi belgelenmiş modern vaka"
+      },
+      "pisco": {
+        "when": "2007",
+        "place": "Pisco ve Lima, Peru",
+        "note": "güvenlik kamerasında parlamalar"
+      },
+      "laquila": {
+        "when": "2009",
+        "place": "L’Aquila, İtalya",
+        "note": "dokuz ay öncesinden gözlemler"
+      }
     }
   },
   "articles": {
@@ -103,6 +137,14 @@
         "Tayland"
       ],
       "image": "Phuket ve Phang Nga illerinin vurgulandığı bir Tayland ana hat haritası; kuzey Sumatra açıklarındaki M9.1 depreminin USGS dış merkezi ve tsunaminin yaklaşık 100 dakikalık yol süresini gösteren, Phuket’e uzanan kesikli bir çizgi; Khao Lak, Banda Aceh ve Bangkok etiketli"
+    },
+    "earthquake-lights": {
+      "tags": [
+        "depremışıkları",
+        "deprem",
+        "jeofizik"
+      ],
+      "image": "makalede ele alınan deprem ışığı bildirimlerinin zaman çizelgesi: Helike, Yunanistan, MÖ 373; San Francisco, 1906; Matsushiro, Japonya, 1966, ilk fotoğraflar; Saguenay, Quebec, 1988; Pisco ve Lima, Peru, 2007, bir güvenlik kamerasındaki parlamalar; ve L’Aquila, İtalya, 2009"
     }
   }
 }

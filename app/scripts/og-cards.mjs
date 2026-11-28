@@ -85,7 +85,7 @@ const LIBRARY_VISUAL = {
   'deep-focus-earthquakes': 'plates', 'volcano-seismology': 'ring',
 };
 /** In Depth articles with a picture of their own instead of a science illustration. */
-const LIBRARY_CUSTOM = { 'italian-earthquakes': italyMap, 'phuket-tsunami-2004': phuketMap };
+const LIBRARY_CUSTOM = { 'italian-earthquakes': italyMap, 'phuket-tsunami-2004': phuketMap, 'earthquake-lights': lightsTimeline };
 
 /**
  * Outline of Italy (world-atlas 50m) with the M6+ earthquakes of the Apennines since 1279 from the INGV CPTI15 v4.0
@@ -177,6 +177,46 @@ ${place(places.khaolak, n.khaolak, -10, 0, 'end')}${place(places.phuket, n.phuke
 <rect y="${H - 52}" width="${W}" height="52" fill="#191431" fill-opacity="0.92"/>
 <circle cx="35" cy="${H - 26}" r="9" fill="#FF7A59" fill-opacity="0.35" stroke="#FF7A59" stroke-width="2.5"/><text x="54" y="${H - 20}" font-size="16" font-weight="600" fill="#E4DFF5">${words.phuket_area}</text>
 <text x="${W - 24}" y="${H - 20}" text-anchor="end" font-size="14" fill="#A9A2C6">${words.phuket_source}</text></svg>`;
+  return { svg };
+}
+
+/**
+ * Earthquake lights: a timeline of the reported cases the article discusses (Helice 373 BCE to L'Aquila 2009), each a
+ * point of light with its date, place and a short note (content/library-social/<locale>.json, card.lights_*).
+ */
+function lightsTimeline(lang = 'en') {
+  const words = social(lang).card;
+  const ev = words.lights_events;
+  const order = ['helice', 'sanfrancisco', 'matsushiro', 'saguenay', 'pisco', 'laquila'];
+  const W = 500, H = 560, top = 62, bottom = 52, x0 = 44, tx = 74;
+  const step = (H - top - bottom) / order.length;
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // Rough text width (CJK about 1 em, Latin about 0.56 em) to shrink a line that would not fit.
+  const em = t => [...t].reduce((n, c) => n + (/[　-鿿＀-￯]/.test(c) ? 1 : 0.56), 0);
+  const fit = (t, size, max) => Math.min(size, Math.floor(max / Math.max(1, em(t))));
+  const halo = 'stroke="#0B1026" stroke-width="4" paint-order="stroke"';
+  const rows = order.map((k, i) => {
+    const e = ev[k], cy = top + step * (i + 0.5);
+    const head = `${e.when} · ${e.place}`, max = W - tx - 18;
+    return `<circle cx="${x0}" cy="${cy.toFixed(1)}" r="26" fill="url(#glow)"/>
+<circle cx="${x0}" cy="${cy.toFixed(1)}" r="6.5" fill="#F4FBFF"/>
+<text x="${tx}" y="${(cy - 4).toFixed(1)}" font-size="${fit(head, 21, max)}" font-weight="800" fill="#F2EFFB" ${halo}>${esc(head)}</text>
+<text x="${tx}" y="${(cy + 20).toFixed(1)}" font-size="${fit(e.note, 17, max)}" font-weight="600" fill="#A9C8E8" ${halo}>${esc(e.note)}</text>`;
+  }).join('');
+  const y1 = top + step * 0.5, y2 = top + step * (order.length - 0.5);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">
+<defs>
+<radialGradient id="glow"><stop offset="0" stop-color="#DFF3FF" stop-opacity="0.95"/><stop offset="0.35" stop-color="#7FD3FF" stop-opacity="0.55"/><stop offset="1" stop-color="#7FD3FF" stop-opacity="0"/></radialGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B1026"/><stop offset="1" stop-color="#17143A"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD3FF" stop-opacity="0.15"/><stop offset="0.5" stop-color="#7FD3FF" stop-opacity="0.6"/><stop offset="1" stop-color="#7FD3FF" stop-opacity="0.15"/></linearGradient>
+</defs>
+<rect width="${W}" height="${H}" fill="url(#sky)"/>
+<rect x="${x0 - 1.5}" y="${y1.toFixed(1)}" width="3" height="${(y2 - y1).toFixed(1)}" fill="url(#beam)"/>
+${rows}
+<rect width="${W}" height="${top}" fill="#191431" fill-opacity="0.92"/>
+<text x="24" y="38" font-size="${fit(words.lights_title, 19, W - 48)}" font-weight="700" fill="#CFC8F2">${esc(words.lights_title)}</text>
+<rect y="${H - bottom}" width="${W}" height="${bottom}" fill="#191431" fill-opacity="0.92"/>
+<text x="${W - 24}" y="${H - 20}" text-anchor="end" font-size="15" fill="#A9A2C6">${esc(words.lights_source)}</text></svg>`;
   return { svg };
 }
 

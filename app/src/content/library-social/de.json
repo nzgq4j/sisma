@@ -13,6 +13,40 @@
       "khaolak": "Khao Lak",
       "bangkok": "Bangkok",
       "bandaaceh": "Banda Aceh"
+    },
+    "lights_title": "Erdbebenlichter: Fakt oder Fiktion?",
+    "lights_source": "Im Artikel zitierte Quellen",
+    "lights_events": {
+      "helice": {
+        "when": "373 v. Chr.",
+        "place": "Helike, Griechenland",
+        "note": "Feuersäulen (Seneca)"
+      },
+      "sanfrancisco": {
+        "when": "1906",
+        "place": "San Francisco",
+        "note": "Lichtströme über den Boden"
+      },
+      "matsushiro": {
+        "when": "1966",
+        "place": "Matsushiro, Japan",
+        "note": "die ersten Fotos"
+      },
+      "saguenay": {
+        "when": "1988",
+        "place": "Saguenay, Québec",
+        "note": "bestdokumentierter moderner Fall"
+      },
+      "pisco": {
+        "when": "2007",
+        "place": "Pisco und Lima, Peru",
+        "note": "Blitze auf einer Überwachungskamera"
+      },
+      "laquila": {
+        "when": "2009",
+        "place": "L'Aquila, Italien",
+        "note": "Sichtungen ab neun Monaten davor"
+      }
     }
   },
   "articles": {
@@ -103,6 +137,14 @@
         "Thailand"
       ],
       "image": "eine Umrisskarte Thailands mit hervorgehobenen Provinzen Phuket und Phang Nga, dem USGS-Epizentrum des M9.1-Erdbebens vor Nordsumatra und einer gestrichelten Linie nach Phuket, die die Laufzeit des Tsunamis von etwa 100 Minuten markiert; Khao Lak, Banda Aceh und Bangkok sind beschriftet"
+    },
+    "earthquake-lights": {
+      "tags": [
+        "Erdbebenlichter",
+        "Erdbeben",
+        "Geophysik"
+      ],
+      "image": "eine Zeitleiste der im Artikel besprochenen gemeldeten Erdbebenlichter: Helike, Griechenland, 373 v. Chr.; San Francisco, 1906; Matsushiro, Japan, 1966, die ersten Fotos; Saguenay, Québec, 1988; Pisco und Lima, Peru, 2007, Lichtblitze auf einer Überwachungskamera; und L'Aquila, Italien, 2009"
     }
   }
 }

@@ -954,5 +954,89 @@
         "a": "Evet. Tayland, 2007’ye gelindiğinde kıyı illerinde 79 uyarı kulesine ve Hint Okyanusu’nda bir derin deniz şamandırasına sahip olan bir Ulusal Afet Uyarı Merkezi kurdu. 2017’de yetkililer sistemin yüzde 80’e varan kısmının bakıma ihtiyaç duyduğunu söyledi; 2024’te ise aktivistler halkta farkındalığın hâlâ eksik olduğunu belirtti."
       }
     ]
+  },
+  "earthquake-lights": {
+    "title": "Deprem Işıkları: Parlamalar Nedir ve Neden Tartışılıyor",
+    "dek": "Antik çağlardan bu yana depremlerin çevresinde parlamalar, ışıldayan şeritler ve ışık küreleri bildiriliyor. Fotoğrafların, videoların ve katalogların neler gösterdiğini, kayanın nasıl ışık üretebileceğini ve neyin hâlâ belirsiz olduğunu burada anlatıyoruz.",
+    "sections": [
+      {
+        "h": "Deprem ışıkları nedir",
+        "p": [
+          "Deprem ışıkları, bir depremden önce ya da deprem sırasında veya artçı deprem dizisi içinde görülen ve tektonik gerilimin birikip boşalmasından kaynaklandığı varsayılan olağandışı ışık olaylarıdır (Derr et al. 2021). Gözlemciler parlamalar, ışıldayan şeritler, süzülen ışık küreleri, zemine yakın küçük alevler ve zeminden çıkan alevler tarif etmiştir. Bilinen en eski kayıt, Yunan kentleri Helike ve Buris’i yerle bir eden ve Seneca’ya göre ateş sütunlarının eşlik ettiği MÖ 373 depremine dayanır (Derr et al. 2021). Derr (1973), gözlemlere ve bunlar için öne sürülen kuramlara ilişkin erken bir derleme yayımladı.",
+          "Tanımın kendisi bile tartışmalıdır. Derr et al. (2021), terimin depreme yatkın bölgelerde ya da faylar boyunca, hemen ilişkilendirilebilecek bir deprem olmadan görülen ışık olaylarını da kapsayıp kapsamadığı konusunda görüş ayrılığı bulunduğunu belirtir. Bu makale, sismik etkinlikle zaman bakımından yakın bildirilen ışıkları ele alıyor."
+        ]
+      },
+      {
+        "h": "Fotoğraflar ve tanıklar: Matsushiro ve Saguenay",
+        "p": [
+          "İlk fotoğraflar, orta Japonya’da 3 Ağustos 1965’te başlayan Matsushiro deprem fırtınasından geldi (Physics World 2014; St-Laurent, Derr, and Freund 2006). Fırtınanın en büyük sarsıntısı 5 Nisan 1966’daki 5,4 büyüklüğündeki depremdi ve fırtınanın toplam enerjisi tek bir 6,4 büyüklüğündeki depreme eşitti (Japan Meteorological Agency n.d.a). Kuribayashi adlı bir fotoğrafçı, 26 Eylül 1966’da gece saat 3.25’te, Kimyo Dağı’nın da bulunduğu bir dağ sırasını izleyen bir ışığı kaydetti. Kendi anlatımına göre ışık, 5 ile 15 derecelik bir yükseklik açısında 96 saniye sürdü ve 40 saniye boyunca dolunaydan yaklaşık üç kat daha parlaktı (Japan Meteorological Agency n.d.b). Popüler bir kaynaktaki bir fotoğraf altyazısı, en bilinen Kimyo Dağı fotoğrafını 1968’e tarihlendirir (National Geographic n.d.a); bu tutarsızlığın bağımsız olarak doğrulanması gerekir.",
+          "Modern dönemin en iyi belgelenmiş vakası Quebec’teki Saguenay bölgesidir. Ana şok 25 Kasım 1988’de yerel saatle 18:46’da meydana geldi ve mbLg ölçeğinde 6,5 büyüklüğünde kaydedildi (St-Laurent, Derr, and Freund 2006); popüler bir anlatım ise 5,9 değerini verir (Fortean Times 2019). Bu farkın bağımsız olarak doğrulanması gerekir. St-Laurent (2001), Kasım 1988 ile Ocak 1989 sonu arasındaki 67 deprem sırasında 46 ışıma saydı ve bu gözlemlerin 8’i 23 Kasım’daki 4,8 büyüklüğündeki öncü depremden önce gerçekleşti. Ouellet (1990) ise gözlemleri 54 sismik sarsıntıyla ilişkilendirdi; dolayısıyla sayılar yazara göre değişir. St-Laurent bildirimleri; atmosferdeki ışıklı şeritler, küresel akkor kütleler, zemine yakın küçük hareketli alevler ve zeminden çıkan alevler gibi türlere ayırdı. En yaygın olanı, farklı yerlerden gelen 22 bildirimle küresel kütlelerdi (Corliss 2000, St-Laurent’in özetlenmesi).",
+          "Daha önceki iki bildirim, sarsıntıdan önce görülen ışığı anlatır. 12 Kasım 1988’de, güçlü bir depremden 11 gün önce, parlak mor-pembe bir küre Quebec şehri yakınlarında St. Lawrence Nehri boyunca ilerledi. 1906’da San Francisco’nun yaklaşık 100 km kuzeybatısındaki bir çift, büyük depremden iki gece önce zemin boyunca akan ışık huzmeleri gördü (Seismological Society of America 2014)."
+        ]
+      },
+      {
+        "h": "Işıklar nerede ve ne zaman görülüyor",
+        "p": [
+          "En sistematik sınama, 1600’den bu yana ışık bildirimi bulunan ve iyi belgelenmiş 65 depremi, 27’si Amerika kıtasında ve 38’i Avrupa’da olmak üzere derleyen Thériault et al. (2014) çalışmasından geldi (Scientific American 2014). Belgelenmiş vakaların yüzde 97’si, sismik etkinliğin yaklaşık yüzde 5’inden sorumlu bir fay sınıfı olan dike yakın (subvertikal) fayların hemen yakınında görüldü; ışıklar depremlerden önce ya da depremler sırasında ortaya çıktı, sonrasında ise nadiren görüldü (Seismological Society of America 2014). Büyüklükler 3,5 ile 9,2 arasında değişiyordu ve olayların yüzde 80’i 5,0 büyüklüğünü aşıyordu (Physics World 2014).",
+          "Yazarlar, rift ortamlarında yaygın olan ve dalma-batma zonlarında bulunmayan, derinlere uzanan dike yakın fayların, gerilimin ürettiği elektrik yükünü yüzeye taşıdığını ve yükün orada havayı iyonlaştırdığını öne sürer (Physics World 2014). Depremden önce görülen ışıklar için yazarlar, fay kırılmasından önce yerin derinliklerinde gerilimin hızla birikmesiyle bir ilişki görür (Physics World 2014).",
+          "Bu, tartışmalı bir alan. Kyoto Üniversitesi’nden jeofizikçi Kato, çalışmanın örnekleme yanlılığını hesaba katmadığını savunur: levha içi depremler tüm olayların küçük bir bölümünü oluşturur, ancak çoğu zaman yerleşik alanları vurur ve bu alanlarda ilgili bir olgunun görülme olasılığı daha yüksektir. Kato, sonuçların erken olabileceğini düşünür (Physics World 2014). Ortak yazarlardan Freund ise deprem ışıklarının büyük ölçüde eksik bildirildiğini söyler (NBC News 2014); bu da ne sıklıkla görüldüklerine dair her türlü sayımı zorlaştırır.",
+          "Orta İtalya’daki 2009 L’Aquila depremi zamanlama sorusunu açıkça gösterir. Fidani (2010), 6 Nisan 2009’da yerel saatle 03:32’de meydana gelen 6,3 büyüklüğündeki sarsıntıya ilişkin tanıklıklardan bir katalog derledi. Işık olayları, sarsıntıdan yaklaşık dokuz ay öncesinden yaklaşık beş ay sonrasına kadar, kentin 50 km kuzeyine kadar uzanan geniş bir alanda bildirildi. Katalog olaydan sonra toplanan tanıklıklara dayandığından, bu uzun zaman aralığı herhangi bir tekil gözlemi dizi içinde konumlandırmayı zorlaştırır."
+        ]
+      },
+      {
+        "h": "Kameraya yansıyan parlamalar: Pisco, Peru, 2007",
+        "p": [
+          "Video kanıtları tartışmanın seyrini değiştirdi. 15 Ağustos 2007’de, hava karardıktan sonra, yerel saatle 18:40:57’de Pisco yakınlarında 8,0 büyüklüğünde bir deprem meydana geldi. Dış merkezden yaklaşık 150 km uzaklıktaki Lima’da, Pontificia Universidad Catolica del Peru’da okyanusa bakan sabit bir güvenlik kamerası, 25 derecelik görüş alanı içinde beş parlama kaydetti. Her parlama, saniyede yaklaşık dört kare hızında bir ile dört kare sürdü (Heraud and Lira 2011).",
+          "Parlamalar ilkinden sırasıyla yaklaşık 9,6, 10,2, 74,8 ve 89,6 saniye sonra geldi. İvmeölçer tepe değerleri ise ilk tepe değerinden yaklaşık 8,2, 8,2, 72,1 ve 89,1 saniye sonra geldi; yazarlar bunu iyi ama kusursuz olmayan bir uyum olarak nitelendirir. Kameranın saati sismik aletlerle senkronize değildi, bu nedenle karşılaştırma olaylar arasındaki aralıklara dayanır (Heraud and Lira 2011). Physics World (2014), kameraların kesme dalgaları zeminden geçerken havada oluşan ışıkları yakaladığını bildirir. Heraud and Lira (2011), P dalgasının varışından yaklaşık 30 saniye, S dalgasının varışından ise yaklaşık 18 saniye sonra gelen bir gecikme bildirir.",
+          "Tanıklar beyaz ve açık mavi bir ışık tarif etti. İniş yaklaşmasındaki bir pilot tepelerde ışıklar gördü ve aklına Aziz Elmo ateşi geldi; San Lorenzo Adası’ndaki bir deniz subayı ise denizden yükselen ışık sütunları gördü (Heraud and Lira 2011). Yazarlar elektrik hatlarında ark oluşma olasılığını inceledi; ışıklı tepelerin yakınında trafo merkezi bulamadılar ve elektrik şirketi ya da itfaiye kayıtlarında da ark oluştuğuna dair bir kayıt bulamadılar. Hava durumu kayıtları, elektriksel etkinlik olmayan açık bir gökyüzünü gösteriyordu. Yazarlar, ışıkların büyük olasılıkla zamanlaması sarsıntıya bağlı gerçek bir olgu olduğu sonucuna varır. Sınırlılıkları da sıralarlar: tek bir kamera, zamanlaması belirlenmiş beş parlama, yaklaşık üç yıl sonra yeniden oluşturulan kanıtlar ve ana şoktan önce ya da sonra bildirilmiş hiçbir ışık olmaması (Heraud and Lira 2011)."
+        ]
+      },
+      {
+        "h": "Kaya nasıl ışık üretebilir",
+        "p": [
+          "Öne çıkan açıklama Freund ve meslektaşlarından gelir. Magmatik kayalar, gerilim uygulandığında pozitif delik adı verilen hareketli yük taşıyıcılarına dönüşen uykudaki kusur çiftleri içerir. Gabro ve diyorit karotlarına saniyede yaklaşık 100 metre hızla yapılan laboratuvar darbelerinde bu taşıyıcılar 400 milivoltun üzerinde elektrik potansiyelleri, elektromanyetik ışıma ve ışık üretti (Freund 2000). St-Laurent, Derr, and Freund (2006), taşıyıcı yoğunluğu kritik bir düzeye ulaştığında deliklerin, gerilim altındaki kaya hacminden dışarı taşan plazma benzeri bir yük bulutu oluşturduğunu öne sürer. Yüzeyde bu yük havada dielektrik delinmeye yol açar ve ışık ile yüksek frekanslı radyo yayınımı eşliğinde korona boşalması oluşturur. Yazarlar ayrıca yüksek taşıyıcı yoğunluklarının fay pürüzlülüklerinde (asperitelerde) birikebileceğini ileri sürer.",
+          "Daha önceki öneriler, kuvars içeren kayaların basınç altında gerilim ürettiği piezoelektrik etkiye dayanıyordu; bir deneyci, karanlık bir odada gerilim altındaki kayalardan ışık parlamaları gözlediğini bildirdi (Christian Science Monitor 1982). Pozitif delik kuramı tartışmalı olmayı sürdürüyor. ABD Jeolojik Araştırmalar Kurumu’ndan jeofizikçi Malcolm Johnston, Freund’un deneyini yeniden üretemedi; Freund ise deney düzeneğinin hatalı olduğunu ve piezoelektrik ile triboelektrik etkilerin yeterli yük üretemeyeceğini söyleyerek yanıt verir. Derr, kuramın gerçek dünyadan gelecek belirleyici bir kanıt parçasından yoksun olduğunu söyler (Nautilus n.d.). Heraud and Lira (2011), Peru kıyısı yakınlarındaki sivri kayaların havaya elektron sızdırabileceğini ve radonun yük üretimini artırabileceğini öne sürer; radon izlenmediği için bu olasılık sınanmamış durumdadır."
+        ]
+      },
+      {
+        "h": "Deprem ışıklarını benzerlerinden ayırmak",
+        "p": [
+          "Sosyal medyadaki parlama bildirimlerinin sıradan elektrik kaynaklarına karşı elenmesi gerekir. 8,1 büyüklüğünde olduğu bildirilen 2017 Meksika depreminden sonra yeşil ve mavi ışık görüntüleri internette deprem ışıkları olarak yayıldı (National Geographic n.d.b). Metabunk forumunda paylaşılan bir analiz, Mexico City’deki parlamaların birçoğunu, sallanan elektrik hatlarından kaynaklanan kıvılcımlara ve trafo patlamalarına bağlar; bu ışıklar alçak bir bulut katmanından yansımıştır (West n.d.). Bu analiz hakem denetiminden geçmemiştir.",
+          "Lima çalışması iki açıklamayı birbirinden ayıran kontrolleri gösterir: yakında elektrik altyapısı bulunmaması, elektrik şirketi ya da itfaiye kaydı bulunmaması, açık bir gökyüzü ve tepelerin ve okyanusun üzerindeki ışık kaynakları (Heraud and Lira 2011)."
+        ]
+      },
+      {
+        "h": "Hâlâ belirsiz olanlar",
+        "p": [
+          "Birkaç soru hâlâ yanıt bekliyor. Katalog istatistikleri örnekleme yanlılığı ve eksik bildirimle sınırlıdır. L’Aquila gibi olayların çevresindeki gözlem aralıkları uzundur. Pozitif delik mekanizması laboratuvar desteğine sahiptir, ancak yeniden üretilmesi tartışmalıdır. Heraud and Lira (2011), manyetometreler, radon izleme ve kızılötesi aletlerle gözlem yapılması çağrısında bulunur; bu ölçümler, yük boşalması mekanizmasını bir deprem sırasında doğrudan sınayacaktır."
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Deprem ışıkları nedir?",
+        "a": "Bir depremden önce ya da deprem sırasında veya artçı deprem dizisi içinde bildirilen ve tektonik gerilimin birikip boşalmasından kaynaklandığı varsayılan olağandışı ışık olaylarıdır. Gözlemciler parlamalar, ışıldayan şeritler, süzülen ışık küreleri ve zemine yakın ya da zeminden çıkan küçük alevler tarif eder. Bilinen en eski kayıt MÖ 373’e dayanır."
+      },
+      {
+        "q": "Deprem ışıkları fotoğraflandı ya da filme alındı mı?",
+        "a": "Evet. İlk fotoğraflar orta Japonya’daki Matsushiro deprem fırtınasından geldi; bunlar arasında 26 Eylül 1966’da gece saat 3.25’te, Kimyo Dağı’nın da bulunduğu bir dağ sırası boyunca kaydedilen bir ışık da vardır. 15 Ağustos 2007’deki 8,0 büyüklüğündeki Pisco (Peru) depremi sırasında, dış merkezden yaklaşık 150 km uzaklıktaki Lima’da bir güvenlik kamerası, zamanlaması yer sarsıntısıyla kabaca örtüşen beş parlama kaydetti."
+      },
+      {
+        "q": "Deprem ışıkları en sık nerede görülür?",
+        "a": "1600’den bu yana ışık bildirimi bulunan ve iyi belgelenmiş 65 depremin derlendiği bir çalışmada, vakaların yüzde 97’si, sismik etkinliğin yaklaşık yüzde 5’inden sorumlu bir fay sınıfı olan dike yakın (subvertikal) fayların yanında görüldü; ışıklar depremlerden önce ya da depremler sırasında ortaya çıktı, sonrasında ise nadiren görüldü. Eleştirmenler örnekleme yanlılığına ve eksik bildirime dikkat çeker."
+      },
+      {
+        "q": "Deprem ışıklarına ne yol açar?",
+        "a": "Öne çıkan açıklama, Freund ve meslektaşlarının pozitif delik kuramıdır: gerilim, magmatik kayadaki yük taşıyıcılarını harekete geçirir; bu taşıyıcılar yüzeye akarak havayı iyonlaştırabilir ve korona boşalması ile ışık üretebilir. Kaya karotlarına yapılan laboratuvar darbeleri gerilim, elektromanyetik ışıma ve ışık üretti, ancak kuram tartışmalıdır ve deneyi yeniden üretme girişimi başarısız oldu."
+      },
+      {
+        "q": "Deprem ışıkları elektrik hattı parlamalarından nasıl ayırt edilebilir?",
+        "a": "Depremler sırasında filme alınan parlamaların birçoğu, sallanan elektrik hatlarında oluşan arklardan ya da patlayan trafolardan kaynaklanır. Lima çalışması bunları dışarıda bırakan kontrolleri gösterir: ışıklı tepelerin yakınında elektrik altyapısı bulunmaması, elektrik şirketi ya da itfaiye kayıtlarında ark oluştuğuna dair kayıt bulunmaması, açık bir gökyüzü ve tepelerin ve okyanusun üzerindeki ışık kaynakları."
+      },
+      {
+        "q": "Deprem ışıkları depremleri önceden haber verebilir mi?",
+        "a": "Şu an için hayır. Bazı ışıklar bir depremden günler önce bildirilmiştir, ancak gözlem aralıkları uzun olabilir (2009 L’Aquila depremi çevresinde sarsıntıdan yaklaşık dokuz ay öncesinden beş ay sonrasına kadar uzandı), sayımlar örnekleme yanlılığı ve eksik bildirimden etkilenir ve önerilen mekanizma bir deprem sırasında yapılmış doğrudan ölçümlerden yoksundur."
+      }
+    ]
   }
 }
