@@ -1,0 +1,47 @@
+/* Me → Administration → Content calendar (components/admin/SocialCalendar.tsx). */
+.tabs { display: flex; gap: 4px; padding: 4px; border-radius: 22px; background: var(--surface); }
+.tab { flex: 1; min-height: 44px; border: 0; border-radius: 18px; background: transparent; color: var(--ink2); font: 700 15px var(--font-figtree), sans-serif; cursor: pointer; }
+.tab[aria-selected='true'] { background: var(--violet-soft); color: var(--violet-text); }
+.hold { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 12px 14px; border-radius: 16px; background: color-mix(in srgb, var(--warm-text) 12%, transparent); color: var(--ink); font-size: 14px; line-height: 1.45; }
+.hold :global(.ms) { font-size: 20px; color: var(--warm-text); }
+.stats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--ink2); }
+.stats strong { color: var(--ink); font-size: 15px; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
+.filter { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: var(--ink2); }
+.filter select { min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: 600 15px var(--font-figtree), sans-serif; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.toolbar > button { flex: none; }
+.week { display: flex; flex-direction: column; gap: 8px; }
+.weekHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 10px 4px 0; }
+.weekHead h2 { margin: 0; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--violet-text); }
+.posts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.post { display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 22px; background: var(--surface); border-left: 4px solid var(--line); }
+.post[data-status='approved'] { border-left-color: var(--violet); }
+.post[data-status='posted'] { border-left-color: var(--mint-text); }
+.post[data-status='skipped'], .post[data-status='missed'] { opacity: .7; }
+.post[data-status='failed'] { border-left-color: var(--warm-text); }
+.meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.local { font-size: 12px; font-weight: 600; color: var(--ink2); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip, .status { display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px; border-radius: 10px; background: var(--surface2); color: var(--ink2); font-size: 11px; font-weight: 800; }
+.chip :global(.ms) { font-size: 14px; }
+.status { background: color-mix(in srgb, var(--ink2) 12%, transparent); color: var(--ink); }
+.status[data-status='approved'] { background: color-mix(in srgb, var(--violet) 16%, transparent); color: var(--violet-text); }
+.status[data-status='posted'] { background: color-mix(in srgb, var(--mint-text) 16%, transparent); color: var(--mint-text); }
+.status[data-status='failed'] { background: color-mix(in srgb, var(--warm-text) 16%, transparent); color: var(--warm-text); }
+.text { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.note { display: flex; gap: 6px; margin: 0; font-size: 13px; color: var(--ink2); }
+.note :global(.ms) { font-size: 16px; }
+.engage { margin: 0; font-size: 13px; font-weight: 700; color: var(--ink2); }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.act { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 20px; background: transparent; color: var(--violet-text); font: 700 14px var(--font-figtree), sans-serif; cursor: pointer; }
+.act:disabled { opacity: .5; cursor: default; }
+.toc { font-size: 14px; }
+.tableWrap { overflow-x: auto; margin: 12px 0; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.table th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink2); }
+/* One readable column on wide screens too (Me pages are two columns there). */
+@media (min-width: 1024px) {
+  .page.page { display: flex; flex-direction: column; max-width: 860px; }
+}

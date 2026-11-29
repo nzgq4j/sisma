@@ -757,6 +757,8 @@
     "libposts_not_set_up": "Las publicaciones de En profundidad aún no están configuradas (falta actualizar la base de datos).",
     "guide_link": "Guía de administración",
     "guide_p": "Cómo funcionan las funciones de administración",
+    "calendar_link": "Calendario de contenidos",
+    "calendar_p": "Estrategia de Bluesky y publicaciones planificadas",
     "disc_h": "Descubrir",
     "disc_p": "Publicaciones de geociencia de otras personas en Bluesky, encontradas con la cuenta de sisma. No se da me gusta, no se republica ni se sigue nada si no lo tocas, y todo se puede deshacer.",
     "disc_terms": "Términos de búsqueda",

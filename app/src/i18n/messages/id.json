@@ -757,6 +757,8 @@
     "libposts_not_set_up": "Postingan Mendalam belum disiapkan (perlu pembaruan basis data).",
     "guide_link": "Panduan admin",
     "guide_p": "Cara kerja fitur administrasi",
+    "calendar_link": "Kalender konten",
+    "calendar_p": "Strategi Bluesky dan postingan terjadwal",
     "disc_h": "Temukan",
     "disc_p": "Postingan geosains dari orang lain di Bluesky, ditemukan dengan akun sisma. Tidak ada yang disukai, di-repost, atau diikuti kecuali Anda mengetuknya, dan semuanya bisa dibatalkan.",
     "disc_terms": "Kata pencarian",

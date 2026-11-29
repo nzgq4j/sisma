@@ -2,7 +2,7 @@
 // Me → Administration → Admin guide: how the administration features work, for the sisma team only. English (the
 // team's working language), shown to administrators only, and kept out of search like every page under /app/me
 // (noindex in app/app/me/layout.tsx and the X-Robots-Tag header). Keep it in step with app/me/admin, components/admin,
-// lib/bluesky.ts, lib/bluesky-discover.ts, lib/promo.ts, lib/library-posts.ts and docs/bluesky-setup.md.
+// lib/bluesky.ts, lib/bluesky-discover.ts, lib/promo.ts, lib/library-posts.ts, lib/social-plan.ts and docs/bluesky-setup.md.
 import Link from 'next/link';
 import { useT } from '@/i18n/I18nProvider';
 import { useIsAdmin } from '@/components/admin/LibraryBluesky';
@@ -22,7 +22,7 @@ export default function AdminGuidePage() {
       <h1 className={sub.h1} lang="en">Admin guide</h1>
       <div className={help.doc} lang="en">
         <p>Everything in <Ui>Me → Administration</Ui> posts or acts as sisma’s Bluesky account. Only accounts marked as administrators see the page, and the server checks again on every action. Nothing is posted until you switch a feed on or press <Ui>Post now</Ui>.</p>
-        <p>Sections: <a href="#connect">Bluesky account</a> · <a href="#quakes">Automatic earthquake posts</a> · <a href="#indepth">In Depth on Bluesky</a> · <a href="#playstore">Play Store posts</a> · <a href="#indepthposts">In Depth posts</a> · <a href="#discover">Discover</a> · <a href="#lists">Lists</a></p>
+        <p>Sections: <a href="#connect">Bluesky account</a> · <a href="#quakes">Automatic earthquake posts</a> · <a href="#indepth">In Depth on Bluesky</a> · <a href="#playstore">Play Store posts</a> · <a href="#indepthposts">In Depth posts</a> · <a href="#calendar">Content calendar</a> · <a href="#discover">Discover</a> · <a href="#lists">Lists</a></p>
 
         <h2 id="connect">Bluesky account</h2>
         <ol>
@@ -77,6 +77,17 @@ export default function AdminGuidePage() {
           <li><Ui>Post now</Ui>: leave <Ui>Article</Ui> and <Ui>Language</Ui> on <Ui>Random</Ui> for an unused combination, or choose both to see the card, text and image description first. A combination already posted this round is marked; posting it again repeats it.</li>
         </ul>
         <Callout kind="note"><p>A post made with <Ui>Post now</Ui> counts as the post for that half of the day: if the automatic one was still due in the same half, it moves to the next half. A post that fails stays unused and can come up again.</p></Callout>
+
+        <h2 id="calendar">Content calendar</h2>
+        <p><Ui>Content calendar</Ui> (a link at the top of the admin page) holds sisma’s Bluesky strategy and the planned posts: personal posts in all 10 languages, each written for one region and timed for its local morning, lunch or evening. <Ui>Strategy</Ui> explains the goals, voice, mix, hashtags, key dates and weekly routine; <Ui>Calendar</Ui> lists the posts week by week, with your time and the audience’s local time.</p>
+        <ul>
+          <li>Every post starts as a <Ui>Draft</Ui>. Read it, then <Ui>Approve</Ui>, <Ui>Edit</Ui> (text, time, notes; the brief and the checked facts are shown) or <Ui>Skip</Ui>. <Ui>Approve N drafts</Ui> approves a whole week.</li>
+          <li><Ui>Publish approved posts automatically</Ui> (off until you switch it on): each approved post goes out at its time, one at a time, never within 10 minutes of another sisma post. Drafts are never posted.</li>
+          <li>A remembrance post goes out only within 3 hours of its time (others within 24 hours); after that it is marked <Ui>Missed</Ui>. Give it a new time to bring it back as a draft.</li>
+          <li>After sisma posts an M7+ earthquake or a tsunami message, planned posts wait 24 hours (<Ui>On hold</Ui> at the top of the calendar).</li>
+          <li><Ui>Post now</Ui> publishes a post straight away. <Ui>Refresh engagement</Ui> fetches likes, reposts, replies and quotes for posted items.</li>
+        </ul>
+        <Callout kind="note"><p>The calendar’s posts and strategy are stored in the database and shown only to administrators; they are not part of the app’s code.</p></Callout>
 
         <h2 id="discover">Discover</h2>
         <p>Finds geoscience posts by other people on Bluesky, using sisma’s signed-in account, so you can read them and support them by hand. Nothing happens until you tap a button, and every button can be tapped again to undo it.</p>

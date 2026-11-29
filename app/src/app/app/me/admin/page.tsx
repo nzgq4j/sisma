@@ -84,6 +84,11 @@ export default function AdminPage() {
           <span className={me.grow}>{k.guide_link}<span className={me.rowHint}>{k.guide_p}</span></span>
           <span className={`ms ${me.chev}`} aria-hidden="true">chevron_right</span>
         </Link>
+        <Link href="/app/me/admin/calendar" className={me.row}>
+          <span className="ms" aria-hidden="true">calendar_month</span>
+          <span className={me.grow}>{k.calendar_link}<span className={me.rowHint}>{k.calendar_p}</span></span>
+          <span className={`ms ${me.chev}`} aria-hidden="true">chevron_right</span>
+        </Link>
       </div>
 
       <div className={styles.head}><span>{k.bsky_h}</span><span className={data.configured ? styles.ok : styles.warn}>{data.configured ? k.connected : k.not_connected}</span></div>

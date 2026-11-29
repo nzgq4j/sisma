@@ -757,6 +757,8 @@
     "libposts_not_set_up": "Im-Detail-Posts sind noch nicht eingerichtet (Datenbank-Update nötig).",
     "guide_link": "Admin-Anleitung",
     "guide_p": "So funktionieren die Verwaltungsfunktionen",
+    "calendar_link": "Redaktionskalender",
+    "calendar_p": "Bluesky-Strategie und geplante Beiträge",
     "disc_h": "Entdecken",
     "disc_p": "Geowissenschaftliche Beiträge anderer auf Bluesky, gefunden mit dem sisma-Konto. Nichts wird geliked, geteilt oder gefolgt, ohne dass du tippst, und alles lässt sich rückgängig machen.",
     "disc_terms": "Suchbegriffe",
