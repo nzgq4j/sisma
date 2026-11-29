@@ -1038,5 +1038,109 @@
         "a": "Şu an için hayır. Bazı ışıklar bir depremden günler önce bildirilmiştir, ancak gözlem aralıkları uzun olabilir (2009 L’Aquila depremi çevresinde sarsıntıdan yaklaşık dokuz ay öncesinden beş ay sonrasına kadar uzandı), sayımlar örnekleme yanlılığı ve eksik bildirimden etkilenir ve önerilen mekanizma bir deprem sırasında yapılmış doğrudan ölçümlerden yoksundur."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "Los Angeles Havzasında Depremler: Kör Bindirmeler, Derin Tortullar ve Belirleyici Dört Olay",
+    "dek": "Los Angeles, yüzeye ulaşmayan faylarla kesilmiş, derin ve tortulla dolu bir havzanın üzerinde oturur. Havzanın nasıl oluştuğunu, riskini belirleyen dört depremi ve olasılıkların ne söylediğini burada anlatıyoruz.",
+    "sections": [
+      {
+        "h": "Dönme ve sıkışmayla oluşan bir havza",
+        "p": [
+          "Los Angeles Havzası, yaklaşık 50 km uzunluğunda, derin ve dar bir tortul çukurdur; en derin noktasında tortul kalınlığı 10 km’ye ulaşır (Scharer, Dolan, and Treiman 2015). Havza, erken ile orta Miyosen’de, yaklaşık 17 ile 13 milyon yıl önce, batı Transverse Sıradağları düşey bir eksen etrafında dönerken kabuğun gerilmesiyle oluştu (Ingersoll 2020). Burada en az 15 milyon yıldır tortul katmanları birikmektedir (Pappas 2026).",
+          "Bugün aynı bölge sıkışma altındadır. Jeodezik veriler, Los Angeles metropol alanı boyunca yılda 8 ile 9 mm’lik kuzey-güney yönlü bir kısalma gösterir; bu kısalma San Andreas fayının Büyük Dirsek’i (Big Bend) ile ilişkilidir. Rollins et al. (2018) bu kısalmayı, yirminci yüzyılda hasara yol açan çok sayıda bindirme depremine ve Mw 7,0 ya da daha büyük olası depremlere bağlar. Kentin altındaki bindirme fayları genellikle kördür, yani yüzeyin altında gizlidir; bu da tehlikelerini değerlendirme ve azaltma çabalarını zorlaştırır (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Kentin altındaki kör bindirmeler",
+        "p": [
+          "Shaw and Shearer (1999), sismik yansıma profilleri, petrol kuyusu verileri ve yeniden konumlandırılmış depremler yardımıyla Los Angeles metropol alanının altında aktif bir kör bindirme belirledi ve buna Puente Hills bindirmesi adını verdi. Shaw et al. (2002), bu yapıyı kuzey havzanın altında 40 km’den fazla uzanan, kuzeye eğimli üç rampa segmentinden oluşan bir sistem olarak haritaladı. 1987 Whittier Narrows depremini bu fay üretti (Shaw et al. 2002). Amerika Sismoloji Derneği için hazırlanmış bir arazi rehberi, Puente Hills ve Compton kör bindirmelerini Griffith Park’tan görülebilen alanın altındaki en büyük iki aktif kör bindirme sistemi olarak sıralar (Scharer, Dolan, and Treiman 2015).",
+          "Puente Hills bindirmesinin üzerinde kıvrımlanmış genç tortullardan alınan sondaj verileri, son 11.000 yılda Mw 7,2 ile 7,5 arasında en az dört büyük depremi belgeler (Dolan, Christofferson, and Shaw 2003). Sonuçlar yayımlandığında ABD Jeolojik Araştırmalar Kurumu’ndan Lucy Jones, kent merkezinin altındaki büyük depremlere dair kanıtların, merkezin büyük bölümünün inşa edildiği 1970’lerdeki anlayıştan keskin biçimde ayrıldığını söyledi; yapı mühendisi Thomas Heaton ise bu tür olaylardan beklenen sarsıntı ve zemin yer değiştirmesini bir kent için en kötü senaryo olarak nitelendirdi (Christian Science Monitor 2003). Bu tür olayların tekrarlanma sıklığı tartışmalıdır. Bergen et al. (2017), kent merkezinin altındaki batı segmentinde kayma hızının geç Pleyistosen’deki yılda yaklaşık 0,22 mm’den Holosen’de yılda yaklaşık 1,33 mm’ye çıktığını bildirir. Yazarlar, bu segmentteki depremlerin büyüklüğünün ya da sıklığının zamanla arttığı sonucuna varır; bu da karakteristik deprem modelini sorgulatır."
+        ],
+        "figs": [
+          {
+            "alt": "Yılda milimetre cinsinden kayma hızlarını gösteren çubuk grafik: Puente Hills bindirmesinin batı segmenti geç Pleyistosen’de 0,22, Holosen’de 1,33; Hollywood fayı 0,33 ile 0,75.",
+            "caption": "Puente Hills bindirmesinin batı segmenti (Bergen et al. 2017) ve listelenen bir aralık olarak gösterilen Hollywood fayı için belirtilen kayma hızları (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Riski belirleyen dört deprem",
+        "p": [
+          "1933 Long Beach depremi (Mw 6,4), 10 Mart’ta saat 17.54’te Newport-Inglewood fayı üzerinde meydana geldi (California Geological Survey n.d.). Hough ve Graves’in sonraki analizi, kırılmayı fay boyunca yaklaşık 25 km olarak belirledi (U.S. Geological Survey n.d.a). Okul binaları ağır hasar gördü ve eyalet meclisi bir ay sonra Field Yasası’nı (Field Act) kabul etti (California Geological Survey n.d.).",
+          "1971 San Fernando depremi (M 6,6), 9 Şubat’ta saat 06.00’da meydana geldi. 64 kişinin ölümüne ve 500 milyon doları aşan hasara yol açan bu deprem, 1933’ten bu yana Kaliforniya’da bir kentsel alanı vuran en kötü depremdi. Lower Van Norman Barajı neredeyse çöktü (U.S. Geological Survey n.d.c).",
+          "1987 Whittier Narrows depremi, 1 Ekim’de saat 07.42’de merkezi Rosemead’de olmak üzere meydana geldi ve Güney Kaliforniya’da neredeyse bir kuşaktır hissedilen ilk büyük depremdi. Sekiz kişinin ölümüne yol açtı ve tahmini maliyeti 358 milyon dolar olan yaklaşık 10.000 yapıya hasar verdi. Kaynak, daha önce haritalanmamış ve bugün Puente Hills sisteminin parçası sayılan bir kör bindirmeydi (KCET n.d.). Büyüklük çoğu kaynakta 5,9, Shaw et al. (2002) çalışmasında ise Mw 6,0 olarak verilir. Lin and Stein (1989), bu fayı 6’dan küçük depremler karakterize ediyorsa Whittier Narrows’ta yaklaşık 200 yıllık bir tekrarlanma süresi, kuzey havzanın 150 km uzunluğundaki bir kuşağında ise 5 ile 18 yıllık bir tekrarlanma aralığı tahmin etti.",
+          "1994 Northridge depremi (Mw 6,7), 17 Ocak’ta saat 04.30’da meydana geldi. Güneye eğimli, 15 km uzunluğundaki bir bindirme fayı üzerinde 3 metreden fazla ters kayma oluşturdu ve Santa Susana Dağları’nı 70 santimetreye kadar yükseltti. Başlıca nedeni, depreme yol açan fayın doğrudan kentin altında bulunması olmak üzere, 1971 olayından kat kat fazla hasara yol açtı (Jones et al. 1994). Can kaybı ve maliyet rakamları tartışmalıdır. History.com (2009) 57 ölü ve 20 milyar doları aşan hasar bildirir; Shaw and Shearer (1999) 35 milyar doları aşan hasardan söz eder; Pratt et al. (2002) ise 40 milyar dolardan fazla hasar ve 33 ölü aktarır. Hem 1987 hem de 1994 depremleri, kırılmadan önce bilinmeyen bindirmeler üzerinde meydana geldi (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Büyüklükleriyle dört depremi gösteren grafik: 1933 Long Beach Mw 6,4, 1971 San Fernando M 6,6, 1987 Whittier Narrows M 5,9, 1994 Northridge Mw 6,7.",
+            "caption": "Belirleyici dört deprem; büyüklük türleri kaynaklarda verildiği şekliyle. Shaw et al. (2002), Whittier Narrows için Mw 6,0 verir."
+          },
+          {
+            "alt": "İki çubuk grafik. Ölü sayısı: History.com’da 57, Pratt et al.’da 33. Hasar: üç kaynakta 20, 35 ve 40 milyar doların üzerinde.",
+            "caption": "Tartışmalı Northridge rakamları: üç kaynaktaki ölü sayıları ve alt sınır hasar tahminleri (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Havza sarsıntıyı nasıl büyütür",
+        "p": [
+          "Tortullar sarsıntıyı büyütür ve büyütmenin miktarı tortul kalınlığına bağlıdır. Olsen (2000), dokuz deprem senaryosunu simüle etti ve ortalama büyütmenin havza derinliğiyle ilişkili olduğunu buldu. Değerler, 2 km’den ince tortulların üzerinde 1’e yakındır; havzanın en derin (yaklaşık 9 km) ve en dik eğimli kesimlerinin üzerinde ise 6’ya yakın katsayılara ulaşır.",
+          "Villa ve Clayton’ın 2026 tarihli bir çalışması, uzak depremlerden gelen zayıf dalgaları kaydeden 273 geçici sismik istasyon kullanarak havzanın üç boyutlu bir modelini oluşturdu. Los Angeles kent merkezi 10 km’ye varan tortulun üzerinde yer alırken havza kenarlarında kalınlık 1 ile 4 km arasındadır. Düzensiz kenarlar sismik dalgaları odaklayabilir ya da yönlerini değiştirebilir; binalar altlarındaki tortulla aynı ritimde salındığında hasar artar. Northridge depremi sırasında Santa Monica, dalgalar havza kenarı boyunca ilerlediği için beklenenden fazla sarsıntı hasarı gördü. Sarsıntının en güçlü olacağı yerleri göstermek için modelin deprem senaryolarıyla birleştirilmesi gerekir (Pappas 2026).",
+          "Bir San Andreas depremine ilişkin öngörüler, modeller geliştikçe değişti. Güney San Andreas fayında Mw 7,8’lik bir kırılmayı öngören ShakeOut senaryosu, birbirine bağlı tortul havzalardan oluşan bir dalga kılavuzu aracılığıyla Los Angeles’ta güçlü uzun periyotlu büyütme öngörüyordu. Güncellenmiş hız yapısı ve fay geometrisiyle yapılan 2024 tarihli bir revizyon, dalga kılavuzundaki simüle edilmiş uzun periyotlu hareketleri yüzde 60 ile 70 oranında azalttı ve onları önde gelen bir ampirik yer hareketi modeline yaklaştırdı (Yeh and Olsen 2024). Dolayısıyla dalga kılavuzu etkisinin büyüklüğü henüz netleşmiş değildir."
+        ],
+        "figs": [
+          {
+            "alt": "Yaklaşık 10 km derinliğe ulaşan çanak biçimli bir tortul havzanın kesiti; büyütme ince tortulun üzerinde 1’e yakın, en derin ve en dik eğimli kesimlerin üzerinde yaklaşık 6’ya kadar.",
+            "caption": "Havzanın şematik kesiti. Tortul kalınlıkları Pappas (2026), büyütme değerleri Olsen (2000) kaynaklıdır; profilin kendisi temsilidir."
+          }
+        ]
+      },
+      {
+        "h": "Havza kenarları boyunca uzanan faylar",
+        "p": [
+          "Hollywood fayı, doğu Santa Monica Dağları’nın güney kenarı boyunca, Los Angeles Nehri’nden kuzeybatı Beverly Hills’e kadar 14 km uzanır (Dolan et al. 2000). Güney Kaliforniya Deprem Veri Merkezi, fay için yılda 0,33 ile 0,75 mm’lik bir kayma hızı ve fayın tek başına kırılması durumunda Mw 5,8 ile 6,5 arasında olası büyüklükler listeler; fay komşu bir fayla birlikte kırılırsa daha büyük olaylar beklenir (Southern California Earthquake Data Center n.d.). Büyük kırılmalar arasında listelenen yaklaşık 1.600 yıllık aralık, kaynakta bir soru işaretiyle verilmiştir."
+        ]
+      },
+      {
+        "h": "Olasılıklar ve açık sorular",
+        "p": [
+          "Birleşik Kaliforniya Deprem Kırılma Tahmini’nin (Uniform California Earthquake Rupture Forecast) 3. sürümü, Los Angeles bölgesinde en az bir deprem olması için şu 30 yıllık olasılıkları verir: 6,7 büyüklüğü için yüzde 60, 7,0 büyüklüğü için yüzde 46 ve 7,5 büyüklüğü için yüzde 31 (U.S. Geological Survey n.d.b). Bu rakamlar otuz yıllık bir dönemi tanımlar ve herhangi bir tarih vermez. Savage (1994) tarafından yapılan daha eski bir tahmin, bir Poisson süreci varsaydı ve güney Kaliforniya’da 200 yıl içinde 7 ya da daha büyük sekiz deprem saydı. Bu tahmin, 30 yıl içinde en az bir deprem için yüzde 67 (artı eksi yüzde 23), San Andreas fay sistemi dışında bir deprem için ise yüzde 52 (artı eksi yüzde 27) olasılık verdi. İki tahmin alan ve yöntem bakımından farklılık gösterdiğinden karşılaştırma dikkat gerektirir.",
+          "Üç soru açık kalmaktadır. Puente Hills bindirmesinin tekrarlanma ve kayma geçmişi tartışmalıdır. Havza dalga kılavuzu büyütmesinin şiddeti, kullanılan hız modeline bağlıdır. Belirleyici dört depremden ikisi önceden bilinmeyen fayları kırdı; dolayısıyla havzanın altındaki kör bindirmelerin kataloğu eksik olabilir."
+        ],
+        "figs": [
+          {
+            "alt": "Çubuk grafik: 6,7 ya da daha büyük için yüzde 60, 7,0 ya da daha büyük için yüzde 46, 7,5 ya da daha büyük için yüzde 31.",
+            "caption": "Los Angeles bölgesinde en az bir deprem olmasının otuz yıllık olasılıkları (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Los Angeles neden depremlere yatkındır?",
+        "a": "Los Angeles bölgesi sıkıştırılmaktadır: jeodezik veriler, metropol alanı boyunca yılda 8 ile 9 mm’lik kuzey-güney yönlü bir kısalma gösterir ve bu kısalma San Andreas fayının Büyük Dirsek’i ile ilişkilidir. Bu kısalmayı, birçoğu kör olan bindirme fayları karşılar; bu faylar hasara yol açan birkaç deprem üretmiştir ve Mw 7,0 ya da daha büyük olaylar üretebilir."
+      },
+      {
+        "q": "Puente Hills bindirmesi nedir?",
+        "a": "Los Angeles metropol alanının altında yer alan ve 1999’da sismik yansıma profilleri, petrol kuyusu verileri ve yeniden konumlandırılmış depremler yardımıyla belirlenen aktif bir kör bindirme fayıdır. Kuzeye eğimli, toplam uzunluğu 40 km’yi aşan üç rampa segmentinden oluşan bir sistemdir; 1987 Whittier Narrows depremini üretmiştir ve üzerinde kıvrımlanmış tortullar, son 11.000 yılda Mw 7,2 ile 7,5 arasında en az dört depremin kaydını taşır."
+      },
+      {
+        "q": "Kör bindirme fayı nedir?",
+        "a": "Yüzeye ulaşmayan, bu nedenle yerin altında gizli kalan ve doğrudan haritalanamayan bir bindirme fayıdır. Los Angeles’ın altındaki kör bindirmeler sismik yansıma profilleri, kuyu verileri ve deprem konumlarıyla bulunur; hem 1987 Whittier Narrows hem de 1994 Northridge depremleri, kırılmadan önce bilinmeyen bindirmeler üzerinde meydana geldi."
+      },
+      {
+        "q": "Los Angeles’ın riskini hangi depremler şekillendirdi?",
+        "a": "Dört olay: okul binaları için Field Yasası’na yol açan 1933 Long Beach depremi (Mw 6,4); 64 kişinin öldüğü 1971 San Fernando depremi (M 6,6); daha önce haritalanmamış bir kör bindirme üzerinde meydana gelen 1987 Whittier Narrows depremi (M 5,9); ve doğrudan kentin altındaki bir bindirme üzerinde meydana gelen 1994 Northridge depremi (Mw 6,7)."
+      },
+      {
+        "q": "Los Angeles Havzası sarsıntıyı neden büyütür?",
+        "a": "Havza, kalınlığı yaklaşık 10 km’ye ulaşan tortullarla doludur ve yumuşak tortullar sismik dalgaları büyütür. Simülasyonlar, 2 km’den ince tortulun üzerinde 1’e yakın, en derin ve en dik eğimli kesimlerin üzerinde ise 6’ya yakın büyütme katsayıları buldu. Düzensiz havza kenarları da dalgaları odaklayabilir; 1994’te Santa Monica’da olduğu gibi."
+      },
+      {
+        "q": "Los Angeles’ta büyük bir deprem olma olasılığı nedir?",
+        "a": "Birleşik Kaliforniya Deprem Kırılma Tahmini’nin 3. sürümü, Los Angeles bölgesinde 30 yıl içinde 6,7 ya da daha büyük en az bir deprem olması için yüzde 60, 7,0 büyüklüğü için yüzde 46 ve 7,5 büyüklüğü için yüzde 31 olasılık verir. Bunlar bir tarih öngörüsü değil, otuz yıllık olasılıklardır."
+      }
+    ]
   }
 }

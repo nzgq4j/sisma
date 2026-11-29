@@ -47,6 +47,16 @@
         "place": "L’Aquila, İtalya",
         "note": "dokuz ay öncesinden gözlemler"
       }
+    },
+    "la_title": "Los Angeles’ı belirleyen dört deprem",
+    "la_county": "Los Angeles County",
+    "la_source": "USGS · OpenStreetMap",
+    "la_names": {
+      "northridge": "Northridge",
+      "sanfernando": "San Fernando",
+      "whittier": "Whittier Narrows",
+      "longbeach": "Long Beach",
+      "losangeles": "Los Angeles"
     }
   },
   "articles": {
@@ -145,6 +155,14 @@
         "jeofizik"
       ],
       "image": "makalede ele alınan deprem ışığı bildirimlerinin zaman çizelgesi: Helike, Yunanistan, MÖ 373; San Francisco, 1906; Matsushiro, Japonya, 1966, ilk fotoğraflar; Saguenay, Quebec, 1988; Pisco ve Lima, Peru, 2007, bir güvenlik kamerasındaki parlamalar; ve L’Aquila, İtalya, 2009"
+    },
+    "los-angeles-basin-earthquakes": {
+      "tags": [
+        "deprem",
+        "LosAngeles",
+        "jeoloji"
+      ],
+      "image": "Los Angeles County’nin vurgulandığı ve dört depremin USGS dış merkezlerinin etiketlendiği Güney Kaliforniya kıyısı haritası: 1933 Long Beach (Mw 6,4), 1971 San Fernando (M 6,6), 1987 Whittier Narrows (M 5,9) ve 1994 Northridge (Mw 6,7); Los Angeles kent merkezi de işaretli"
     }
   }
 }

@@ -47,6 +47,16 @@
         "place": "L'Aquila, Itália",
         "note": "relatos desde nove meses antes"
       }
+    },
+    "la_title": "Quatro terremotos decisivos em Los Angeles",
+    "la_county": "Condado de Los Angeles",
+    "la_source": "USGS · OpenStreetMap",
+    "la_names": {
+      "northridge": "Northridge",
+      "sanfernando": "San Fernando",
+      "whittier": "Whittier Narrows",
+      "longbeach": "Long Beach",
+      "losangeles": "Los Angeles"
     }
   },
   "articles": {
@@ -145,6 +155,14 @@
         "geofisica"
       ],
       "image": "uma linha do tempo das luzes de terremoto relatadas discutidas no artigo: Hélice, Grécia, 373 a.C.; São Francisco, 1906; Matsushiro, Japão, 1966, as primeiras fotografias; Saguenay, Quebec, 1988; Pisco e Lima, Peru, 2007, clarões em uma câmera de segurança; e L'Aquila, Itália, 2009"
+    },
+    "los-angeles-basin-earthquakes": {
+      "tags": [
+        "terremoto",
+        "losangeles",
+        "geologia"
+      ],
+      "image": "um mapa da costa do sul da Califórnia com o Condado de Los Angeles destacado e os epicentros do USGS de quatro terremotos identificados: Long Beach 1933 (Mw 6,4), San Fernando 1971 (M 6,6), Whittier Narrows 1987 (M 5,9) e Northridge 1994 (Mw 6,7), com o centro de Los Angeles marcado"
     }
   }
 }

@@ -1038,5 +1038,109 @@
         "a": "Por ahora, no. Se han descrito algunas luces días antes de un terremoto, pero las ventanas de avistamiento pueden ser largas (en torno al terremoto de L'Aquila de 2009 fueron desde unos nueve meses antes del sismo hasta cinco meses después), los recuentos sufren sesgo de muestreo e infranotificación, y el mecanismo propuesto carece de mediciones directas durante un terremoto."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "Terremotos en la cuenca de Los Ángeles: cabalgamientos ciegos, sedimentos profundos y cuatro eventos decisivos",
+    "dek": "Los Ángeles se asienta sobre una cuenca profunda rellena de sedimentos y atravesada por fallas que no llegan a la superficie. Así se formó la cuenca, estos son los cuatro terremotos que definieron su riesgo y esto es lo que dicen las probabilidades.",
+    "sections": [
+      {
+        "h": "Una cuenca creada por rotación y compresión",
+        "p": [
+          "La cuenca de Los Ángeles es una depresión sedimentaria profunda y estrecha de unos 50 km de longitud, con sedimentos de hasta 10 km de espesor en su punto más profundo (Scharer, Dolan, and Treiman 2015). Se formó entre el Mioceno inferior y el medio, hace aproximadamente de 17 a 13 millones de años, cuando la corteza se extendió a medida que las Cordilleras Transversales occidentales rotaban en torno a un eje vertical (Ingersoll 2020). Allí se han acumulado capas de sedimentos durante al menos 15 millones de años (Pappas 2026).",
+          "Hoy, esa misma región está sometida a compresión. Los datos geodésicos muestran un acortamiento norte-sur de 8 a 9 mm al año a través del área metropolitana de Los Ángeles, asociado a la Gran Curva (Big Bend) de la falla de San Andrés. Rollins et al. (2018) relacionan este acortamiento con varios terremotos de cabalgamiento destructivos del siglo XX y con posibles terremotos de Mw 7,0 o más. Las fallas de cabalgamiento situadas bajo la ciudad suelen ser ciegas, es decir, están ocultas bajo la superficie, lo que complica los esfuerzos por evaluar y reducir su peligrosidad (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Cabalgamientos ciegos bajo la ciudad",
+        "p": [
+          "Shaw and Shearer (1999) utilizaron perfiles de sísmica de reflexión, datos de pozos petrolíferos y terremotos relocalizados para identificar un cabalgamiento ciego activo bajo el área metropolitana de Los Ángeles, al que llamaron cabalgamiento de Puente Hills. Shaw et al. (2002) lo cartografiaron como un sistema de tres segmentos de rampa buzantes hacia el norte que se extiende más de 40 km bajo el norte de la cuenca. Fue el origen del terremoto de Whittier Narrows de 1987 (Shaw et al. 2002). Una guía de campo de la Seismological Society of America señala los cabalgamientos ciegos de Puente Hills y Compton como los dos mayores sistemas de cabalgamientos ciegos activos bajo la zona visible desde Griffith Park (Scharer, Dolan, and Treiman 2015).",
+          "Los datos de sondeos en sedimentos jóvenes plegados sobre el cabalgamiento de Puente Hills documentan al menos cuatro grandes terremotos de Mw 7,2 a 7,5 durante los últimos 11 000 años (Dolan, Christofferson, and Shaw 2003). Cuando se publicaron los resultados, Lucy Jones, del Servicio Geológico de Estados Unidos, afirmó que las pruebas de grandes terremotos bajo el centro de la ciudad diferían mucho de lo que se sabía en la década de 1970, cuando se construyó buena parte del centro, y el ingeniero estructural Thomas Heaton calificó la sacudida y el desplazamiento del terreno esperados en esos eventos como el peor escenario posible para una ciudad (Christian Science Monitor 2003). La recurrencia de estos eventos es objeto de debate. Bergen et al. (2017) indican que la velocidad de deslizamiento del segmento occidental, situado bajo el centro, se aceleró de unos 0,22 mm al año en el Pleistoceno superior a unos 1,33 mm al año en el Holoceno. Concluyen que el tamaño o la frecuencia de los terremotos en ese segmento ha aumentado con el tiempo, lo que pone en entredicho el modelo de terremoto característico."
+        ],
+        "figs": [
+          {
+            "alt": "Gráfico de barras de velocidades de deslizamiento en milímetros al año: segmento occidental del cabalgamiento de Puente Hills, 0,22 en el Pleistoceno superior y 1,33 en el Holoceno; falla de Hollywood, de 0,33 a 0,75.",
+            "caption": "Velocidades de deslizamiento citadas para el segmento occidental del cabalgamiento de Puente Hills (Bergen et al. 2017) y para la falla de Hollywood, esta última mostrada como el intervalo que figura en la fuente (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Cuatro terremotos que definieron el riesgo",
+        "p": [
+          "El terremoto de Long Beach de 1933 (Mw 6,4) se produjo a las 5:54 de la tarde del 10 de marzo en la falla de Newport-Inglewood (California Geological Survey n.d.). Un análisis posterior de Hough y Graves situó la ruptura a unos 25 km a lo largo de la falla (U.S. Geological Survey n.d.a). Los edificios escolares sufrieron daños graves, y el poder legislativo del estado aprobó la Ley Field un mes después (California Geological Survey n.d.).",
+          "El terremoto de San Fernando de 1971 (M 6,6) se produjo a las 6:00 de la mañana del 9 de febrero. Fue el peor terremoto que afectó a una zona urbana de California desde 1933, con 64 muertos y daños por más de 500 millones de dólares. La presa Lower Van Norman estuvo a punto de colapsar (U.S. Geological Survey n.d.c).",
+          "El terremoto de Whittier Narrows de 1987 se produjo a las 7:42 de la mañana del 1 de octubre, con epicentro en Rosemead, y fue el primer gran terremoto que se sintió en el sur de California en casi una generación. Causó ocho muertos y dañó unas 10 000 estructuras, con un coste estimado de 358 millones de dólares. La fuente fue un cabalgamiento ciego no cartografiado hasta entonces, que hoy forma parte del sistema de Puente Hills (KCET n.d.). La mayoría de las fuentes dan una magnitud de 5,9, y Shaw et al. (2002), de Mw 6,0. Lin and Stein (1989) estimaron un periodo de repetición de unos 200 años en Whittier Narrows si esa falla se caracteriza por terremotos de magnitud inferior a 6, y un intervalo de recurrencia de 5 a 18 años dentro de una franja de 150 km de longitud del norte de la cuenca.",
+          "El terremoto de Northridge de 1994 (Mw 6,7) se produjo a las 4:30 de la madrugada del 17 de enero. Generó más de 3 metros de deslizamiento inverso en una falla de cabalgamiento buzante hacia el sur de 15 km de longitud y elevó las montañas de Santa Susana hasta 70 centímetros. Causó muchas veces más daños que el evento de 1971, sobre todo porque la falla que lo originó se encuentra directamente bajo la ciudad (Jones et al. 1994). Las cifras de víctimas y de costes son objeto de debate. History.com (2009) da 57 muertos y daños superiores a 20 000 millones de dólares, Shaw and Shearer (1999) citan daños por encima de 35 000 millones de dólares, y Pratt et al. (2002), más de 40 000 millones de dólares y 33 muertos. Tanto el terremoto de 1987 como el de 1994 se produjeron en cabalgamientos que se desconocían antes de su ruptura (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Gráfico de cuatro terremotos con sus magnitudes: Long Beach 1933, Mw 6,4; San Fernando 1971, M 6,6; Whittier Narrows 1987, M 5,9; Northridge 1994, Mw 6,7.",
+            "caption": "Los cuatro terremotos decisivos, con el tipo de magnitud que indican las fuentes. Shaw et al. (2002) dan Mw 6,0 para Whittier Narrows."
+          },
+          {
+            "alt": "Dos gráficos de barras. Muertos: 57 según History.com y 33 según Pratt et al. Daños: más de 20 000, 35 000 y 40 000 millones de dólares en tres fuentes.",
+            "caption": "Cifras discutidas de Northridge: muertos y estimaciones mínimas de daños en tres fuentes (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Cómo amplifica la cuenca la sacudida",
+        "p": [
+          "Los sedimentos amplifican la sacudida, y la magnitud del efecto depende de su espesor. Olsen (2000) simuló nueve escenarios de terremoto y comprobó que la amplificación media se correlaciona con la profundidad de la cuenca. Los valores son cercanos a la unidad sobre sedimentos de menos de 2 km de espesor y alcanzan factores cercanos a 6 sobre las partes más profundas (unos 9 km) y de bordes más inclinados de la cuenca.",
+          "Un estudio de 2026 de Villa y Clayton utilizó 273 estaciones sísmicas temporales, que registraron ondas débiles de terremotos lejanos, para construir un modelo tridimensional de la cuenca. El centro de Los Ángeles se sitúa sobre hasta 10 km de sedimentos, mientras que en los bordes de la cuenca el espesor es de 1 a 4 km. Los bordes irregulares pueden concentrar o desviar las ondas sísmicas, y los daños aumentan cuando los edificios oscilan al mismo ritmo que los sedimentos que tienen debajo. Durante el terremoto de Northridge, Santa Mónica sufrió más daños por la sacudida de lo esperado porque las ondas viajaron a lo largo del borde de la cuenca. El modelo debe combinarse con escenarios de terremotos para mostrar dónde sería más fuerte la sacudida (Pappas 2026).",
+          "Las predicciones para un terremoto en la falla de San Andrés cambiaron a medida que mejoraron los modelos. El escenario ShakeOut, de una ruptura de Mw 7,8 en el tramo sur de la falla de San Andrés, predecía una fuerte amplificación de periodo largo en Los Ángeles a través de una guía de ondas formada por cuencas sedimentarias interconectadas. Una revisión de 2024, con una estructura de velocidades y una geometría de falla actualizadas, redujo entre un 60 y un 70 % los movimientos de periodo largo simulados en la guía de ondas, acercándolos a uno de los principales modelos empíricos de movimiento del suelo (Yeh and Olsen 2024). Por tanto, la magnitud del efecto de guía de ondas sigue sin resolverse."
+        ],
+        "figs": [
+          {
+            "alt": "Sección transversal de una cuenca sedimentaria en forma de cuenco de hasta unos 10 km de profundidad, con una amplificación cercana a 1 sobre sedimentos delgados y de hasta aproximadamente 6 sobre las partes más profundas y de bordes más inclinados.",
+            "caption": "Sección transversal esquemática de la cuenca. Los espesores de sedimento proceden de Pappas (2026) y los valores de amplificación, de Olsen (2000); el perfil en sí es ilustrativo."
+          }
+        ]
+      },
+      {
+        "h": "Fallas en los márgenes de la cuenca",
+        "p": [
+          "La falla de Hollywood se extiende 14 km a lo largo del borde sur de la parte oriental de las montañas de Santa Mónica, desde el río Los Ángeles hasta el noroeste de Beverly Hills (Dolan et al. 2000). El Southern California Earthquake Data Center indica una velocidad de deslizamiento de 0,33 a 0,75 mm al año y magnitudes probables de Mw 5,8 a 6,5 para una ruptura de la falla por sí sola, con eventos mayores si se rompe junto con una falla adyacente (Southern California Earthquake Data Center n.d.). El intervalo indicado de unos 1600 años entre grandes rupturas aparece con un signo de interrogación en la fuente."
+        ]
+      },
+      {
+        "h": "Probabilidades y preguntas abiertas",
+        "p": [
+          "El Uniform California Earthquake Rupture Forecast, versión 3, da las siguientes probabilidades a 30 años de que se produzca al menos un terremoto en la zona de Los Ángeles: un 60 % para magnitud 6,7, un 46 % para magnitud 7,0 y un 31 % para magnitud 7,5 (U.S. Geological Survey n.d.b). Esas cifras describen un periodo de tres décadas y no dan ninguna fecha. Una estimación anterior de Savage (1994) suponía un proceso de Poisson y contaba ocho terremotos de magnitud 7 o superior en el sur de California en 200 años. Daba una probabilidad del 67 % (más o menos un 23 %) de al menos uno en 30 años, y del 52 % (más o menos un 27 %) de uno fuera del sistema de fallas de San Andrés. Las dos estimaciones difieren en el área considerada y en el método, por lo que hay que compararlas con cautela.",
+          "Quedan tres preguntas abiertas. La recurrencia y la historia de deslizamiento del cabalgamiento de Puente Hills son objeto de debate. La intensidad de la amplificación por guía de ondas en la cuenca depende del modelo de velocidades utilizado. Dos de los cuatro terremotos decisivos rompieron fallas que se desconocían de antemano, de modo que el catálogo de cabalgamientos ciegos bajo la cuenca puede estar incompleto."
+        ],
+        "figs": [
+          {
+            "alt": "Gráfico de barras: 60 % para magnitud 6,7 o superior, 46 % para 7,0 o superior y 31 % para 7,5 o superior.",
+            "caption": "Probabilidades a treinta años de al menos un terremoto en la zona de Los Ángeles (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "¿Por qué Los Ángeles es propensa a los terremotos?",
+        "a": "La región de Los Ángeles está sometida a compresión: los datos geodésicos muestran un acortamiento norte-sur de 8 a 9 mm al año a través del área metropolitana, asociado a la Gran Curva (Big Bend) de la falla de San Andrés. Ese acortamiento lo absorben fallas de cabalgamiento, muchas de ellas ciegas, que han producido varios terremotos destructivos y podrían producir eventos de Mw 7,0 o más."
+      },
+      {
+        "q": "¿Qué es el cabalgamiento de Puente Hills?",
+        "a": "Una falla de cabalgamiento ciega y activa situada bajo el área metropolitana de Los Ángeles, identificada en 1999 a partir de perfiles de sísmica de reflexión, datos de pozos petrolíferos y terremotos relocalizados. Es un sistema de tres segmentos de rampa buzantes hacia el norte de más de 40 km de longitud, originó el terremoto de Whittier Narrows de 1987, y los sedimentos plegados sobre él registran al menos cuatro terremotos de Mw 7,2 a 7,5 en los últimos 11 000 años."
+      },
+      {
+        "q": "¿Qué es una falla de cabalgamiento ciega?",
+        "a": "Una falla de cabalgamiento que no llega a la superficie, de modo que permanece oculta bajo el terreno y no puede cartografiarse directamente. Los cabalgamientos ciegos bajo Los Ángeles se detectan mediante perfiles de sísmica de reflexión, datos de pozos y la localización de terremotos; tanto el terremoto de Whittier Narrows de 1987 como el de Northridge de 1994 se produjeron en cabalgamientos que se desconocían antes de su ruptura."
+      },
+      {
+        "q": "¿Qué terremotos han definido el riesgo en Los Ángeles?",
+        "a": "Cuatro eventos: el terremoto de Long Beach de 1933 (Mw 6,4), que dio lugar a la Ley Field para los edificios escolares; el terremoto de San Fernando de 1971 (M 6,6), con 64 muertos; el terremoto de Whittier Narrows de 1987 (M 5,9), en un cabalgamiento ciego no cartografiado hasta entonces; y el terremoto de Northridge de 1994 (Mw 6,7), en un cabalgamiento situado directamente bajo la ciudad."
+      },
+      {
+        "q": "¿Por qué la cuenca de Los Ángeles amplifica la sacudida?",
+        "a": "La cuenca está rellena de sedimentos de hasta unos 10 km de espesor, y los sedimentos blandos amplifican las ondas sísmicas. Las simulaciones obtuvieron una amplificación cercana a 1 sobre sedimentos de menos de 2 km de espesor y factores cercanos a 6 sobre las partes más profundas y de bordes más inclinados. Los bordes irregulares de la cuenca también pueden concentrar las ondas, como ocurrió en Santa Mónica en 1994."
+      },
+      {
+        "q": "¿Qué probabilidad hay de un gran terremoto en Los Ángeles?",
+        "a": "El Uniform California Earthquake Rupture Forecast, versión 3, da una probabilidad del 60 % de que se produzca al menos un terremoto de magnitud 6,7 o superior en la zona de Los Ángeles en 30 años, del 46 % para magnitud 7,0 y del 31 % para magnitud 7,5. Son probabilidades a lo largo de tres décadas, no predicciones de una fecha."
+      }
+    ]
   }
 }

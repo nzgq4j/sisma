@@ -2102,5 +2102,232 @@
         "url": "https://www.metabunk.org/goto/post?id=210656"
       }
     ]
+  },
+  {
+    "id": "los-angeles-basin-earthquakes",
+    "icon": "location_city",
+    "tone": "warm",
+    "title": "Earthquakes in the Los Angeles Basin: Blind Thrusts, Deep Sediment and Four Defining Events",
+    "description": "Why Los Angeles shakes: blind thrusts like Puente Hills, deep sediment, the Long Beach, San Fernando, Whittier Narrows and Northridge quakes, and the odds.",
+    "dek": "Los Angeles sits on a deep sediment-filled basin cut by faults that do not reach the surface. Here is how the basin formed, the four earthquakes that defined its risk, and what the probabilities say.",
+    "published": "2026-11-29",
+    "updated": "2026-11-29",
+    "mins": 6,
+    "hashtags": ["earthquake", "LosAngeles", "geology"],
+    "cardImage": "a map of the Southern California coast with Los Angeles County highlighted and the USGS epicentres of four earthquakes labelled: 1933 Long Beach (Mw 6.4), 1971 San Fernando (M 6.6), 1987 Whittier Narrows (M 5.9) and 1994 Northridge (Mw 6.7), with downtown Los Angeles marked",
+    "sections": [
+      {
+        "h": "A Basin Built by Rotation and Squeezing",
+        "p": [
+          "The Los Angeles Basin is a deep, narrow sedimentary trough about 50 km long, with sediment up to 10 km thick at its deepest point (Scharer, Dolan, and Treiman 2015). It formed in the early to middle Miocene, roughly 17 to 13 million years ago, when the crust extended as the western Transverse Ranges rotated about a vertical axis (Ingersoll 2020). Layers of sediment have accumulated there for at least 15 million years (Pappas 2026).",
+          "Today the same region is compressed. Geodetic data show 8 to 9 mm per year of north-south shortening across metropolitan Los Angeles, associated with the Big Bend of the San Andreas fault. Rollins et al. (2018) link this shortening to multiple damaging twentieth-century thrust earthquakes and to possible earthquakes of Mw 7.0 or larger. Thrust faults beneath the city are typically blind, meaning they are concealed below the surface, which complicates efforts to assess and reduce their hazard (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Blind Thrusts Beneath the City",
+        "p": [
+          "Shaw and Shearer (1999) used seismic reflection profiles, oil well data and relocated earthquakes to identify an active blind thrust beneath metropolitan Los Angeles, which they named the Puente Hills thrust. Shaw et al. (2002) mapped it as a system of three north-dipping ramp segments extending more than 40 km beneath the northern basin. It generated the 1987 Whittier Narrows earthquake (Shaw et al. 2002). A field guide for the Seismological Society of America lists the Puente Hills and Compton blind thrusts as the two largest active blind thrust systems beneath the area visible from Griffith Park (Scharer, Dolan, and Treiman 2015).",
+          "Borehole data from young sediments folded above the Puente Hills thrust document at least four large earthquakes of Mw 7.2 to 7.5 during the past 11,000 years (Dolan, Christofferson, and Shaw 2003). When the results appeared, Lucy Jones of the U.S. Geological Survey said the evidence of large earthquakes beneath downtown differed sharply from the understanding of the 1970s, when much of downtown was built, and the structural engineer Thomas Heaton called the shaking and ground displacement expected from such events a worst case for a city (Christian Science Monitor 2003). The recurrence of such events is contested. Bergen et al. (2017) report that the slip rate on the western segment, beneath downtown, accelerated from about 0.22 mm per year in the late Pleistocene to about 1.33 mm per year in the Holocene. They conclude that the size or frequency of earthquakes on that segment has increased over time, which challenges the characteristic earthquake model."
+        ],
+        "figs": [
+          {
+            "src": "/library/los-angeles-basin-earthquakes/figure-1.webp",
+            "w": 1640,
+            "h": 532,
+            "after": 1,
+            "alt": "Bar chart of slip rates in millimeters per year: Puente Hills thrust western segment 0.22 in the late Pleistocene and 1.33 in the Holocene, Hollywood fault 0.33 to 0.75.",
+            "caption": "Slip rates cited for the western segment of the Puente Hills thrust (Bergen et al. 2017) and the Hollywood fault, shown as a listed range (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Four Earthquakes That Defined the Risk",
+        "p": [
+          "The 1933 Long Beach earthquake (Mw 6.4) struck at 5:54 p.m. on 10 March on the Newport-Inglewood fault (California Geological Survey n.d.). Later analysis by Hough and Graves placed the rupture at about 25 km along the fault (U.S. Geological Survey n.d.a). School buildings suffered severe damage, and the state legislature passed the Field Act a month later (California Geological Survey n.d.).",
+          "The 1971 San Fernando earthquake (M 6.6) struck at 6:00 a.m. on 9 February. It was the worst earthquake to hit an urban area of California since 1933, with 64 deaths and more than $500 million in damage. The Lower Van Norman Dam nearly collapsed (U.S. Geological Survey n.d.c).",
+          "The 1987 Whittier Narrows earthquake struck at 7:42 a.m. on 1 October, centered in Rosemead, and was the first major earthquake felt in Southern California in nearly a generation. It caused eight deaths and damaged some 10,000 structures at an estimated cost of $358 million. The source was a previously unmapped blind thrust, now part of the Puente Hills system (KCET n.d.). The magnitude is given as 5.9 in most accounts and as Mw 6.0 in Shaw et al. (2002). Lin and Stein (1989) estimated a repeat time of about 200 years at Whittier Narrows if earthquakes smaller than magnitude 6 characterize that fault, and a recurrence interval of 5 to 18 years within a 150-km-long band of the northern basin.",
+          "The 1994 Northridge earthquake (Mw 6.7) struck at 4:30 a.m. on 17 January. It produced more than 3 meters of reverse slip on a south-dipping thrust fault 15 km long and raised the Santa Susana Mountains by as much as 70 centimeters. It caused many times more damage than the 1971 event, primarily because its causative fault lies directly under the city (Jones et al. 1994). The casualty and cost figures are contested. History.com (2009) gives 57 deaths and damage above $20 billion, Shaw and Shearer (1999) cite damages exceeding $35 billion, and Pratt et al. (2002) cite more than $40 billion and 33 deaths. Both the 1987 and 1994 earthquakes occurred on thrusts that were unknown before they ruptured (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "src": "/library/los-angeles-basin-earthquakes/figure-2.webp",
+            "w": 1458,
+            "h": 593,
+            "after": -1,
+            "alt": "Chart of four earthquakes with magnitudes: 1933 Long Beach Mw 6.4, 1971 San Fernando M 6.6, 1987 Whittier Narrows M 5.9, 1994 Northridge Mw 6.7.",
+            "caption": "The four defining earthquakes, with magnitude types as given in the sources. Shaw et al. (2002) give Mw 6.0 for Whittier Narrows."
+          },
+          {
+            "src": "/library/los-angeles-basin-earthquakes/figure-3.webp",
+            "w": 1413,
+            "h": 520,
+            "after": 3,
+            "alt": "Two bar charts. Deaths: 57 in History.com and 33 in Pratt et al. Damage: more than 20, 35 and 40 billion dollars in three sources.",
+            "caption": "Contested Northridge figures: deaths and lower-bound damage estimates in three sources (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "How the Basin Amplifies Shaking",
+        "p": [
+          "Sediment amplifies shaking, and the amount depends on its thickness. Olsen (2000) simulated nine earthquake scenarios and found that average amplification correlates with basin depth. Values are near unity above sediments thinner than 2 km and reach factors near 6 above the deepest (about 9 km) and steepest-dipping parts of the basin.",
+          "A 2026 study by Villa and Clayton used 273 temporary seismic stations, which recorded faint waves from distant earthquakes, to build a three-dimensional model of the basin. Downtown Los Angeles lies above up to 10 km of sediment, while the basin edges are 1 to 4 km thick. Irregular edges can focus or redirect seismic waves, and damage increases when buildings sway in step with the sediment beneath them. During the Northridge earthquake, Santa Monica suffered more shaking damage than expected because waves traveled along the basin edge. The model must be combined with earthquake scenarios to show where shaking would be strongest (Pappas 2026).",
+          "Predictions for a San Andreas earthquake changed as models improved. The ShakeOut scenario of an Mw 7.8 rupture on the southern San Andreas fault predicted strong long-period amplification in Los Angeles through a waveguide of interconnected sedimentary basins. A 2024 revision with updated velocity structure and fault geometry reduced the simulated long-period motions in the waveguide by 60 to 70 percent, bringing them closer to a leading empirical ground-motion model (Yeh and Olsen 2024). The size of the waveguide effect is therefore unsettled."
+        ],
+        "figs": [
+          {
+            "src": "/library/los-angeles-basin-earthquakes/figure-4.webp",
+            "w": 1156,
+            "h": 563,
+            "after": 1,
+            "alt": "Cross-section of a bowl-shaped sedimentary basin up to about 10 km deep, with amplification near 1 over thin sediment and up to about 6 over the deepest, steepest-dipping parts.",
+            "caption": "Schematic cross-section of the basin. Sediment thicknesses are from Pappas (2026) and amplification values from Olsen (2000); the profile itself is illustrative."
+          }
+        ]
+      },
+      {
+        "h": "Faults Along the Basin Margins",
+        "p": [
+          "The Hollywood fault extends 14 km along the southern edge of the eastern Santa Monica Mountains, from the Los Angeles River to northwestern Beverly Hills (Dolan et al. 2000). The Southern California Earthquake Data Center lists a slip rate of 0.33 to 0.75 mm per year and probable magnitudes of Mw 5.8 to 6.5 for a rupture of the fault alone, with larger events if it ruptures together with an adjacent fault (Southern California Earthquake Data Center n.d.). The listed interval of about 1,600 years between major ruptures has a question mark in the source."
+        ]
+      },
+      {
+        "h": "Probabilities and Open Questions",
+        "p": [
+          "The Uniform California Earthquake Rupture Forecast, version 3, gives the following 30-year probabilities for at least one earthquake in the Los Angeles area: 60 percent for magnitude 6.7, 46 percent for magnitude 7.0 and 31 percent for magnitude 7.5 (U.S. Geological Survey n.d.b). Those figures describe a span of three decades and give no date. An earlier estimate by Savage (1994) assumed a Poisson process and counted eight earthquakes of magnitude 7 or larger in southern California over 200 years. It gave a 67 percent chance (plus or minus 23 percent) of at least one in 30 years, and 52 percent (plus or minus 27 percent) for one off the San Andreas fault system. The two estimates differ in area and method, so comparison requires care.",
+          "Three questions remain open. The recurrence and slip history of the Puente Hills thrust is disputed. The strength of basin waveguide amplification depends on the velocity model used. Two of the four defining earthquakes ruptured faults that were unknown beforehand, so the catalog of blind thrusts beneath the basin may be incomplete."
+        ],
+        "figs": [
+          {
+            "src": "/library/los-angeles-basin-earthquakes/figure-5.webp",
+            "w": 1492,
+            "h": 532,
+            "after": 0,
+            "alt": "Bar chart: 60 percent for magnitude 6.7 or larger, 46 percent for 7.0 or larger, 31 percent for 7.5 or larger.",
+            "caption": "Thirty-year probabilities of at least one earthquake in the Los Angeles area (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why is Los Angeles prone to earthquakes?",
+        "a": "The Los Angeles region is being squeezed: geodetic data show 8 to 9 mm per year of north-south shortening across the metropolitan area, associated with the Big Bend of the San Andreas fault. That shortening is taken up by thrust faults, many of them blind, which have produced several damaging earthquakes and could produce events of Mw 7.0 or larger."
+      },
+      {
+        "q": "What is the Puente Hills thrust?",
+        "a": "An active blind thrust fault beneath metropolitan Los Angeles, identified in 1999 from seismic reflection profiles, oil well data and relocated earthquakes. It is a system of three north-dipping ramp segments more than 40 km long, it generated the 1987 Whittier Narrows earthquake, and sediments folded above it record at least four earthquakes of Mw 7.2 to 7.5 in the past 11,000 years."
+      },
+      {
+        "q": "What is a blind thrust fault?",
+        "a": "A thrust fault that does not reach the surface, so it is concealed beneath the ground and cannot be mapped directly. Blind thrusts under Los Angeles are found with seismic reflection profiles, well data and earthquake locations; both the 1987 Whittier Narrows and 1994 Northridge earthquakes occurred on thrusts that were unknown before they ruptured."
+      },
+      {
+        "q": "Which earthquakes have shaped the Los Angeles risk?",
+        "a": "Four events: the 1933 Long Beach earthquake (Mw 6.4), which led to the Field Act for school buildings; the 1971 San Fernando earthquake (M 6.6), with 64 deaths; the 1987 Whittier Narrows earthquake (M 5.9), on a previously unmapped blind thrust; and the 1994 Northridge earthquake (Mw 6.7), on a thrust directly under the city."
+      },
+      {
+        "q": "Why does the Los Angeles Basin amplify shaking?",
+        "a": "The basin is filled with sediment up to about 10 km thick, and soft sediment amplifies seismic waves. Simulations found amplification near 1 above sediment thinner than 2 km and factors near 6 above the deepest, steepest-dipping parts. Irregular basin edges can also focus waves, as at Santa Monica in 1994."
+      },
+      {
+        "q": "How likely is a large earthquake in Los Angeles?",
+        "a": "The Uniform California Earthquake Rupture Forecast, version 3, gives a 60 percent chance of at least one magnitude 6.7 or larger earthquake in the Los Angeles area within 30 years, 46 percent for magnitude 7.0 and 31 percent for magnitude 7.5. These are probabilities over three decades, not predictions of a date."
+      }
+    ],
+    "refs": [
+      {
+        "text": "Bergen, Kristian J., John H. Shaw, Lorraine A. Leon, James F. Dolan, et al. 2017. \"Accelerating Slip Rates on the Puente Hills Blind-Thrust Fault System beneath Metropolitan Los Angeles, California, USA.\" Geology. https://doi.org/10.1130/G38520.1.",
+        "url": "https://doi.org/10.1130/G38520.1"
+      },
+      {
+        "text": "California Geological Survey. n.d. \"The 1933 Long Beach Earthquake.\" https://conservation.ca.gov/cgs/earthquakes/long-beach.",
+        "url": "https://conservation.ca.gov/cgs/earthquakes/long-beach"
+      },
+      {
+        "text": "Christian Science Monitor. 2003. \"L.A. Fault Line Has Geologists Quaking.\" 7 April. https://www.csmonitor.com/2003/0407/p04s01-usgn.html.",
+        "url": "https://www.csmonitor.com/2003/0407/p04s01-usgn.html"
+      },
+      {
+        "text": "Dolan, James F., Shari Christofferson, and John H. Shaw. 2003. \"Recognition of Paleoearthquakes on the Puente Hills Blind Thrust Fault, California.\" Science 300 (5616): 115-118. https://doi.org/10.1126/science.1080593.",
+        "url": "https://doi.org/10.1126/science.1080593"
+      },
+      {
+        "text": "Dolan, James F., et al. 2000. \"Active Tectonics, Paleoseismology, and Seismic Hazards of the Hollywood Fault, Northern Los Angeles Basin, California.\" Southern California Earthquake Center. https://central.scec.org/node/3110.",
+        "url": "https://central.scec.org/node/3110"
+      },
+      {
+        "text": "History.com Editors. 2009. \"1994 Northridge Earthquake.\" Last updated 28 May 2025. https://www.history.com/articles/1994-northridge-earthquake.",
+        "url": "https://www.history.com/articles/1994-northridge-earthquake"
+      },
+      {
+        "text": "Ingersoll, Raymond V. 2020. \"Initiation of the Southern California Bight during Mid-Miocene Transrotation.\" Abstract 17-10, Geological Society of America Cordilleran Section, 116th Annual Meeting. https://gsa.confex.com/gsa/2020CD/webprogram/Paper347194.html.",
+        "url": "https://gsa.confex.com/gsa/2020CD/webprogram/Paper347194.html"
+      },
+      {
+        "text": "Jones, L., K. Aki, D. Boore, et al. 1994. \"The Magnitude 6.7 Northridge, California, Earthquake of 17 January 1994.\" Science 266 (5184): 389-397. https://doi.org/10.1126/science.266.5184.389.",
+        "url": "https://doi.org/10.1126/science.266.5184.389"
+      },
+      {
+        "text": "KCET. n.d. \"October 1987: 5.9 Whittier Narrows Earthquake Jolts Southern California.\" PBS SoCal. https://pbssocal.org/kcet-50th-anniversary/october-1987-5-9-whittier-narrows-earthquake-jolts-southern-california.",
+        "url": "https://pbssocal.org/kcet-50th-anniversary/october-1987-5-9-whittier-narrows-earthquake-jolts-southern-california"
+      },
+      {
+        "text": "Lin, Jian, and Ross S. Stein. 1989. \"Coseismic Folding, Earthquake Recurrence, and the 1987 Source Mechanism at Whittier Narrows, Los Angeles Basin, California.\" Journal of Geophysical Research 94.",
+        "url": null
+      },
+      {
+        "text": "Olsen, Kim B. 2000. \"Site Amplification in the Los Angeles Basin from Three-Dimensional Modeling of Ground Motion.\" Bulletin of the Seismological Society of America 90 (6B). https://central.scec.org/node/3362.",
+        "url": "https://central.scec.org/node/3362"
+      },
+      {
+        "text": "Pappas, Stephanie. 2026. \"We Now Have an Incredibly Detailed Map to Help Predict Which Areas of LA Are the Most at Risk from 'The Big One.'\" Live Science. https://www.livescience.com/planet-earth/earthquakes/we-now-have-an-incredibly-detailed-map-to-help-predict-which-areas-of-la-are-the-most-at-risk-from-the-big-one.",
+        "url": "https://www.livescience.com/planet-earth/earthquakes/we-now-have-an-incredibly-detailed-map-to-help-predict-which-areas-of-la-are-the-most-at-risk-from-the-big-one"
+      },
+      {
+        "text": "Pratt, Thomas L., John H. Shaw, et al. 2002. \"Shallow Seismic Imaging of Folds above the Puente Hills Blind-Thrust Fault, Los Angeles, California.\" Geophysical Research Letters.",
+        "url": null
+      },
+      {
+        "text": "Rollins, C., et al. 2018. \"Interseismic Strain Accumulation on Faults beneath Los Angeles, California.\" Journal of Geophysical Research: Solid Earth. https://eprints.whiterose.ac.uk/155116/.",
+        "url": "https://eprints.whiterose.ac.uk/155116/"
+      },
+      {
+        "text": "Savage, J. C. 1994. \"Probability of One or More M ≥7 Earthquakes in Southern California in 30 Years.\" Geophysical Research Letters. https://doi.org/10.1029/94GL00190.",
+        "url": "https://doi.org/10.1029/94GL00190"
+      },
+      {
+        "text": "Scharer, Kate, James Dolan, and Jerry Treiman. 2015. \"Faults, Vistas, and Earthquakes in the Northern Los Angeles and Pasadena Region.\" Field trip guide, Seismological Society of America Annual Meeting, 24 April. https://seismosoc.org/wp-content/uploads/2015/03/SSA15_FTGuideFinal2.pdf.",
+        "url": "https://seismosoc.org/wp-content/uploads/2015/03/SSA15_FTGuideFinal2.pdf"
+      },
+      {
+        "text": "Shaw, John H., and Peter M. Shearer. 1999. \"An Elusive Blind-Thrust Fault beneath Metropolitan Los Angeles.\" Science 283 (5407): 1516-1518. https://doi.org/10.1126/science.283.5407.1516.",
+        "url": "https://doi.org/10.1126/science.283.5407.1516"
+      },
+      {
+        "text": "Shaw, John H., Andreas Plesch, James F. Dolan, Thomas L. Pratt, and Peter Fiore. 2002. \"Puente Hills Blind-Thrust System, Los Angeles, California.\" Bulletin of the Seismological Society of America 92 (8): 2946-2960. https://doi.org/10.1785/0120010291.",
+        "url": "https://doi.org/10.1785/0120010291"
+      },
+      {
+        "text": "Southern California Earthquake Data Center. n.d. \"Hollywood Fault.\" https://local.scedc.caltech.edu/earthquake/hollywood.html.",
+        "url": "https://local.scedc.caltech.edu/earthquake/hollywood.html"
+      },
+      {
+        "text": "U.S. Geological Survey. n.d.a. \"M6.4 March 10, 1933 Long Beach, California Earthquake.\" https://www.usgs.gov/programs/earthquake-hazards/science/m64-march-10-1933-long-beach-california-earthquake.",
+        "url": "https://www.usgs.gov/programs/earthquake-hazards/science/m64-march-10-1933-long-beach-california-earthquake"
+      },
+      {
+        "text": "U.S. Geological Survey. n.d.b. \"What Is the Probability That an Earthquake Will Occur in the Los Angeles Area? In the San Francisco Bay Area?\" https://www.usgs.gov/faqs/what-probability-earthquake-will-occur-los-angeles-area-san-francisco-bay-area.",
+        "url": "https://www.usgs.gov/faqs/what-probability-earthquake-will-occur-los-angeles-area-san-francisco-bay-area"
+      },
+      {
+        "text": "U.S. Geological Survey. n.d.c. \"Disaster Helped Nation Prepare for Future Earthquakes: Remembering San Fernando.\" https://www.usgs.gov/news/featured-story/disaster-helped-nation-prepare-future-earthquakes-remembering-san-fernando.",
+        "url": "https://www.usgs.gov/news/featured-story/disaster-helped-nation-prepare-future-earthquakes-remembering-san-fernando"
+      },
+      {
+        "text": "Yeh, Te-Yang, and Kim B. Olsen. 2024. \"Waveguide or Not? Revised Ground Motion Simulations for Greater Los Angeles from the M7.8 ShakeOut Earthquake Scenario.\" Poster 176, Southern California Earthquake Center Annual Meeting, 8 September. https://central.scec.org/node/57207.",
+        "url": "https://central.scec.org/node/57207"
+      }
+    ]
   }
 ]

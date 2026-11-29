@@ -29,6 +29,11 @@
 .section { display: flex; flex-direction: column; gap: 8px; }
 .section h2 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.01em; }
 .section p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); opacity: .86; text-wrap: pretty; }
+/* Figures in In Depth articles: chart images on white (as supplied), framed like the share card, with a caption. */
+.figure { margin: 6px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.figure img { display: block; width: 100%; height: auto; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--line); }
+.figure figcaption { font-size: 13.5px; line-height: 1.5; color: var(--ink2); text-wrap: pretty; }
+.figure figcaption strong { color: var(--ink); font-weight: 700; }
 .next { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border: 1px solid var(--line); border-radius: 20px; color: var(--ink); text-decoration: none; margin-top: 4px; }
 .next:hover { color: var(--ink); background: var(--surface); }
 .next > span:first-child { display: flex; flex-direction: column; gap: 2px; }

@@ -1038,5 +1038,109 @@
         "a": "Pas à l’heure actuelle. Certaines lumières ont été signalées plusieurs jours avant un séisme, mais les fenêtres d’observation peuvent être longues (autour du séisme de L’Aquila de 2009, elles allaient d’environ neuf mois avant la secousse à cinq mois après), les décomptes souffrent du biais d’échantillonnage et de la sous-déclaration, et le mécanisme proposé manque de mesures directes réalisées pendant un séisme."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "Les séismes du bassin de Los Angeles : chevauchements aveugles, sédiments profonds et quatre événements marquants",
+    "dek": "Los Angeles repose sur un bassin profond rempli de sédiments et recoupé par des failles qui n’atteignent pas la surface. Voici comment le bassin s’est formé, les quatre séismes qui ont défini son risque et ce que disent les probabilités.",
+    "sections": [
+      {
+        "h": "Un bassin né d’une rotation et d’une compression",
+        "p": [
+          "Le bassin de Los Angeles est une fosse sédimentaire profonde et étroite d’environ 50 km de long, où les sédiments atteignent jusqu’à 10 km d’épaisseur en son point le plus profond (Scharer, Dolan, and Treiman 2015). Il s’est formé entre le Miocène inférieur et le Miocène moyen, il y a environ 17 à 13 millions d’années, lorsque la croûte s’est étirée tandis que la partie occidentale des Transverse Ranges pivotait autour d’un axe vertical (Ingersoll 2020). Des couches de sédiments s’y accumulent depuis au moins 15 millions d’années (Pappas 2026).",
+          "Aujourd’hui, la même région est comprimée. Les données géodésiques montrent un raccourcissement nord-sud de 8 à 9 mm par an à travers l’agglomération de Los Angeles, associé au Big Bend, le grand coude de la faille de San Andreas. Rollins et al. (2018) relient ce raccourcissement à plusieurs séismes de chevauchement destructeurs du XXe siècle et à de possibles séismes de Mw 7,0 ou plus. Les failles de chevauchement situées sous la ville sont généralement aveugles, c’est-à-dire dissimulées sous la surface, ce qui complique l’évaluation et la réduction de l’aléa qu’elles représentent (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Des chevauchements aveugles sous la ville",
+        "p": [
+          "Shaw and Shearer (1999) ont utilisé des profils de sismique réflexion, des données de puits pétroliers et des séismes relocalisés pour identifier un chevauchement aveugle actif sous l’agglomération de Los Angeles, qu’ils ont baptisé chevauchement de Puente Hills. Shaw et al. (2002) l’ont cartographié comme un système de trois segments en rampe à pendage nord, qui s’étend sur plus de 40 km sous le nord du bassin. C’est lui qui a produit le séisme de Whittier Narrows de 1987 (Shaw et al. 2002). Un guide de terrain rédigé pour la Seismological Society of America désigne les chevauchements aveugles de Puente Hills et de Compton comme les deux plus grands systèmes de chevauchements aveugles actifs sous la zone visible depuis Griffith Park (Scharer, Dolan, and Treiman 2015).",
+          "Des données de forages réalisés dans les sédiments récents plissés au-dessus du chevauchement de Puente Hills attestent d’au moins quatre grands séismes de Mw 7,2 à 7,5 au cours des 11 000 dernières années (Dolan, Christofferson, and Shaw 2003). À la parution de ces résultats, Lucy Jones, de l’Institut d’études géologiques des États-Unis (USGS), a déclaré que la preuve de grands séismes sous le centre-ville tranchait nettement avec ce que l’on savait dans les années 1970, lorsqu’une grande partie du centre-ville a été construite, et l’ingénieur en structures Thomas Heaton a qualifié les secousses et les déplacements du sol attendus lors de tels événements de pire scénario pour une ville (Christian Science Monitor 2003). La récurrence de ces événements fait débat. Bergen et al. (2017) indiquent que la vitesse de glissement du segment occidental, situé sous le centre-ville, est passée d’environ 0,22 mm par an au Pléistocène supérieur à environ 1,33 mm par an à l’Holocène. Ils en concluent que la taille ou la fréquence des séismes sur ce segment a augmenté au fil du temps, ce qui remet en cause le modèle du séisme caractéristique."
+        ],
+        "figs": [
+          {
+            "alt": "Diagramme en barres des vitesses de glissement en millimètres par an : segment occidental du chevauchement de Puente Hills, 0,22 au Pléistocène supérieur et 1,33 à l’Holocène ; faille de Hollywood, 0,33 à 0,75.",
+            "caption": "Vitesses de glissement citées pour le segment occidental du chevauchement de Puente Hills (Bergen et al. 2017) et pour la faille de Hollywood, présentée sous forme de fourchette répertoriée (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Quatre séismes qui ont défini le risque",
+        "p": [
+          "Le séisme de Long Beach de 1933 (Mw 6,4) a frappé le 10 mars à 17 h 54 sur la faille de Newport-Inglewood (California Geological Survey n.d.). Une analyse ultérieure de Hough et Graves a situé la rupture à environ 25 km le long de la faille (U.S. Geological Survey n.d.a). Les bâtiments scolaires ont subi de graves dégâts, et le parlement de l’État a adopté le Field Act un mois plus tard (California Geological Survey n.d.).",
+          "Le séisme de San Fernando de 1971 (M 6,6) a frappé le 9 février à 6 h. Ce fut le pire séisme à toucher une zone urbaine de Californie depuis 1933, avec 64 morts et plus de 500 millions de dollars de dégâts. Le barrage Lower Van Norman a failli céder (U.S. Geological Survey n.d.c).",
+          "Le séisme de Whittier Narrows de 1987 a frappé le 1er octobre à 7 h 42, avec un épicentre à Rosemead ; ce fut le premier séisme majeur ressenti en Californie du Sud depuis près d’une génération. Il a fait huit morts et endommagé quelque 10 000 constructions, pour un coût estimé à 358 millions de dollars. La source était un chevauchement aveugle jusque-là non cartographié, qui fait aujourd’hui partie du système de Puente Hills (KCET n.d.). La magnitude est donnée à 5,9 dans la plupart des récits et à Mw 6,0 par Shaw et al. (2002). Lin and Stein (1989) ont estimé un temps de retour d’environ 200 ans à Whittier Narrows si cette faille est caractérisée par des séismes de magnitude inférieure à 6, et un intervalle de récurrence de 5 à 18 ans dans une bande de 150 km de long dans le nord du bassin.",
+          "Le séisme de Northridge de 1994 (Mw 6,7) a frappé le 17 janvier à 4 h 30. Il a produit plus de 3 mètres de glissement inverse sur une faille de chevauchement à pendage sud longue de 15 km et a soulevé les monts Santa Susana de jusqu’à 70 centimètres. Il a causé bien plus de dégâts que l’événement de 1971, principalement parce que la faille responsable se trouve directement sous la ville (Jones et al. 1994). Les bilans humains et financiers font débat. History.com (2009) fait état de 57 morts et de dégâts supérieurs à 20 milliards de dollars, Shaw and Shearer (1999) citent des dégâts dépassant 35 milliards de dollars, et Pratt et al. (2002) plus de 40 milliards de dollars et 33 morts. Les séismes de 1987 et de 1994 se sont tous deux produits sur des chevauchements inconnus avant leur rupture (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Graphique de quatre séismes et de leurs magnitudes : Long Beach 1933, Mw 6,4 ; San Fernando 1971, M 6,6 ; Whittier Narrows 1987, M 5,9 ; Northridge 1994, Mw 6,7.",
+            "caption": "Les quatre séismes marquants, avec les types de magnitude indiqués dans les sources. Shaw et al. (2002) donnent Mw 6,0 pour Whittier Narrows."
+          },
+          {
+            "alt": "Deux diagrammes en barres. Morts : 57 selon History.com et 33 selon Pratt et al. Dégâts : plus de 20, 35 et 40 milliards de dollars selon trois sources.",
+            "caption": "Les chiffres contestés de Northridge : morts et estimations minimales des dégâts selon trois sources (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Comment le bassin amplifie les secousses",
+        "p": [
+          "Les sédiments amplifient les secousses, et l’ampleur de cette amplification dépend de leur épaisseur. Olsen (2000) a simulé neuf scénarios de séisme et constaté que l’amplification moyenne est corrélée à la profondeur du bassin. Les valeurs sont proches de 1 au-dessus des sédiments de moins de 2 km d’épaisseur et atteignent des facteurs proches de 6 au-dessus des parties les plus profondes (environ 9 km) et les plus fortement inclinées du bassin.",
+          "Une étude de Villa et Clayton publiée en 2026 a utilisé 273 stations sismiques temporaires, qui ont enregistré de faibles ondes émises par des séismes lointains, pour construire un modèle tridimensionnel du bassin. Le centre-ville de Los Angeles repose sur jusqu’à 10 km de sédiments, tandis que les bords du bassin n’en comptent que 1 à 4 km. Des bords irréguliers peuvent focaliser ou dévier les ondes sismiques, et les dégâts augmentent lorsque les bâtiments oscillent en phase avec les sédiments sur lesquels ils reposent. Lors du séisme de Northridge, Santa Monica a subi des dégâts dus aux secousses plus importants que prévu, parce que des ondes se sont propagées le long du bord du bassin. Le modèle doit être combiné à des scénarios de séisme pour montrer où les secousses seraient les plus fortes (Pappas 2026).",
+          "Les prévisions concernant un séisme sur la faille de San Andreas ont évolué à mesure que les modèles s’amélioraient. Le scénario ShakeOut d’une rupture de Mw 7,8 sur la partie sud de la faille de San Andreas prévoyait une forte amplification des ondes de longue période à Los Angeles, par l’intermédiaire d’un guide d’ondes formé de bassins sédimentaires interconnectés. Une révision de 2024, intégrant une structure de vitesses et une géométrie de faille actualisées, a réduit de 60 à 70 % les mouvements de longue période simulés dans le guide d’ondes, ce qui les rapproche d’un modèle empirique de mouvement du sol de référence (Yeh and Olsen 2024). L’ampleur de l’effet de guide d’ondes n’est donc pas établie."
+        ],
+        "figs": [
+          {
+            "alt": "Coupe d’un bassin sédimentaire en forme de cuvette, profond d’environ 10 km au maximum, avec une amplification proche de 1 au-dessus des sédiments minces et allant jusqu’à environ 6 au-dessus des parties les plus profondes et les plus fortement inclinées.",
+            "caption": "Coupe schématique du bassin. Les épaisseurs de sédiments proviennent de Pappas (2026) et les valeurs d’amplification d’Olsen (2000) ; le profil lui-même est illustratif."
+          }
+        ]
+      },
+      {
+        "h": "Les failles des bordures du bassin",
+        "p": [
+          "La faille de Hollywood s’étend sur 14 km le long de la bordure sud de la partie orientale des monts Santa Monica, de la Los Angeles River au nord-ouest de Beverly Hills (Dolan et al. 2000). Le Southern California Earthquake Data Center lui attribue une vitesse de glissement de 0,33 à 0,75 mm par an et des magnitudes probables de Mw 5,8 à 6,5 pour une rupture de la faille seule, avec des événements plus importants si elle rompt en même temps qu’une faille voisine (Southern California Earthquake Data Center n.d.). L’intervalle répertorié d’environ 1 600 ans entre deux ruptures majeures est suivi d’un point d’interrogation dans la source."
+        ]
+      },
+      {
+        "h": "Probabilités et questions ouvertes",
+        "p": [
+          "La version 3 de l’Uniform California Earthquake Rupture Forecast donne les probabilités suivantes, sur 30 ans, d’au moins un séisme dans la région de Los Angeles : 60 % pour une magnitude de 6,7, 46 % pour une magnitude de 7,0 et 31 % pour une magnitude de 7,5 (U.S. Geological Survey n.d.b). Ces chiffres portent sur une période de trois décennies et ne donnent aucune date. Une estimation antérieure de Savage (1994) supposait un processus de Poisson et recensait huit séismes de magnitude 7 ou plus en Californie du Sud sur 200 ans. Elle donnait 67 % de chances (plus ou moins 23 %) d’en connaître au moins un en 30 ans, et 52 % (plus ou moins 27 %) pour un séisme hors du système de failles de San Andreas. Les deux estimations diffèrent par la zone étudiée et par la méthode, si bien que leur comparaison demande de la prudence.",
+          "Trois questions restent ouvertes. La récurrence et l’histoire du glissement du chevauchement de Puente Hills sont débattues. L’intensité de l’amplification par le guide d’ondes des bassins dépend du modèle de vitesses utilisé. Deux des quatre séismes marquants ont rompu des failles inconnues jusque-là, si bien que l’inventaire des chevauchements aveugles sous le bassin est peut-être incomplet."
+        ],
+        "figs": [
+          {
+            "alt": "Diagramme en barres : 60 % pour une magnitude de 6,7 ou plus, 46 % pour 7,0 ou plus, 31 % pour 7,5 ou plus.",
+            "caption": "Probabilités sur trente ans d’au moins un séisme dans la région de Los Angeles (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Pourquoi Los Angeles est-elle exposée aux séismes ?",
+        "a": "La région de Los Angeles est comprimée : les données géodésiques montrent un raccourcissement nord-sud de 8 à 9 mm par an à travers l’agglomération, associé au Big Bend, le grand coude de la faille de San Andreas. Ce raccourcissement est absorbé par des failles de chevauchement, souvent aveugles, qui ont produit plusieurs séismes destructeurs et pourraient produire des événements de Mw 7,0 ou plus."
+      },
+      {
+        "q": "Qu’est-ce que le chevauchement de Puente Hills ?",
+        "a": "Une faille de chevauchement aveugle active située sous l’agglomération de Los Angeles, identifiée en 1999 à partir de profils de sismique réflexion, de données de puits pétroliers et de séismes relocalisés. Il s’agit d’un système de trois segments en rampe à pendage nord, long de plus de 40 km ; il a produit le séisme de Whittier Narrows de 1987, et les sédiments plissés au-dessus de lui enregistrent au moins quatre séismes de Mw 7,2 à 7,5 au cours des 11 000 dernières années."
+      },
+      {
+        "q": "Qu’est-ce qu’une faille de chevauchement aveugle ?",
+        "a": "Une faille de chevauchement qui n’atteint pas la surface : elle est donc dissimulée dans le sous-sol et ne peut pas être cartographiée directement. Sous Los Angeles, les chevauchements aveugles sont repérés grâce aux profils de sismique réflexion, aux données de puits et à la localisation des séismes ; les séismes de Whittier Narrows en 1987 et de Northridge en 1994 se sont tous deux produits sur des chevauchements inconnus avant leur rupture."
+      },
+      {
+        "q": "Quels séismes ont façonné le risque à Los Angeles ?",
+        "a": "Quatre événements : le séisme de Long Beach de 1933 (Mw 6,4), qui a conduit au Field Act sur les bâtiments scolaires ; le séisme de San Fernando de 1971 (M 6,6), qui a fait 64 morts ; le séisme de Whittier Narrows de 1987 (M 5,9), sur un chevauchement aveugle jusque-là non cartographié ; et le séisme de Northridge de 1994 (Mw 6,7), sur un chevauchement situé directement sous la ville."
+      },
+      {
+        "q": "Pourquoi le bassin de Los Angeles amplifie-t-il les secousses ?",
+        "a": "Le bassin est rempli de sédiments atteignant environ 10 km d’épaisseur, et les sédiments meubles amplifient les ondes sismiques. Les simulations ont mis en évidence une amplification proche de 1 au-dessus des sédiments de moins de 2 km d’épaisseur et des facteurs proches de 6 au-dessus des parties les plus profondes et les plus fortement inclinées. Les bords irréguliers du bassin peuvent aussi focaliser les ondes, comme à Santa Monica en 1994."
+      },
+      {
+        "q": "Quelle est la probabilité d’un grand séisme à Los Angeles ?",
+        "a": "La version 3 de l’Uniform California Earthquake Rupture Forecast donne 60 % de chances d’au moins un séisme de magnitude 6,7 ou plus dans la région de Los Angeles en 30 ans, 46 % pour une magnitude de 7,0 et 31 % pour une magnitude de 7,5. Il s’agit de probabilités sur trois décennies, et non de prédictions d’une date."
+      }
+    ]
   }
 }
