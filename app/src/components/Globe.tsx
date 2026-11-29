@@ -1,7 +1,8 @@
 'use client';
 // 3D globe (design: initGlobe). Canvas d3.geoOrthographic; d3-zoom drives drag-rotate and pinch/wheel zoom
-// (from 0.8× out to where the Map tab switches to street tiles, web-map zoom TILE_FADE_FROM; scale changes only zoom,
-// pans only rotate; finer 1:50m coastlines from web-map zoom DETAIL_FROM); auto-spin 0.12°/frame ÷ zoom; Depth mode draws radial
+// (from 0.8× out to web-map zoom MAX_ZOOM, close enough to tell apart earthquakes a few kilometres apart; scale changes
+// only zoom, pans only rotate; finer 1:50m coastlines from web-map zoom DETAIL_FROM, and 1:10m from FINE_FROM, fetched
+// in cells for the area in view, lib/land-cells.ts); auto-spin 0.12°/frame ÷ zoom; Depth mode draws radial
 // lines scaled 1 − depth/700 × 0.4 coloured by depthColor; plate boundaries. Events use the same markers as the 2D
 // maps, in the style chosen in Me → Map markers (lib/pin.ts, lib/marker-sprite.ts): numbered pins or circles sized by
 // magnitude, magnitude colour (Depth mode: depth colour); a tap picks the nearest marker. Zoomed in, city names as on
@@ -16,7 +17,8 @@ import { tsunamiTone } from '@/lib/tsunami/view';
 import { markerSprite, stampSprite } from '@/lib/marker-sprite';
 import { useMarkerStyle } from '@/components/MarkerStyle';
 import { LAND, SPHERE, useDetailedWorld, useLakes, usePlates } from '@/lib/world';
-import { TILE_FADE_FROM, kForWebZoom } from '@/lib/tiles';
+import { kForWebZoom } from '@/lib/tiles';
+import { landInView } from '@/lib/land-cells';
 import type { Quake } from '@/lib/quakes/types';
 import { useT } from '@/i18n/I18nProvider';
 import { CITIES_FROM, placeLabels, type Box, type City } from '@/lib/cities';
@@ -39,6 +41,10 @@ interface Props {
 const TURN_MS = 700;
 /** Web-map zoom from which the globe draws the finer 1:50m coastlines (the 1:110m ones look coarse closer in). */
 const DETAIL_FROM = 4;
+/** Web-map zoom from which the globe draws Natural Earth 1:10m land, the finest outline it has. */
+const FINE_FROM = 6;
+/** Deepest web-map zoom: about 40 m per pixel, so events a kilometre apart are a marker's width apart. */
+const MAX_ZOOM = 12;
 /** Zoom reached by flyTo (about 30° of the globe across the view). */
 const LOCATE_K = 4;
 
@@ -113,8 +119,8 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = W / 2; cy = H / 2 - 6; R = Math.max(60, Math.min(W * 0.45, (H - 140) / 2));
-      // Deepest zoom: where the Map tab starts showing street tiles. It depends on the globe's size on screen.
-      kMax = kForWebZoom(R, TILE_FADE_FROM);
+      // Deepest zoom, as a web-map zoom; the scale it needs depends on the globe's size on screen.
+      kMax = kForWebZoom(R, MAX_ZOOM);
       if (memo.k > kMax) memo.k = kMax;
       zb?.scaleExtent([0.8, kMax]);
       proj.translate([cx, cy]).scale(R * memo.k);
@@ -217,10 +223,17 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       grd.addColorStop(0, theme.glow); grd.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
       ctx.beginPath(); path(SPHERE); ctx.fillStyle = theme.sea; ctx.fill();
       ctx.beginPath(); path(GRATICULE); ctx.strokeStyle = theme.grat; ctx.lineWidth = 0.7; ctx.stroke();
-      // Land: the 1:110m outline, or the finer 1:50m coastline once zoomed in (fetched the first time it is needed).
+      // Land: the 1:110m outline, the finer 1:50m coastline once zoomed in (fetched the first time it is needed), and
+      // closer still the 1:10m land of the cells in view, once they have all arrived.
       const zwLand = Math.log2((2 * Math.PI * Rs) / 256), fine = detailRef.current;
       if (zwLand >= DETAIL_FROM - 0.5 && !deepAsked) { deepAsked = true; setDeepRef.current(true); }
-      if (fine && zwLand >= DETAIL_FROM) {
+      const rv = proj.rotate();
+      const ten = zwLand >= FINE_FROM - 0.5
+        ? landInView([-rv[0], -rv[1]], Math.asin(Math.min(1, Math.hypot(W, H) / 2 / Rs))) : null;
+      if (ten?.ready && zwLand >= FINE_FROM) {
+        ctx.beginPath(); for (const c of ten.cells) path(c.land); ctx.fillStyle = theme.land; ctx.fill();
+        ctx.beginPath(); for (const c of ten.cells) path(c.coast); ctx.strokeStyle = theme.line; ctx.lineWidth = 0.6; ctx.stroke();
+      } else if (fine && zwLand >= DETAIL_FROM) {
         ctx.beginPath(); path(fine.countries); ctx.fillStyle = theme.land; ctx.fill();
         ctx.beginPath(); path(fine.coast); ctx.strokeStyle = theme.line; ctx.lineWidth = 0.6; ctx.stroke();
       } else {
