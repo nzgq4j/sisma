@@ -1,11 +1,12 @@
 'use client';
 // 3D globe (design: initGlobe). Canvas d3.geoOrthographic; d3-zoom drives drag-rotate and pinch/wheel zoom
-// (0.8–10×: scale changes only zoom, pans only rotate); auto-spin 0.12°/frame ÷ zoom; Depth mode draws radial
+// (from 0.8× out to where the Map tab switches to street tiles, web-map zoom TILE_FADE_FROM; scale changes only zoom,
+// pans only rotate; finer 1:50m coastlines from web-map zoom DETAIL_FROM); auto-spin 0.12°/frame ÷ zoom; Depth mode draws radial
 // lines scaled 1 − depth/700 × 0.4 coloured by depthColor; plate boundaries. Events use the same markers as the 2D
 // maps, in the style chosen in Me → Map markers (lib/pin.ts, lib/marker-sprite.ts): numbered pins or circles sized by
 // magnitude, magnitude colour (Depth mode: depth colour); a tap picks the nearest marker. Zoomed in, city names as on
 // the map (lib/cities.ts), on the side facing the viewer and clear of the markers.
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { geoDistance, geoGraticule10, geoOrthographic, geoPath } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom, zoomIdentity, zoomTransform, type ZoomBehavior } from 'd3-zoom';
@@ -14,7 +15,8 @@ import { dotRadius, markerHit } from '@/lib/pin';
 import { tsunamiTone } from '@/lib/tsunami/view';
 import { markerSprite, stampSprite } from '@/lib/marker-sprite';
 import { useMarkerStyle } from '@/components/MarkerStyle';
-import { LAND, SPHERE, useLakes, usePlates } from '@/lib/world';
+import { LAND, SPHERE, useDetailedWorld, useLakes, usePlates } from '@/lib/world';
+import { TILE_FADE_FROM, kForWebZoom } from '@/lib/tiles';
 import type { Quake } from '@/lib/quakes/types';
 import { useT } from '@/i18n/I18nProvider';
 import { CITIES_FROM, placeLabels, type Box, type City } from '@/lib/cities';
@@ -35,6 +37,8 @@ interface Props {
 }
 /** How long (ms) the turn to a new focus takes. */
 const TURN_MS = 700;
+/** Web-map zoom from which the globe draws the finer 1:50m coastlines (the 1:110m ones look coarse closer in). */
+const DETAIL_FROM = 4;
 /** Zoom reached by flyTo (about 30° of the globe across the view). */
 const LOCATE_K = 4;
 
@@ -65,8 +69,14 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
   const lakeData = useLakes();
   const lakesRef = useRef(lakeData);
   const zoomRef = useRef<{ z: ZoomBehavior<HTMLCanvasElement, unknown>; el: HTMLCanvasElement } | null>(null);
+  // Finer coastlines, loaded the first time the globe is zoomed in far enough.
+  const [deep, setDeep] = useState(false);
+  const detail = useDetailedWorld(deep);
+  const detailRef = useRef(detail);
+  const setDeepRef = useRef(setDeep);
   useEffect(() => {
     live.current = props; localeRef.current = locale; platesRef.current = plateData; lakesRef.current = lakeData; styleRef.current = markerStyle;
+    detailRef.current = detail;
     // Ascending magnitude so the strongest events are drawn last (on top); recomputed only when the data changes.
     if (sorted.current.src !== props.quakes) sorted.current = { src: props.quakes, list: [...props.quakes].sort((a, b) => a.mag - b.mag) };
   });
@@ -81,6 +91,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const wrap = wrapRef.current, cv = canvasRef.current; if (!wrap || !cv) return;
     const ctx = cv.getContext('2d'); if (!ctx) return;
     let W = 0, H = 0, R = 1, cx = 0, cy = 0, raf = 0, frameNo = 0;
+    let kMax = 10, zb: ZoomBehavior<HTMLCanvasElement, unknown> | null = null, deepAsked = false;
     let theme = readTheme();
     const { center } = live.current;
     const proj = geoOrthographic().clipAngle(90).precision(0.6)
@@ -102,6 +113,10 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cx = W / 2; cy = H / 2 - 6; R = Math.max(60, Math.min(W * 0.45, (H - 140) / 2));
+      // Deepest zoom: where the Map tab starts showing street tiles. It depends on the globe's size on screen.
+      kMax = kForWebZoom(R, TILE_FADE_FROM);
+      if (memo.k > kMax) memo.k = kMax;
+      zb?.scaleExtent([0.8, kMax]);
       proj.translate([cx, cy]).scale(R * memo.k);
     };
     resize();
@@ -129,7 +144,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     };
     const onLeave = () => { mouse = null; };
 
-    const z = zoom<HTMLCanvasElement, unknown>().scaleExtent([0.8, 10])
+    const z = zoom<HTMLCanvasElement, unknown>().scaleExtent([0.8, kMax])
       .on('start', e => {
         st.drag = true; st.moved = false; st.turn = null;
         if ((e.sourceEvent as Event | null)?.type === 'mousedown') setCursor('grabbing');
@@ -165,6 +180,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     const sel = select(cv).call(z).on('dblclick.zoom', null).call(z.transform, zoomIdentity.scale(memo.k));
     st.px = 0; st.py = 0; st.pk = memo.k;
     zoomRef.current = { z, el: cv };
+    zb = z;
 
     const frame = () => {
       const p = live.current;
@@ -183,7 +199,7 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
         flyRef.current = null;
         const r = proj.rotate(), to: [number, number] = [-fly.lon, -Math.max(-85, Math.min(85, fly.lat))];
         to[0] = r[0] + ((((to[0] - r[0]) % 360) + 540) % 360) - 180; // the short way round
-        st.turn = { from: [r[0], r[1]], to, t0: reduced() ? -Infinity : performance.now(), k: [memo.k, Math.max(memo.k, LOCATE_K)] };
+        st.turn = { from: [r[0], r[1]], to, t0: reduced() ? -Infinity : performance.now(), k: [memo.k, Math.min(kMax, Math.max(memo.k, LOCATE_K))] };
       }
       if (st.turn) {
         const { from, to, t0, k: zk } = st.turn, u = Math.min(1, (performance.now() - t0) / TURN_MS), e = u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2;
@@ -201,7 +217,15 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
       grd.addColorStop(0, theme.glow); grd.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = grd; ctx.fillRect(0, 0, W, H);
       ctx.beginPath(); path(SPHERE); ctx.fillStyle = theme.sea; ctx.fill();
       ctx.beginPath(); path(GRATICULE); ctx.strokeStyle = theme.grat; ctx.lineWidth = 0.7; ctx.stroke();
-      ctx.beginPath(); path(LAND); ctx.fillStyle = theme.land; ctx.fill(); ctx.strokeStyle = theme.line; ctx.lineWidth = 0.6; ctx.stroke();
+      // Land: the 1:110m outline, or the finer 1:50m coastline once zoomed in (fetched the first time it is needed).
+      const zwLand = Math.log2((2 * Math.PI * Rs) / 256), fine = detailRef.current;
+      if (zwLand >= DETAIL_FROM - 0.5 && !deepAsked) { deepAsked = true; setDeepRef.current(true); }
+      if (fine && zwLand >= DETAIL_FROM) {
+        ctx.beginPath(); path(fine.countries); ctx.fillStyle = theme.land; ctx.fill();
+        ctx.beginPath(); path(fine.coast); ctx.strokeStyle = theme.line; ctx.lineWidth = 0.6; ctx.stroke();
+      } else {
+        ctx.beginPath(); path(LAND); ctx.fillStyle = theme.land; ctx.fill(); ctx.strokeStyle = theme.line; ctx.lineWidth = 0.6; ctx.stroke();
+      }
       const lakes = lakesRef.current;
       if (lakes) { ctx.beginPath(); path(lakes); ctx.fillStyle = theme.sea; ctx.fill(); ctx.strokeStyle = theme.line; ctx.lineWidth = 0.5; ctx.stroke(); }
       const plates = platesRef.current;
