@@ -757,6 +757,8 @@
     "libposts_not_set_up": "深度阅读帖子尚未设置（需要更新数据库）。",
     "guide_link": "管理指南",
     "guide_p": "管理功能的使用方法",
+    "calendar_link": "内容日历",
+    "calendar_p": "Bluesky 策略和计划发布的帖子",
     "disc_h": "发现",
     "disc_p": "用 sisma 账号找到的、Bluesky 上其他人发布的地球科学帖子。除非你点按，否则不会点赞、转发或关注，而且都可以撤销。",
     "disc_terms": "搜索词",

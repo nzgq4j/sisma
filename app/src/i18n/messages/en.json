@@ -757,6 +757,8 @@
     "libposts_not_set_up": "In Depth posts aren’t set up yet (database update needed).",
     "guide_link": "Admin guide",
     "guide_p": "How the administration features work",
+    "calendar_link": "Content calendar",
+    "calendar_p": "Bluesky strategy and planned posts",
     "disc_h": "Discover",
     "disc_p": "Geoscience posts by others on Bluesky, found with sisma’s account. Nothing is liked, reposted or followed unless you tap it, and each can be undone.",
     "disc_terms": "Search terms",

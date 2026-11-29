@@ -757,6 +757,8 @@
     "libposts_not_set_up": "I post degli Approfondimenti non sono ancora configurati (serve un aggiornamento del database).",
     "guide_link": "Guida per gli amministratori",
     "guide_p": "Come funzionano le funzioni di amministrazione",
+    "calendar_link": "Calendario editoriale",
+    "calendar_p": "Strategia Bluesky e post programmati",
     "disc_h": "Scopri",
     "disc_p": "Post di geoscienze di altre persone su Bluesky, trovati con l’account di sisma. Niente riceve un mi piace, viene ripubblicato o seguito se non lo tocchi, e tutto si può annullare.",
     "disc_terms": "Termini di ricerca",

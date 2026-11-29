@@ -757,6 +757,8 @@
     "libposts_not_set_up": "Les publications En profondeur ne sont pas encore configurées (mise à jour de la base de données nécessaire).",
     "guide_link": "Guide d’administration",
     "guide_p": "Comment fonctionnent les outils d’administration",
+    "calendar_link": "Calendrier éditorial",
+    "calendar_p": "Stratégie Bluesky et publications prévues",
     "disc_h": "Découvrir",
     "disc_p": "Publications de géosciences d’autres personnes sur Bluesky, trouvées avec le compte de sisma. Rien n’est aimé, republié ni suivi sans que vous le touchiez, et tout peut être annulé.",
     "disc_terms": "Termes de recherche",

@@ -105,6 +105,28 @@ the app applies for that visit without changing the reader's saved language). Ar
   language: `node scripts/og-cards.mjs http://localhost:3100 --locale=all library-<id>` (server started with
   `OG_CARDS=1`). `lib/library-posts.test.ts` checks that every post fits in 300 characters and that every card exists.
 
+## Content calendar (planned posts, reviewed by hand)
+
+**Me → Administration → Content calendar** (`/app/me/admin/calendar`, administrators only) shows sisma's Bluesky
+strategy and a calendar of planned posts: personal (not automatic-bulletin) posts written natively in the 10 languages,
+each for one region and scheduled in that region's local time (`at` in UTC, `tz` and `region` alongside).
+
+- **Where the content lives:** only in the database (`social_plan_posts`, one row per post; `social_plan_doc`, the
+  strategy as sections of paragraphs, lists and tables), loaded with the Supabase connector. The repository is public,
+  so neither the posts nor the strategy are committed; the page fetches them from `GET /api/admin/social-plan`, which
+  checks `profiles.is_admin`.
+- **Review:** every post starts as `draft`; an administrator approves, edits (text up to 300 characters, time, notes)
+  or skips it, or approves a whole week. Each post keeps its brief and the checked facts it may use (`brief`, `facts`).
+- **Publishing** (`lib/social-plan.ts autoPlanPost`, run by the every-minute alert job, `social_plan_settings.enabled`,
+  off by default): one approved post per run once its time has come, never within 10 minutes of any other post by the
+  account. Remembrance posts may go out up to 3 hours late, others up to 24 hours; after that they are marked `missed`.
+  For 24 hours after the account posts an M7+ earthquake or a tsunami message, nothing is published. Posts carry
+  Bluesky's `langs` tag for their language, link facets and hashtag facets, and posts linking an In Depth article carry
+  its share card in that language (`image`, `alt`).
+- **Post now** publishes one post immediately (`POST /api/admin/social-plan { id }`); **Refresh engagement**
+  (`GET ?stats=1`) reads likes, reposts, replies and quotes of posted items from the public Bluesky app view.
+- Database: migration `supabase/migrations/20261129233848_social_plan.sql` (RLS on, no policies; service role only).
+
 ## Discover (geoscience posts by others, acted on by hand)
 
 Me → Administration → **Discover** searches Bluesky with the signed-in account (`app.bsky.feed.searchPosts`, sent to
