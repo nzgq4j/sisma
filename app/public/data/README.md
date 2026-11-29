@@ -13,3 +13,8 @@ Seas such as the Caspian, Black and Mediterranean are already water in the world
 (`ne_10m_populated_places`; public domain, https://www.naturalearthdata.com): position (0.01°), Natural Earth's
 MIN_ZOOM, population and the name in the app's 10 languages, for places Natural Earth labels before web zoom 7.
 Built by `scripts/build-cities.mjs`.
+
+`land10/` — land for the zoomed-in globe from Natural Earth 1:10m land (public domain, https://www.naturalearthdata.com,
+via the world-atlas package's `land-10m.json`), cut into 10° × 10° cells so the globe fetches only the cells in view.
+Coordinates in 1e-4° integers, delta-encoded; `index.json` lists the cells that hold land. Built by
+`scripts/build-land-cells.mjs`, which checks that the cells add up to the same land area as the source.
