@@ -409,6 +409,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Satuan</strong>: kilometer atau mil.</li>
             <li><strong>Penanda peta</strong>: pin dengan magnitudo tertulis di dalamnya, atau lingkaran yang ukurannya sesuai magnitudo. Di sini juga Anda akan menemukan legenda warna.</li>
             <li><strong>Bantu memetakan di mana gempa terasa</strong>: mengaktifkan atau menonaktifkan berbagi anonim untuk peta guncangan (lihat <Link href="/help/felt">Saya merasakannya</Link>).</li>
+            <li><strong>Suara gempa</strong>: nonaktif secara bawaan. Jika diaktifkan, detail gempa mendapat tombol <strong>Dengarkan</strong> yang memutar rekaman asli dari seismometer terbuka terdekat (melalui EarthScope), dipercepat 100× agar guncangannya bisa didengar, beserta seismogramnya. Ketuk seismogram untuk berpindah. Sebagian gempa tidak memiliki rekaman terbuka, dan rekaman gempa baru bisa memerlukan beberapa menit.</li>
             <li><strong>Tampilkan pengenalan</strong> memutar ulang langkah-langkah sambutan.</li>
           </ul>
           <p>Saat Anda masuk, bahasa dan tampilan pilihan Anda disimpan ke akun Anda.</p>

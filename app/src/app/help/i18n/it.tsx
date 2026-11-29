@@ -409,6 +409,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Unità</strong>: chilometri o miglia.</li>
             <li><strong>Indicatori della mappa</strong>: segnaposto con la magnitudo scritta all’interno, oppure cerchi dimensionati in base alla magnitudo. Qui trovi anche la legenda dei colori.</li>
             <li><strong>Aiuta a mappare dove si avvertono i terremoti</strong>: attiva o disattiva la condivisione anonima per la mappa del risentimento (vedi <Link href="/help/felt">L’ho sentito</Link>).</li>
+            <li><strong>Suoni dei terremoti</strong>: disattivato per impostazione predefinita. Se attivo, i dettagli dei terremoti mostrano un pulsante <strong>Ascolta</strong> che riproduce una vera registrazione del sismometro aperto più vicino (tramite EarthScope), accelerata 100 volte per rendere udibile lo scuotimento, con il sismogramma. Tocca il sismogramma per spostarti. Alcuni terremoti non hanno una registrazione aperta e per quelli recenti possono servire alcuni minuti.</li>
             <li><strong>Mostra l’introduzione</strong> ripropone i passaggi di benvenuto.</li>
           </ul>
           <p>Quando hai effettuato l’accesso, la lingua e l’aspetto vengono salvati nel tuo account.</p>

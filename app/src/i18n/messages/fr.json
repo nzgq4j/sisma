@@ -1157,5 +1157,24 @@
     "me_hint": "Gratuit pour toute personne connectée : une notification quand une alerte, une menace, une veille ou un avis officiel de tsunami est émis pour un séisme à moins de 1 000 km de Ma position ou de l’un de vos lieux enregistrés.",
     "me_signin": "Connectez-vous, c’est gratuit, pour recevoir les alertes officielles de tsunami pour vos lieux enregistrés.",
     "me_no_place": "Utilisez Ma position ou ajoutez un lieu enregistré ci-dessous : les alertes tsunami concernent les séismes à moins de 1 000 km de ces lieux."
+  },
+  "sound": {
+    "toggle": "Sons des séismes",
+    "toggle_hint": "Ajoute un bouton Écouter aux détails des séismes : un vrai enregistrement de sismomètre, accéléré 100 fois pour que la secousse devienne audible. Désactivé par défaut.",
+    "title": "Son du séisme",
+    "hint": "Données réelles de la station ouverte la plus proche, accélérées {n} fois.",
+    "listen": "Écouter",
+    "loading": "Recherche d’un enregistrement…",
+    "retry": "Réessayer",
+    "none": "Aucun enregistrement de sismomètre ouvert n’a été trouvé pour ce séisme.",
+    "too_soon": "L’enregistrement n’est pas encore disponible. Les stations peuvent mettre quelques minutes à transmettre leurs données ; réessayez bientôt.",
+    "error": "Impossible de charger l’enregistrement.",
+    "play": "Lecture",
+    "pause": "Pause",
+    "after": "après le séisme",
+    "wave_label": "Sismogramme enregistré à {station}, environ {min} minutes ; touchez pour vous déplacer",
+    "recorded": "Enregistré à {site} ({station}), à {dist}",
+    "credit": "Données sismiques : {network} ({code}), via EarthScope. Filtrées et accélérées {n} fois.",
+    "network_link": "Citation et licence du réseau"
   }
 }

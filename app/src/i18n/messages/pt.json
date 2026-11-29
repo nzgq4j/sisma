@@ -1157,5 +1157,24 @@
     "me_hint": "Grátis para quem está conectado: uma notificação quando um alerta, ameaça, vigilância ou aviso oficial de tsunami é emitido para um terremoto a até 1.000 km da sua localização ou de um dos seus locais salvos.",
     "me_signin": "Entre, é grátis, para receber alertas oficiais de tsunami para os seus locais salvos.",
     "me_no_place": "Use sua localização ou adicione um local salvo abaixo: os alertas de tsunami são para terremotos a até 1.000 km deles."
+  },
+  "sound": {
+    "toggle": "Sons de terremotos",
+    "toggle_hint": "Adiciona um botão Ouvir aos detalhes dos terremotos: uma gravação real de sismômetro, acelerada 100 vezes para que o tremor possa ser ouvido. Desativado por padrão.",
+    "title": "Som do terremoto",
+    "hint": "Dados reais da estação aberta mais próxima, acelerados {n} vezes.",
+    "listen": "Ouvir",
+    "loading": "Procurando uma gravação…",
+    "retry": "Tentar de novo",
+    "none": "Nenhuma gravação aberta de sismômetro foi encontrada para este terremoto.",
+    "too_soon": "A gravação ainda não está disponível. As estações podem levar alguns minutos para enviar os dados; tente de novo em breve.",
+    "error": "Não foi possível carregar a gravação.",
+    "play": "Reproduzir",
+    "pause": "Pausar",
+    "after": "após o terremoto",
+    "wave_label": "Sismograma registrado em {station}, cerca de {min} minutos; toque para navegar",
+    "recorded": "Registrado em {site} ({station}), a {dist}",
+    "credit": "Dados sísmicos: {network} ({code}), via EarthScope. Filtrados e acelerados {n} vezes.",
+    "network_link": "Citação e licença da rede"
   }
 }

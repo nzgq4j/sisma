@@ -15,6 +15,7 @@ import { useDistance } from './Units';
 import { ShareCardSheet } from './ShareCard';
 import styles from './dash/dash.module.css';
 import { TsunamiBanner } from './Tsunami';
+import { QuakeSound } from './QuakeSound';
 import { tsunamiLine } from '@/lib/tsunami/text';
 import { fillPost } from '@/lib/share-text';
 
@@ -131,6 +132,7 @@ export function QuakeDetail({ q, onClose, onShowRegion, extra }: { q: Row; onClo
           <FitLine>{feltTotal === 1 ? t('felt_by_1') : t('felt_by', { n: nf.format(feltTotal) })}</FitLine>
         </p>
       )}
+      <QuakeSound q={q} />
       <ShareCardSheet q={q} open={shareOpen} onClose={() => setShareOpen(false)} path={regionHref(q.id)} text={shareText} alt={shareAlt} />
     </>
   );

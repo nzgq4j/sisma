@@ -1157,5 +1157,24 @@
     "me_hint": "Gratis untuk semua yang masuk: notifikasi saat peringatan, ancaman, pemantauan, atau imbauan tsunami resmi dikeluarkan untuk gempa dalam radius 1.000 km dari Lokasi saya atau salah satu tempat tersimpan Anda.",
     "me_signin": "Masuk, gratis, untuk menerima peringatan tsunami resmi untuk tempat tersimpan Anda.",
     "me_no_place": "Gunakan Lokasi saya atau tambahkan tempat tersimpan di bawah: peringatan tsunami berlaku untuk gempa dalam radius 1.000 km dari tempat-tempat itu."
+  },
+  "sound": {
+    "toggle": "Suara gempa",
+    "toggle_hint": "Menambahkan tombol Dengarkan di detail gempa: rekaman seismometer asli, dipercepat 100× agar guncangannya bisa didengar. Nonaktif secara bawaan.",
+    "title": "Suara gempa",
+    "hint": "Data seismometer asli dari stasiun terbuka terdekat, dipercepat {n}×.",
+    "listen": "Dengarkan",
+    "loading": "Mencari rekaman…",
+    "retry": "Coba lagi",
+    "none": "Tidak ditemukan rekaman seismometer terbuka untuk gempa ini.",
+    "too_soon": "Rekaman belum tersedia. Stasiun bisa memerlukan beberapa menit untuk mengirim datanya; coba lagi sebentar lagi.",
+    "error": "Rekaman tidak dapat dimuat.",
+    "play": "Putar",
+    "pause": "Jeda",
+    "after": "setelah gempa",
+    "wave_label": "Seismogram yang direkam di {station}, sekitar {min} menit; ketuk untuk berpindah",
+    "recorded": "Direkam di {site} ({station}), berjarak {dist}",
+    "credit": "Data seismik: {network} ({code}), melalui EarthScope. Difilter dan dipercepat {n}×.",
+    "network_link": "Sitasi dan lisensi jaringan"
   }
 }

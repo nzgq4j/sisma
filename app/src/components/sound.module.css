@@ -1,0 +1,22 @@
+/* Earthquake sounds card (components/QuakeSound.tsx). */
+.card { display: flex; flex-direction: column; gap: 10px; padding: 14px; border-radius: 16px; background: var(--surface2); }
+.head { display: flex; align-items: center; gap: 8px; }
+.head :global(.ms) { font-size: 20px; color: var(--violet-text); }
+.title { font-size: 15px; font-weight: 750; color: var(--ink); }
+.hint, .msg { margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--ink2); }
+.msg { color: var(--ink); }
+.listen { height: 44px; border: 0; border-radius: 22px; background: var(--violet); color: var(--on-violet); font: inherit; font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+.listen:disabled { opacity: .7; cursor: default; }
+.player { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; gap: 12px; }
+.play { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #B26A00; color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.play :global(.ms) { font-size: 26px; }
+.clock { display: flex; flex-direction: column; min-width: 0; }
+.clock b { font-size: 17px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+.clock span { font-size: 12px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wave { width: 100%; height: 88px; display: block; border-radius: 10px; background: var(--surface); touch-action: none; cursor: pointer;
+  --played: #D98500; --rest: #B9B3D1; --mark: #5E587A; }
+.meta, .credit { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ink2); }
+.credit a { color: var(--violet-text); }
+@media (prefers-color-scheme: dark) { :global(:root:not([data-theme='light'])) .wave { --played: #F2A93B; --rest: #4A4466; --mark: #CFC8F2; } }
+:global(:root[data-theme='dark']) .wave { --played: #F2A93B; --rest: #4A4466; --mark: #CFC8F2; }
