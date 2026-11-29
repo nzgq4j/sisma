@@ -1038,5 +1038,109 @@
         "a": "Untuk saat ini, tidak. Sebagian cahaya dilaporkan beberapa hari sebelum gempa, tetapi rentang waktu penampakan bisa panjang (di sekitar gempa L'Aquila 2009, rentang itu berlangsung dari sekitar sembilan bulan sebelum guncangan hingga lima bulan sesudahnya), penghitungannya terpengaruh bias pengambilan sampel dan kurangnya pelaporan, dan mekanisme yang diajukan belum didukung pengukuran langsung saat gempa terjadi."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "Gempa di Cekungan Los Angeles: Sesar Naik Buta, Sedimen Tebal, dan Empat Gempa Penentu",
+    "dek": "Los Angeles berdiri di atas cekungan dalam yang berisi sedimen dan dipotong sesar-sesar yang tidak mencapai permukaan. Inilah cara cekungan itu terbentuk, empat gempa yang menentukan risikonya, dan apa yang dikatakan angka-angka peluangnya.",
+    "sections": [
+      {
+        "h": "Cekungan yang Dibentuk oleh Rotasi dan Tekanan",
+        "p": [
+          "Cekungan Los Angeles adalah palung sedimen yang dalam dan sempit, sepanjang sekitar 50 km, dengan ketebalan sedimen hingga 10 km di titik terdalamnya (Scharer, Dolan, and Treiman 2015). Cekungan ini terbentuk pada Miosen awal hingga tengah, kira-kira 17 hingga 13 juta tahun lalu, ketika kerak bumi meregang seiring berputarnya Pegunungan Transverse bagian barat pada sumbu vertikal (Ingersoll 2020). Lapisan-lapisan sedimen telah menumpuk di sana setidaknya selama 15 juta tahun (Pappas 2026).",
+          "Kini wilayah yang sama justru tertekan. Data geodesi menunjukkan pemendekan utara-selatan sebesar 8 hingga 9 mm per tahun di seluruh wilayah metropolitan Los Angeles, yang berkaitan dengan Big Bend (tikungan besar) sesar San Andreas. Rollins et al. (2018) mengaitkan pemendekan ini dengan sejumlah gempa sesar naik yang merusak pada abad ke-20 dan dengan kemungkinan gempa bermagnitudo Mw 7,0 atau lebih. Sesar naik di bawah kota umumnya buta, artinya tersembunyi di bawah permukaan, sehingga upaya menilai dan mengurangi bahayanya menjadi lebih sulit (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Sesar Naik Buta di Bawah Kota",
+        "p": [
+          "Shaw and Shearer (1999) memakai profil refleksi seismik, data sumur minyak, dan gempa-gempa yang lokasinya dihitung ulang untuk mengidentifikasi sesar naik buta yang aktif di bawah metropolitan Los Angeles, yang mereka namai sesar naik Puente Hills. Shaw et al. (2002) memetakannya sebagai sistem tiga segmen tanjakan (ramp) yang miring ke utara dan membentang lebih dari 40 km di bawah bagian utara cekungan. Sesar inilah yang menghasilkan gempa Whittier Narrows 1987 (Shaw et al. 2002). Sebuah panduan lapangan untuk Seismological Society of America menyebut sesar naik buta Puente Hills dan Compton sebagai dua sistem sesar naik buta aktif terbesar di bawah kawasan yang terlihat dari Griffith Park (Scharer, Dolan, and Treiman 2015).",
+          "Data lubang bor dari sedimen muda yang terlipat di atas sesar naik Puente Hills mendokumentasikan setidaknya empat gempa besar bermagnitudo Mw 7,2 hingga 7,5 selama 11.000 tahun terakhir (Dolan, Christofferson, and Shaw 2003). Ketika hasil itu terbit, Lucy Jones dari Survei Geologi Amerika Serikat (USGS) mengatakan bahwa bukti adanya gempa besar di bawah pusat kota sangat berbeda dari pemahaman pada 1970-an, saat sebagian besar pusat kota dibangun, dan insinyur struktur Thomas Heaton menyebut guncangan dan pergeseran tanah yang diperkirakan dari peristiwa semacam itu sebagai skenario terburuk bagi sebuah kota (Christian Science Monitor 2003). Perulangan peristiwa semacam itu masih diperdebatkan. Bergen et al. (2017) melaporkan bahwa laju gelinciran pada segmen barat, di bawah pusat kota, meningkat dari sekitar 0,22 mm per tahun pada Pleistosen akhir menjadi sekitar 1,33 mm per tahun pada Holosen. Mereka menyimpulkan bahwa ukuran atau frekuensi gempa pada segmen itu telah bertambah seiring waktu, yang menantang model gempa karakteristik."
+        ],
+        "figs": [
+          {
+            "alt": "Diagram batang laju gelinciran dalam milimeter per tahun: segmen barat sesar naik Puente Hills 0,22 pada Pleistosen akhir dan 1,33 pada Holosen, sesar Hollywood 0,33 hingga 0,75.",
+            "caption": "Laju gelinciran yang dikutip untuk segmen barat sesar naik Puente Hills (Bergen et al. 2017) dan untuk sesar Hollywood, yang ditampilkan sebagai rentang sesuai daftar sumbernya (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Empat Gempa yang Menentukan Risiko",
+        "p": [
+          "Gempa Long Beach 1933 (Mw 6,4) terjadi pada pukul 17.54 tanggal 10 Maret di sesar Newport-Inglewood (California Geological Survey n.d.). Analisis kemudian oleh Hough dan Graves menempatkan panjang patahannya sekitar 25 km di sepanjang sesar tersebut (U.S. Geological Survey n.d.a). Gedung-gedung sekolah mengalami kerusakan parah, dan badan legislatif negara bagian mengesahkan Field Act sebulan kemudian (California Geological Survey n.d.).",
+          "Gempa San Fernando 1971 (M 6,6) terjadi pada pukul 06.00 pagi tanggal 9 Februari. Gempa ini adalah yang terburuk yang melanda kawasan perkotaan California sejak 1933, dengan 64 korban tewas dan kerugian lebih dari 500 juta dolar AS. Bendungan Lower Van Norman nyaris runtuh (U.S. Geological Survey n.d.c).",
+          "Gempa Whittier Narrows 1987 terjadi pada pukul 07.42 pagi tanggal 1 Oktober, berpusat di Rosemead, dan merupakan gempa besar pertama yang terasa di California Selatan dalam hampir satu generasi. Gempa ini menewaskan delapan orang dan merusak sekitar 10.000 bangunan dengan perkiraan kerugian 358 juta dolar AS. Sumbernya adalah sesar naik buta yang sebelumnya belum dipetakan, yang kini menjadi bagian dari sistem Puente Hills (KCET n.d.). Magnitudonya disebutkan 5,9 dalam sebagian besar laporan dan Mw 6,0 dalam Shaw et al. (2002). Lin and Stein (1989) memperkirakan waktu perulangan sekitar 200 tahun di Whittier Narrows jika sesar itu dicirikan oleh gempa yang lebih kecil dari magnitudo 6, dan interval perulangan 5 hingga 18 tahun di dalam jalur sepanjang 150 km di bagian utara cekungan.",
+          "Gempa Northridge 1994 (Mw 6,7) terjadi pada pukul 04.30 dini hari tanggal 17 Januari. Gempa ini menghasilkan gelinciran naik lebih dari 3 meter pada sesar naik sepanjang 15 km yang miring ke selatan, dan mengangkat Pegunungan Santa Susana hingga 70 sentimeter. Kerusakannya berlipat-lipat lebih besar daripada gempa 1971, terutama karena sesar penyebabnya terletak tepat di bawah kota (Jones et al. 1994). Angka korban dan kerugiannya masih diperdebatkan. History.com (2009) menyebut 57 korban tewas dan kerugian di atas 20 miliar dolar AS, Shaw and Shearer (1999) mengutip kerugian lebih dari 35 miliar dolar AS, dan Pratt et al. (2002) mengutip lebih dari 40 miliar dolar AS dan 33 korban tewas. Gempa 1987 dan 1994 sama-sama terjadi pada sesar naik yang belum diketahui sebelum patah (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Diagram empat gempa beserta magnitudonya: Long Beach 1933 Mw 6,4, San Fernando 1971 M 6,6, Whittier Narrows 1987 M 5,9, Northridge 1994 Mw 6,7.",
+            "caption": "Empat gempa penentu, dengan jenis magnitudo sebagaimana disebutkan dalam sumbernya. Shaw et al. (2002) memberikan Mw 6,0 untuk Whittier Narrows."
+          },
+          {
+            "alt": "Dua diagram batang. Korban tewas: 57 menurut History.com dan 33 menurut Pratt et al. Kerugian: lebih dari 20, 35, dan 40 miliar dolar AS dalam tiga sumber.",
+            "caption": "Angka Northridge yang diperdebatkan: jumlah korban tewas dan perkiraan batas bawah kerugian dalam tiga sumber (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Bagaimana Cekungan Memperkuat Guncangan",
+        "p": [
+          "Sedimen memperkuat guncangan, dan besarnya bergantung pada ketebalan sedimen itu. Olsen (2000) menyimulasikan sembilan skenario gempa dan menemukan bahwa penguatan rata-rata berkorelasi dengan kedalaman cekungan. Nilainya mendekati satu di atas sedimen yang lebih tipis dari 2 km dan mencapai faktor mendekati 6 di atas bagian cekungan yang terdalam (sekitar 9 km) dan paling curam kemiringannya.",
+          "Penelitian Villa dan Clayton pada 2026 memakai 273 stasiun seismik sementara, yang merekam gelombang lemah dari gempa-gempa jauh, untuk membangun model tiga dimensi cekungan tersebut. Pusat kota Los Angeles terletak di atas sedimen setebal hingga 10 km, sedangkan tepi cekungan setebal 1 hingga 4 km. Tepi yang tidak beraturan dapat memusatkan atau membelokkan gelombang seismik, dan kerusakan bertambah ketika bangunan berayun seirama dengan sedimen di bawahnya. Selama gempa Northridge, Santa Monica mengalami kerusakan akibat guncangan yang lebih besar dari perkiraan karena gelombang merambat di sepanjang tepi cekungan. Model ini harus digabungkan dengan skenario gempa untuk menunjukkan di mana guncangan akan paling kuat (Pappas 2026).",
+          "Prediksi untuk gempa San Andreas berubah seiring membaiknya model. Skenario ShakeOut untuk patahan Mw 7,8 pada bagian selatan sesar San Andreas memprediksi penguatan berperiode panjang yang kuat di Los Angeles melalui pemandu gelombang (waveguide) berupa rangkaian cekungan sedimen yang saling terhubung. Revisi pada 2024 dengan struktur kecepatan dan geometri sesar yang diperbarui mengurangi gerakan berperiode panjang hasil simulasi di pemandu gelombang itu sebesar 60 hingga 70 persen, sehingga lebih mendekati sebuah model gerakan tanah empiris terkemuka (Yeh and Olsen 2024). Dengan demikian, besarnya efek pemandu gelombang belum dapat dipastikan."
+        ],
+        "figs": [
+          {
+            "alt": "Penampang cekungan sedimen berbentuk mangkuk dengan kedalaman hingga sekitar 10 km, dengan penguatan mendekati 1 di atas sedimen tipis dan hingga sekitar 6 di atas bagian terdalam yang paling curam kemiringannya.",
+            "caption": "Penampang skematis cekungan. Ketebalan sedimen berasal dari Pappas (2026) dan nilai penguatan dari Olsen (2000); profilnya sendiri hanya ilustrasi."
+          }
+        ]
+      },
+      {
+        "h": "Sesar di Sepanjang Tepi Cekungan",
+        "p": [
+          "Sesar Hollywood membentang 14 km di sepanjang tepi selatan Pegunungan Santa Monica bagian timur, dari Sungai Los Angeles hingga Beverly Hills bagian barat laut (Dolan et al. 2000). Southern California Earthquake Data Center mencantumkan laju gelinciran 0,33 hingga 0,75 mm per tahun dan magnitudo yang mungkin sebesar Mw 5,8 hingga 6,5 untuk patahan sesar ini saja, dengan gempa yang lebih besar jika sesar ini patah bersama sesar di sebelahnya (Southern California Earthquake Data Center n.d.). Interval sekitar 1.600 tahun antara patahan-patahan besar yang tercantum di sana diberi tanda tanya dalam sumbernya."
+        ]
+      },
+      {
+        "h": "Peluang dan Pertanyaan yang Belum Terjawab",
+        "p": [
+          "Uniform California Earthquake Rupture Forecast versi 3 memberikan peluang 30 tahun berikut untuk setidaknya satu gempa di wilayah Los Angeles: 60 persen untuk magnitudo 6,7, 46 persen untuk magnitudo 7,0, dan 31 persen untuk magnitudo 7,5 (U.S. Geological Survey n.d.b). Angka-angka itu menggambarkan rentang tiga dasawarsa dan tidak menyebut tanggal. Perkiraan yang lebih awal oleh Savage (1994) mengasumsikan proses Poisson dan menghitung delapan gempa bermagnitudo 7 atau lebih di California selatan selama 200 tahun. Perkiraan itu memberikan peluang 67 persen (plus atau minus 23 persen) untuk setidaknya satu gempa dalam 30 tahun, dan 52 persen (plus atau minus 27 persen) untuk satu gempa di luar sistem sesar San Andreas. Kedua perkiraan ini berbeda dalam cakupan wilayah dan metode, sehingga perbandingannya perlu dilakukan dengan hati-hati.",
+          "Tiga pertanyaan masih terbuka. Perulangan dan riwayat gelinciran sesar naik Puente Hills masih diperdebatkan. Kekuatan penguatan oleh pemandu gelombang cekungan bergantung pada model kecepatan yang dipakai. Dua dari empat gempa penentu terjadi pada sesar yang sebelumnya tidak diketahui, sehingga katalog sesar naik buta di bawah cekungan mungkin belum lengkap."
+        ],
+        "figs": [
+          {
+            "alt": "Diagram batang: 60 persen untuk magnitudo 6,7 atau lebih, 46 persen untuk 7,0 atau lebih, 31 persen untuk 7,5 atau lebih.",
+            "caption": "Peluang 30 tahun untuk setidaknya satu gempa di wilayah Los Angeles (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Mengapa Los Angeles rawan gempa?",
+        "a": "Wilayah Los Angeles sedang tertekan: data geodesi menunjukkan pemendekan utara-selatan sebesar 8 hingga 9 mm per tahun di seluruh wilayah metropolitan, yang berkaitan dengan Big Bend (tikungan besar) sesar San Andreas. Pemendekan itu diakomodasi oleh sesar-sesar naik, banyak di antaranya buta, yang telah menghasilkan beberapa gempa merusak dan dapat menghasilkan gempa bermagnitudo Mw 7,0 atau lebih."
+      },
+      {
+        "q": "Apa itu sesar naik Puente Hills?",
+        "a": "Sesar naik buta yang aktif di bawah metropolitan Los Angeles, yang diidentifikasi pada 1999 dari profil refleksi seismik, data sumur minyak, dan gempa-gempa yang lokasinya dihitung ulang. Sesar ini merupakan sistem tiga segmen tanjakan yang miring ke utara dengan panjang lebih dari 40 km, menghasilkan gempa Whittier Narrows 1987, dan sedimen yang terlipat di atasnya merekam setidaknya empat gempa bermagnitudo Mw 7,2 hingga 7,5 dalam 11.000 tahun terakhir."
+      },
+      {
+        "q": "Apa itu sesar naik buta?",
+        "a": "Sesar naik yang tidak mencapai permukaan, sehingga tersembunyi di bawah tanah dan tidak dapat dipetakan secara langsung. Sesar naik buta di bawah Los Angeles ditemukan dengan profil refleksi seismik, data sumur, dan lokasi gempa; gempa Whittier Narrows 1987 dan Northridge 1994 sama-sama terjadi pada sesar naik yang belum diketahui sebelum patah."
+      },
+      {
+        "q": "Gempa mana saja yang membentuk risiko di Los Angeles?",
+        "a": "Empat peristiwa: gempa Long Beach 1933 (Mw 6,4), yang melahirkan Field Act untuk gedung sekolah; gempa San Fernando 1971 (M 6,6), dengan 64 korban tewas; gempa Whittier Narrows 1987 (M 5,9), pada sesar naik buta yang sebelumnya belum dipetakan; dan gempa Northridge 1994 (Mw 6,7), pada sesar naik yang terletak tepat di bawah kota."
+      },
+      {
+        "q": "Mengapa Cekungan Los Angeles memperkuat guncangan?",
+        "a": "Cekungan ini terisi sedimen setebal hingga sekitar 10 km, dan sedimen lunak memperkuat gelombang seismik. Simulasi menemukan penguatan mendekati 1 di atas sedimen yang lebih tipis dari 2 km dan faktor mendekati 6 di atas bagian terdalam yang paling curam kemiringannya. Tepi cekungan yang tidak beraturan juga dapat memusatkan gelombang, seperti di Santa Monica pada 1994."
+      },
+      {
+        "q": "Seberapa besar kemungkinan gempa besar di Los Angeles?",
+        "a": "Uniform California Earthquake Rupture Forecast versi 3 memberikan peluang 60 persen untuk setidaknya satu gempa bermagnitudo 6,7 atau lebih di wilayah Los Angeles dalam 30 tahun, 46 persen untuk magnitudo 7,0, dan 31 persen untuk magnitudo 7,5. Angka-angka ini adalah peluang dalam rentang tiga dasawarsa, bukan prediksi tanggal."
+      }
+    ]
   }
 }

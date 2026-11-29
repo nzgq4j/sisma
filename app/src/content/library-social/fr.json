@@ -47,6 +47,16 @@
         "place": "L’Aquila, Italie",
         "note": "observations dès neuf mois avant"
       }
+    },
+    "la_title": "Quatre séismes marquants à Los Angeles",
+    "la_county": "Comté de Los Angeles",
+    "la_source": "USGS · OpenStreetMap",
+    "la_names": {
+      "northridge": "Northridge",
+      "sanfernando": "San Fernando",
+      "whittier": "Whittier Narrows",
+      "longbeach": "Long Beach",
+      "losangeles": "Los Angeles"
     }
   },
   "articles": {
@@ -145,6 +155,14 @@
         "géophysique"
       ],
       "image": "une frise chronologique des lumières sismiques signalées évoquées dans l’article : Hélice, Grèce, 373 av. J.-C. ; San Francisco, 1906 ; Matsushiro, Japon, 1966, les premières photographies ; Saguenay, Québec, 1988 ; Pisco et Lima, Pérou, 2007, des éclairs filmés par une caméra de surveillance ; et L’Aquila, Italie, 2009"
+    },
+    "los-angeles-basin-earthquakes": {
+      "tags": [
+        "séisme",
+        "LosAngeles",
+        "géologie"
+      ],
+      "image": "une carte de la côte de la Californie du Sud où le comté de Los Angeles est mis en évidence et où figurent les épicentres USGS de quatre séismes : Long Beach 1933 (Mw 6,4), San Fernando 1971 (M 6,6), Whittier Narrows 1987 (M 5,9) et Northridge 1994 (Mw 6,7), ainsi que le centre-ville de Los Angeles"
     }
   }
 }

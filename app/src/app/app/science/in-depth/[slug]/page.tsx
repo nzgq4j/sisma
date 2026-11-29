@@ -1,13 +1,13 @@
 'use client';
 // In Depth article (lib/library.ts): header with reading time and Share, title, its share card (in the language of the
-// text, with a description of its picture), standfirst, updated date, sections,
+// text, with a description of its picture), standfirst, updated date, sections (with numbered figures where given),
 // frequently asked questions, references (English, as published) and the next article. Text in the reader's
 // language once its file has loaded (administrators also see a Bluesky button to post it); English is what the server renders and what search engines index.
 import Link from 'next/link';
-import { use } from 'react';
+import { Fragment, use } from 'react';
 import { notFound } from 'next/navigation';
 import { useT } from '@/i18n/I18nProvider';
-import { LIBRARY, LIBRARY_PATH, libraryCardSrc, libraryHref, localLibrary } from '@/lib/library';
+import { LIBRARY, LIBRARY_PATH, libraryCardSrc, libraryHref, localLibrary, type LibraryFigure } from '@/lib/library';
 import { formatDay, useLibraryCardText, useLibraryTranslation } from '@/components/science/Library';
 import { ShareArticle } from '@/components/science/ShareArticle';
 import { LibraryBlueskyButton } from '@/components/admin/LibraryBluesky';
@@ -42,12 +42,19 @@ function ArticleView({ i }: { i: number }) {
         <img className={styles.cover} src={libraryCardSrc(a.id, a.lang)} alt={cardAlt} width={1200} height={630} fetchPriority="high" />
         <p className={styles.intro}>{a.dek}</p>
         <p className={styles.dateline}><time dateTime={a.updated}>{m.library.updated.replace('{d}', formatDay(a.updated, locale))}</time></p>
-        {a.sections.map(s => (
-          <section key={s.h} className={styles.section}>
-            <h2>{s.h}</h2>
-            {s.p.map((p, j) => <p key={j}>{p}</p>)}
-          </section>
-        ))}
+        {a.sections.map((s, si) => {
+          // Figures are numbered through the article, in order of appearance.
+          const before = a.sections.slice(0, si).reduce((n, x) => n + (x.figs?.length ?? 0), 0);
+          const figsAt = (j: number) => (s.figs ?? []).map((f, k) => ({ f, n: before + k + 1 })).filter(x => x.f.after === j)
+            .map(({ f, n }) => <Figure key={f.src} f={f} label={m.library.figure.replace('{n}', String(n))} />);
+          return (
+            <section key={s.h} className={styles.section}>
+              <h2>{s.h}</h2>
+              {figsAt(-1)}
+              {s.p.map((p, j) => <Fragment key={j}><p>{p}</p>{figsAt(j)}</Fragment>)}
+            </section>
+          );
+        })}
         <section className={styles.section}>
           <h2>{m.library.faq}</h2>
           <dl className={styles.faq}>
@@ -74,6 +81,17 @@ function ArticleView({ i }: { i: number }) {
         <span className="ms" aria-hidden="true">arrow_forward</span>
       </Link>
     </article>
+  );
+}
+
+/** A figure in an article: the image at its own size (scaled to the column) and a numbered caption. */
+function Figure({ f, label }: { f: LibraryFigure; label: string }) {
+  return (
+    <figure className={styles.figure}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static chart image, already sized and compressed (WebP) */}
+      <img src={f.src} alt={f.alt} width={f.w} height={f.h} loading="lazy" decoding="async" />
+      <figcaption><strong>{label}.</strong> {f.caption}</figcaption>
+    </figure>
   );
 }
 

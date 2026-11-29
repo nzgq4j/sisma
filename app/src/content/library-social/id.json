@@ -47,6 +47,16 @@
         "place": "L'Aquila, Italia",
         "note": "terlihat sejak sembilan bulan sebelumnya"
       }
+    },
+    "la_title": "Empat gempa penentu di Los Angeles",
+    "la_county": "Kabupaten Los Angeles",
+    "la_source": "USGS · OpenStreetMap",
+    "la_names": {
+      "northridge": "Northridge",
+      "sanfernando": "San Fernando",
+      "whittier": "Whittier Narrows",
+      "longbeach": "Long Beach",
+      "losangeles": "Los Angeles"
     }
   },
   "articles": {
@@ -145,6 +155,14 @@
         "geofisika"
       ],
       "image": "linimasa cahaya gempa yang dilaporkan dan dibahas dalam artikel: Helike, Yunani, 373 SM; San Francisco, 1906; Matsushiro, Jepang, 1966, foto-foto pertama; Saguenay, Quebec, 1988; Pisco dan Lima, Peru, 2007, kilatan yang terekam kamera keamanan; dan L'Aquila, Italia, 2009"
+    },
+    "los-angeles-basin-earthquakes": {
+      "tags": [
+        "gempabumi",
+        "LosAngeles",
+        "geologi"
+      ],
+      "image": "peta pesisir California Selatan dengan Kabupaten Los Angeles disorot dan episentrum empat gempa menurut USGS diberi label: Long Beach 1933 (Mw 6,4), San Fernando 1971 (M 6,6), Whittier Narrows 1987 (M 5,9) dan Northridge 1994 (Mw 6,7), dengan pusat kota Los Angeles ditandai"
     }
   }
 }

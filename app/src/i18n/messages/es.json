@@ -789,6 +789,7 @@
     "title": "En profundidad",
     "sub": "Lecturas extensas sobre terremotos, geología y tectónica, con fuentes.",
     "refs": "Referencias",
+    "figure": "Figura {n}",
     "faq": "Preguntas frecuentes",
     "updated": "Actualizado el {d}",
     "all": "Todos los artículos En profundidad",

@@ -789,6 +789,7 @@
     "title": "Mendalam",
     "sub": "Bacaan panjang tentang gempa bumi, geologi, dan tektonik, lengkap dengan sumber.",
     "refs": "Referensi",
+    "figure": "Gambar {n}",
     "faq": "Pertanyaan umum",
     "updated": "Diperbarui {d}",
     "all": "Semua artikel Mendalam",

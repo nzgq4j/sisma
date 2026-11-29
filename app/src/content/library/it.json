@@ -1038,5 +1038,109 @@
         "a": "Al momento no. Alcune luci sono state segnalate giorni prima di un terremoto, ma gli intervalli di avvistamento possono essere lunghi (attorno al terremoto dell’Aquila del 2009 andavano da circa nove mesi prima della scossa a cinque mesi dopo), i conteggi risentono della distorsione del campione e della sottosegnalazione, e per il meccanismo proposto mancano misure dirette durante un terremoto."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "I terremoti del bacino di Los Angeles: sovrascorrimenti ciechi, sedimenti profondi e quattro eventi decisivi",
+    "dek": "Los Angeles sorge su un profondo bacino colmo di sedimenti, attraversato da faglie che non arrivano in superficie. Ecco come si è formato il bacino, quali sono i quattro terremoti che ne hanno definito il rischio e che cosa dicono le probabilità.",
+    "sections": [
+      {
+        "h": "Un bacino nato da rotazione e compressione",
+        "p": [
+          "Il bacino di Los Angeles è una fossa sedimentaria profonda e stretta, lunga circa 50 km, con sedimenti spessi fino a 10 km nel punto più profondo (Scharer, Dolan, and Treiman 2015). Si formò tra il Miocene inferiore e il Miocene medio, all’incirca da 17 a 13 milioni di anni fa, quando la crosta si estese mentre le Transverse Ranges occidentali ruotavano attorno a un asse verticale (Ingersoll 2020). Gli strati di sedimenti vi si accumulano da almeno 15 milioni di anni (Pappas 2026).",
+          "Oggi la stessa regione è in compressione. I dati geodetici mostrano un raccorciamento in direzione nord-sud di 8-9 mm all’anno attraverso l’area metropolitana di Los Angeles, associato alla Big Bend, la grande curva della faglia di San Andreas. Rollins et al. (2018) collegano questo raccorciamento a numerosi terremoti distruttivi di sovrascorrimento del Novecento e a possibili terremoti di Mw 7,0 o superiore. Le faglie di sovrascorrimento sotto la città sono in genere cieche, cioè nascoste al di sotto della superficie, il che complica gli sforzi per valutarne e ridurne la pericolosità (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Sovrascorrimenti ciechi sotto la città",
+        "p": [
+          "Shaw and Shearer (1999) usarono profili di sismica a riflessione, dati di pozzi petroliferi e terremoti rilocalizzati per individuare un sovrascorrimento cieco attivo sotto l’area metropolitana di Los Angeles, che chiamarono sovrascorrimento di Puente Hills. Shaw et al. (2002) lo cartografarono come un sistema di tre segmenti di rampa immergenti verso nord, estesi per oltre 40 km sotto la parte settentrionale del bacino. Fu questa struttura a generare il terremoto di Whittier Narrows del 1987 (Shaw et al. 2002). Una guida di escursione per la Seismological Society of America indica i sovrascorrimenti ciechi di Puente Hills e di Compton come i due maggiori sistemi di sovrascorrimenti ciechi attivi sotto l’area visibile da Griffith Park (Scharer, Dolan, and Treiman 2015).",
+          "I dati di sondaggi nei sedimenti recenti piegati sopra il sovrascorrimento di Puente Hills documentano almeno quattro grandi terremoti di Mw da 7,2 a 7,5 negli ultimi 11.000 anni (Dolan, Christofferson, and Shaw 2003). Quando i risultati furono pubblicati, Lucy Jones dello U.S. Geological Survey disse che le prove di grandi terremoti sotto il centro della città si discostavano nettamente dalle conoscenze degli anni Settanta, quando gran parte del centro fu costruita, e l’ingegnere strutturista Thomas Heaton definì lo scuotimento e lo spostamento del suolo attesi da eventi simili lo scenario peggiore per una città (Christian Science Monitor 2003). La ricorrenza di questi eventi è controversa. Bergen et al. (2017) riferiscono che la velocità di scorrimento sul segmento occidentale, sotto il centro, è aumentata da circa 0,22 mm all’anno nel Pleistocene superiore a circa 1,33 mm all’anno nell’Olocene. Ne concludono che la dimensione o la frequenza dei terremoti su quel segmento è cresciuta nel tempo, il che mette in discussione il modello del terremoto caratteristico."
+        ],
+        "figs": [
+          {
+            "alt": "Grafico a barre delle velocità di scorrimento in millimetri all’anno: segmento occidentale del sovrascorrimento di Puente Hills 0,22 nel Pleistocene superiore e 1,33 nell’Olocene, faglia di Hollywood da 0,33 a 0,75.",
+            "caption": "Velocità di scorrimento citate per il segmento occidentale del sovrascorrimento di Puente Hills (Bergen et al. 2017) e per la faglia di Hollywood, quest’ultima mostrata come intervallo indicato nella fonte (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Quattro terremoti che hanno definito il rischio",
+        "p": [
+          "Il terremoto di Long Beach del 1933 (Mw 6,4) colpì alle 17:54 del 10 marzo sulla faglia di Newport-Inglewood (California Geological Survey n.d.). Un’analisi successiva di Hough e Graves ha collocato la rottura su circa 25 km lungo la faglia (U.S. Geological Survey n.d.a). Gli edifici scolastici subirono gravi danni e un mese dopo il parlamento dello Stato approvò il Field Act (California Geological Survey n.d.).",
+          "Il terremoto di San Fernando del 1971 (M 6,6) colpì alle 6:00 del 9 febbraio. Fu il peggior terremoto in un’area urbana della California dal 1933, con 64 morti e danni per oltre 500 milioni di dollari. La diga Lower Van Norman rischiò di crollare (U.S. Geological Survey n.d.c).",
+          "Il terremoto di Whittier Narrows del 1987 colpì alle 7:42 del 1° ottobre, con epicentro a Rosemead, e fu il primo forte terremoto avvertito nella California meridionale da quasi una generazione. Causò otto morti e danneggiò circa 10.000 strutture, per un costo stimato di 358 milioni di dollari. La sorgente fu un sovrascorrimento cieco mai cartografato in precedenza, oggi considerato parte del sistema di Puente Hills (KCET n.d.). La magnitudo è indicata come 5,9 nella maggior parte delle fonti e come Mw 6,0 in Shaw et al. (2002). Lin and Stein (1989) stimarono un tempo di ritorno di circa 200 anni a Whittier Narrows, se quella faglia è caratterizzata da terremoti di magnitudo inferiore a 6, e un intervallo di ricorrenza da 5 a 18 anni all’interno di una fascia lunga 150 km nella parte settentrionale del bacino.",
+          "Il terremoto di Northridge del 1994 (Mw 6,7) colpì alle 4:30 del 17 gennaio. Produsse oltre 3 metri di scorrimento inverso su una faglia di sovrascorrimento lunga 15 km e immergente verso sud, e sollevò le Santa Susana Mountains fino a 70 centimetri. Causò danni molte volte superiori a quelli dell’evento del 1971, soprattutto perché la faglia responsabile si trova direttamente sotto la città (Jones et al. 1994). I dati sulle vittime e sui costi sono controversi. History.com (2009) riporta 57 morti e danni superiori a 20 miliardi di dollari, Shaw and Shearer (1999) citano danni oltre i 35 miliardi di dollari e Pratt et al. (2002) più di 40 miliardi di dollari e 33 morti. Sia il terremoto del 1987 sia quello del 1994 avvennero su sovrascorrimenti sconosciuti prima della rottura (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Grafico di quattro terremoti con le rispettive magnitudo: Long Beach 1933 Mw 6,4, San Fernando 1971 M 6,6, Whittier Narrows 1987 M 5,9, Northridge 1994 Mw 6,7.",
+            "caption": "I quattro terremoti decisivi, con i tipi di magnitudo indicati nelle fonti. Shaw et al. (2002) attribuiscono a Whittier Narrows una Mw 6,0."
+          },
+          {
+            "alt": "Due grafici a barre. Morti: 57 secondo History.com e 33 secondo Pratt et al. Danni: oltre 20, 35 e 40 miliardi di dollari in tre fonti.",
+            "caption": "I dati controversi di Northridge: morti e stime minime dei danni in tre fonti (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Come il bacino amplifica lo scuotimento",
+        "p": [
+          "I sedimenti amplificano lo scuotimento, e l’entità dell’amplificazione dipende dal loro spessore. Olsen (2000) simulò nove scenari di terremoto e trovò che l’amplificazione media è correlata alla profondità del bacino. I valori sono prossimi all’unità sopra sedimenti spessi meno di 2 km e raggiungono fattori vicini a 6 sopra le parti più profonde (circa 9 km) e a maggiore inclinazione del bacino.",
+          "Uno studio del 2026 di Villa e Clayton ha usato 273 stazioni sismiche temporanee, che hanno registrato deboli onde provenienti da terremoti lontani, per costruire un modello tridimensionale del bacino. Il centro di Los Angeles si trova sopra un massimo di 10 km di sedimenti, mentre ai margini del bacino lo spessore è di 1-4 km. I margini irregolari possono focalizzare o deviare le onde sismiche, e i danni aumentano quando gli edifici oscillano in fase con i sedimenti sottostanti. Durante il terremoto di Northridge, Santa Monica subì danni da scuotimento maggiori del previsto perché le onde viaggiarono lungo il margine del bacino. Il modello dovrà essere combinato con scenari di terremoto per mostrare dove lo scuotimento sarebbe più forte (Pappas 2026).",
+          "Le previsioni per un terremoto sulla faglia di San Andreas sono cambiate con il miglioramento dei modelli. Lo scenario ShakeOut, relativo a una rottura di Mw 7,8 sul tratto meridionale della faglia di San Andreas, prevedeva una forte amplificazione di lungo periodo a Los Angeles attraverso una guida d’onda formata da bacini sedimentari interconnessi. Una revisione del 2024, con una struttura di velocità e una geometria di faglia aggiornate, ha ridotto del 60-70 per cento i moti di lungo periodo simulati nella guida d’onda, avvicinandoli a uno dei principali modelli empirici del moto del suolo (Yeh and Olsen 2024). L’entità dell’effetto guida d’onda resta quindi incerta."
+        ],
+        "figs": [
+          {
+            "alt": "Sezione di un bacino sedimentario a forma di conca profondo fino a circa 10 km, con amplificazione vicina a 1 sopra i sedimenti sottili e fino a circa 6 sopra le parti più profonde e inclinate.",
+            "caption": "Sezione schematica del bacino. Gli spessori dei sedimenti provengono da Pappas (2026) e i valori di amplificazione da Olsen (2000); il profilo in sé è illustrativo."
+          }
+        ]
+      },
+      {
+        "h": "Le faglie ai margini del bacino",
+        "p": [
+          "La faglia di Hollywood si estende per 14 km lungo il margine meridionale delle Santa Monica Mountains orientali, dal fiume Los Angeles fino alla parte nord-occidentale di Beverly Hills (Dolan et al. 2000). Il Southern California Earthquake Data Center indica una velocità di scorrimento da 0,33 a 0,75 mm all’anno e magnitudo probabili da Mw 5,8 a 6,5 per una rottura della sola faglia, con eventi più grandi se si rompe insieme a una faglia adiacente (Southern California Earthquake Data Center n.d.). L’intervallo indicato di circa 1.600 anni tra le rotture maggiori è accompagnato da un punto interrogativo nella fonte."
+        ]
+      },
+      {
+        "h": "Probabilità e questioni aperte",
+        "p": [
+          "La versione 3 dello Uniform California Earthquake Rupture Forecast indica le seguenti probabilità a 30 anni di almeno un terremoto nell’area di Los Angeles: 60 per cento per magnitudo 6,7, 46 per cento per magnitudo 7,0 e 31 per cento per magnitudo 7,5 (U.S. Geological Survey n.d.b). Questi valori descrivono un arco di tre decenni e non indicano alcuna data. Una stima precedente di Savage (1994) assumeva un processo di Poisson e contava otto terremoti di magnitudo 7 o superiore nella California meridionale in 200 anni. Ne ricavava una probabilità del 67 per cento (più o meno 23 per cento) di almeno un evento in 30 anni e del 52 per cento (più o meno 27 per cento) per un evento al di fuori del sistema di faglie di San Andreas. Le due stime differiscono per area e metodo, quindi il confronto va fatto con cautela.",
+          "Tre questioni restano aperte. La ricorrenza e la storia dello scorrimento del sovrascorrimento di Puente Hills sono oggetto di disputa. L’intensità dell’amplificazione per effetto guida d’onda nei bacini dipende dal modello di velocità utilizzato. Due dei quattro terremoti decisivi hanno rotto faglie prima sconosciute, quindi il catalogo dei sovrascorrimenti ciechi sotto il bacino potrebbe essere incompleto."
+        ],
+        "figs": [
+          {
+            "alt": "Grafico a barre: 60 per cento per magnitudo 6,7 o superiore, 46 per cento per 7,0 o superiore, 31 per cento per 7,5 o superiore.",
+            "caption": "Probabilità a trent’anni di almeno un terremoto nell’area di Los Angeles (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Perché Los Angeles è soggetta ai terremoti?",
+        "a": "La regione di Los Angeles è sottoposta a compressione: i dati geodetici mostrano un raccorciamento nord-sud di 8-9 mm all’anno attraverso l’area metropolitana, associato alla Big Bend della faglia di San Andreas. Questo raccorciamento è assorbito da faglie di sovrascorrimento, molte delle quali cieche, che hanno prodotto diversi terremoti distruttivi e potrebbero produrre eventi di Mw 7,0 o superiore."
+      },
+      {
+        "q": "Che cos’è il sovrascorrimento di Puente Hills?",
+        "a": "Una faglia di sovrascorrimento cieca e attiva sotto l’area metropolitana di Los Angeles, individuata nel 1999 grazie a profili di sismica a riflessione, dati di pozzi petroliferi e terremoti rilocalizzati. È un sistema di tre segmenti di rampa immergenti verso nord, lungo oltre 40 km; ha generato il terremoto di Whittier Narrows del 1987, e i sedimenti piegati sopra di esso registrano almeno quattro terremoti di Mw da 7,2 a 7,5 negli ultimi 11.000 anni."
+      },
+      {
+        "q": "Che cos’è un sovrascorrimento cieco?",
+        "a": "Una faglia di sovrascorrimento che non arriva in superficie: resta quindi nascosta nel sottosuolo e non può essere cartografata direttamente. I sovrascorrimenti ciechi sotto Los Angeles vengono individuati con profili di sismica a riflessione, dati di pozzo e localizzazioni dei terremoti; sia il terremoto di Whittier Narrows del 1987 sia quello di Northridge del 1994 sono avvenuti su sovrascorrimenti sconosciuti prima della rottura."
+      },
+      {
+        "q": "Quali terremoti hanno definito il rischio di Los Angeles?",
+        "a": "Quattro eventi: il terremoto di Long Beach del 1933 (Mw 6,4), che portò al Field Act per gli edifici scolastici; il terremoto di San Fernando del 1971 (M 6,6), con 64 morti; il terremoto di Whittier Narrows del 1987 (M 5,9), su un sovrascorrimento cieco mai cartografato prima; e il terremoto di Northridge del 1994 (Mw 6,7), su un sovrascorrimento situato direttamente sotto la città."
+      },
+      {
+        "q": "Perché il bacino di Los Angeles amplifica lo scuotimento?",
+        "a": "Il bacino è colmo di sedimenti spessi fino a circa 10 km, e i sedimenti soffici amplificano le onde sismiche. Le simulazioni hanno trovato un’amplificazione vicina a 1 sopra sedimenti spessi meno di 2 km e fattori vicini a 6 sopra le parti più profonde e inclinate. I margini irregolari del bacino possono inoltre focalizzare le onde, come accadde a Santa Monica nel 1994."
+      },
+      {
+        "q": "Quanto è probabile un forte terremoto a Los Angeles?",
+        "a": "La versione 3 dello Uniform California Earthquake Rupture Forecast indica una probabilità del 60 per cento di almeno un terremoto di magnitudo 6,7 o superiore nell’area di Los Angeles entro 30 anni, del 46 per cento per magnitudo 7,0 e del 31 per cento per magnitudo 7,5. Si tratta di probabilità su tre decenni, non di previsioni di una data."
+      }
+    ]
   }
 }

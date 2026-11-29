@@ -47,6 +47,16 @@
         "place": "L'Aquila, Italy",
         "note": "sightings from nine months before"
       }
+    },
+    "la_title": "Four defining Los Angeles earthquakes",
+    "la_county": "Los Angeles County",
+    "la_source": "USGS · OpenStreetMap",
+    "la_names": {
+      "northridge": "Northridge",
+      "sanfernando": "San Fernando",
+      "whittier": "Whittier Narrows",
+      "longbeach": "Long Beach",
+      "losangeles": "Los Angeles"
     }
   },
   "articles": {
@@ -145,6 +155,14 @@
         "geophysics"
       ],
       "image": "a timeline of reported earthquake lights discussed in the article: Helice, Greece, 373 BCE; San Francisco, 1906; Matsushiro, Japan, 1966, the first photographs; Saguenay, Quebec, 1988; Pisco and Lima, Peru, 2007, flashes on a security camera; and L'Aquila, Italy, 2009"
+    },
+    "los-angeles-basin-earthquakes": {
+      "tags": [
+        "earthquake",
+        "LosAngeles",
+        "geology"
+      ],
+      "image": "a map of the Southern California coast with Los Angeles County highlighted and the USGS epicentres of four earthquakes labelled: 1933 Long Beach (Mw 6.4), 1971 San Fernando (M 6.6), 1987 Whittier Narrows (M 5.9) and 1994 Northridge (Mw 6.7), with downtown Los Angeles marked"
     }
   }
 }

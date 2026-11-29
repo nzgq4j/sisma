@@ -42,6 +42,8 @@ for (const f of fs.readdirSync(dir).filter(f => f !== 'en.json')) {
       ...((t.sections?.length ?? 0) !== a.sections.length ? [`${a.id}: ${t.sections?.length ?? 0} sections, English has ${a.sections.length}`] : []),
       ...(t.sections ?? []).flatMap((s, i) => (!s.h || s.p?.length !== a.sections[i]?.p.length || !s.p.every(Boolean)
         ? [`${a.id}: section ${i + 1} has ${s.p?.length ?? 0} paragraphs, English has ${a.sections[i]?.p.length}`] : [])),
+      ...(t.sections ?? []).flatMap((s, i) => ((s.figs?.length ?? 0) !== (a.sections[i]?.figs?.length ?? 0) || !(s.figs ?? []).every(f => f.alt && f.caption)
+        ? [`${a.id}: section ${i + 1} has ${s.figs?.length ?? 0} figure texts, English has ${a.sections[i]?.figs?.length ?? 0}`] : [])),
       ...((t.faq?.length ?? 0) !== a.faq.length || !(t.faq ?? []).every(q => q.q && q.a) ? [`${a.id}: FAQ out of step (${t.faq?.length ?? 0} of ${a.faq.length})`] : []),
     ];
   });

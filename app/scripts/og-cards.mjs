@@ -85,7 +85,7 @@ const LIBRARY_VISUAL = {
   'deep-focus-earthquakes': 'plates', 'volcano-seismology': 'ring',
 };
 /** In Depth articles with a picture of their own instead of a science illustration. */
-const LIBRARY_CUSTOM = { 'italian-earthquakes': italyMap, 'phuket-tsunami-2004': phuketMap, 'earthquake-lights': lightsTimeline };
+const LIBRARY_CUSTOM = { 'italian-earthquakes': italyMap, 'phuket-tsunami-2004': phuketMap, 'earthquake-lights': lightsTimeline, 'los-angeles-basin-earthquakes': laBasinMap };
 
 /**
  * Outline of Italy (world-atlas 50m) with the M6+ earthquakes of the Apennines since 1279 from the INGV CPTI15 v4.0
@@ -220,6 +220,54 @@ ${rows}
   return { svg };
 }
 
+/**
+ * Los Angeles Basin: the coast of Southern California (world-atlas 50m) with Los Angeles County (OpenStreetMap,
+ * clipped to land) and the epicentres of the four earthquakes the article discusses (USGS ComCat), each labelled with
+ * its year, name and the magnitude the article gives (scripts/data/la-basin.json).
+ */
+function laBasinMap(lang = 'en') {
+  const world = req('world-atlas/countries-50m.json');
+  const data = req('./data/la-basin.json');
+  const words = social(lang).card;
+  const countries = feature(world, world.objects.countries).features;
+  const usa = countries.find(f => f.id === '840');
+  // d3-geo wants clockwise outer rings; GeoJSON from OpenStreetMap is counter-clockwise.
+  const county = geoArea(data.county) > 2 * Math.PI ? { ...data.county, geometry: { ...data.county.geometry, coordinates: data.county.geometry.coordinates.map(p => p.map(r => [...r].reverse())) } } : data.county;
+  const W = 500, H = 560;
+  const frame = { type: 'MultiPoint', coordinates: [[-119.35, 33.0], [-117.25, 34.95], [-119.35, 34.95], [-117.25, 33.0]] };
+  const proj = geoMercator().fitExtent([[10, 66], [W - 10, H - 56]], frame);
+  const path = geoPath(proj);
+  const others = countries.filter(f => f !== usa).map(f => path(f)).filter(Boolean).join('');
+  const halo = 'stroke="#0C1E36" stroke-width="4" paint-order="stroke"';
+  const n = words.la_names;
+  // Label size: 18 px, smaller where the text would run past the panel edge (CJK about 1 em, Latin about 0.58 em, bold).
+  const fitLabel = (t, room) => Math.min(18, Math.floor(room / [...t].reduce((k, c) => k + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1 : 0.58), 0)));
+  // Label side for each epicentre: [dx, dy, anchor] from the dot.
+  const at = { northridge: [-16, -4, 'end'], sanfernando: [16, -12, 'start'], whittier: [-4, 36, 'start'], longbeach: [18, 10, 'start'] };
+  const quakes = data.quakes.map(q => {
+    const [x, y] = proj([q.lon, q.lat]), [dx, dy, anchor] = at[q.key];
+    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})"><circle r="17" fill="none" stroke="#B5179E" stroke-opacity="0.45" stroke-width="5"/><circle r="8" fill="#B5179E" stroke="#0C1E36" stroke-width="2"/><circle r="12.5" fill="none" stroke="#F2EFFB" stroke-width="2.5"/></g>
+<text x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}" font-size="${fitLabel(`${q.year} ${n[q.key]}`, anchor === 'end' ? x + dx - 8 : W - 8 - (x + dx))}" font-weight="800" fill="#F2EFFB" ${halo}>${q.year} ${n[q.key]}</text>
+<text x="${(x + dx).toFixed(1)}" y="${(y + dy + 20).toFixed(1)}" text-anchor="${anchor}" font-size="15" font-weight="600" fill="#A9A2C6" ${halo}>${q.mag}</text>`;
+  }).join('');
+  const [lx, ly] = proj([data.places.losangeles.lon, data.places.losangeles.lat]);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block">
+<defs><clipPath id="land"><path d="${path(usa)}"/></clipPath></defs>
+<rect width="${W}" height="${H}" fill="#0C1E36"/>
+<path d="${others}" fill="#173A2A" fill-opacity="0.55" stroke="#2C5443" stroke-width="1"/>
+<path d="${path(usa)}" fill="#1E4A35" stroke="#8FD1B0" stroke-width="2.5" stroke-linejoin="round"/>
+<g clip-path="url(#land)"><path d="${path(county)}" fill="#FF7A59" fill-opacity="0.28" stroke="#FF7A59" stroke-width="2.5" stroke-linejoin="round"/></g>
+<rect x="${(lx - 5).toFixed(1)}" y="${(ly - 5).toFixed(1)}" width="10" height="10" fill="#F2EFFB" stroke="#0C1E36" stroke-width="1.5"/>
+<text x="${(lx - 10).toFixed(1)}" y="${(ly + 22).toFixed(1)}" text-anchor="end" font-size="16" font-weight="700" fill="#F2EFFB" ${halo}>${n.losangeles}</text>
+${quakes}
+<rect width="${W}" height="62" fill="#191431" fill-opacity="0.92"/>
+<text x="24" y="38" font-size="19" font-weight="700" fill="#CFC8F2">${words.la_title}</text>
+<rect y="${H - 52}" width="${W}" height="52" fill="#191431" fill-opacity="0.92"/>
+<rect x="26" y="${H - 35}" width="18" height="18" rx="3" fill="#FF7A59" fill-opacity="0.35" stroke="#FF7A59" stroke-width="2.5"/><text x="54" y="${H - 20}" font-size="16" font-weight="600" fill="#E4DFF5">${words.la_county}</text>
+<text x="${W - 24}" y="${H - 20}" text-anchor="end" font-size="14" fill="#A9A2C6">${words.la_source}</text></svg>`;
+  return { svg };
+}
+
 /** The article's illustration (canvas or widget): the block after the intro. */
 async function articleVisual(spec, lang = 'en') {
   const [id, tab] = spec.split(':');
@@ -263,7 +311,8 @@ async function render(key, card, vis, { lang = 'en', out = OUT + key + '.jpg' } 
   const url = 'sisma.io' + (card.path === '/' ? '' : card.path);
   // Long titles (In Depth articles) get a smaller heading and a shorter sub line, so nothing runs into the logo or the
   // address; a long address gets a smaller size so it stays on one line.
-  const hl = card.heading.length, headSize = hl <= 30 ? 58 : hl <= 48 ? 50 : 42;
+  // Visual length: CJK characters are about twice as wide as Latin ones.
+  const hl = [...card.heading].reduce((n, c) => n + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 2 : 1), 0), headSize = hl <= 30 ? 58 : hl <= 48 ? 50 : 42;
   const sub = hl > 48 ? card.sub.replace(/^(.{0,90}\S*).*$/s, (m, a) => (a.length < card.sub.length ? a.replace(/[\s,;:.–—-]+$/, '') + '…' : a)) : card.sub;
   const urlSize = url.length > 44 ? 17 : 22;
   await page.setContent(`<html><head><style>${faces} html,body{margin:0;font-family:Figtree,${CJK[lang] ? `'${CJK[lang]}',` : ''}sans-serif}</style></head><body>

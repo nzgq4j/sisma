@@ -7,7 +7,14 @@
 import library from '@/content/library.json';
 import type { Locale } from '@/i18n/I18nProvider';
 
-export interface LibrarySection { h: string; p: string[] }
+/**
+ * A figure in a section: an image in public/ (src, intrinsic size), placed after paragraph `after` (-1 = before the
+ * first), with its alt text and caption. Translations give their own alt text and caption in the same order.
+ */
+export interface LibraryFigure { src: string; w: number; h: number; after: number; alt: string; caption: string }
+export interface LibraryFigureText { alt: string; caption: string }
+export interface LibrarySection { h: string; p: string[]; figs?: LibraryFigure[] }
+export interface LibrarySectionText { h: string; p: string[]; figs?: LibraryFigureText[] }
 export interface LibraryFaq { q: string; a: string }
 export interface LibraryArticle {
   id: string; icon: string; tone: string; title: string; description: string; dek: string;
@@ -16,7 +23,7 @@ export interface LibraryArticle {
   hashtags: string[]; cardImage: string;
   sections: LibrarySection[]; faq: LibraryFaq[]; refs: { text: string; url: string | null }[];
 }
-export interface LibraryText { title: string; dek: string; sections: LibrarySection[]; faq: LibraryFaq[] }
+export interface LibraryText { title: string; dek: string; sections: LibrarySectionText[]; faq: LibraryFaq[] }
 export type LibraryTranslation = Record<string, LibraryText>;
 
 export const LIBRARY = library as LibraryArticle[];
@@ -34,7 +41,10 @@ export function fitsEnglish(a: LibraryArticle, t: LibraryText | undefined): t is
 /** The reader-facing text in the translation when it fits, else English; `lang` is the language it is in. */
 export function localLibrary(a: LibraryArticle, tr: LibraryTranslation | null, locale: Locale): LibraryArticle & { lang: Locale } {
   const t = tr?.[a.id];
-  return fitsEnglish(a, t) ? { ...a, title: t.title, dek: t.dek, sections: t.sections, faq: t.faq, lang: locale } : { ...a, lang: 'en' };
+  if (!fitsEnglish(a, t)) return { ...a, lang: 'en' };
+  // Figures keep the English image and position; their alt text and caption come from the translation where given.
+  const sections = t.sections.map((s, i) => ({ h: s.h, p: s.p, figs: a.sections[i].figs?.map((f, k) => ({ ...f, alt: s.figs?.[k]?.alt || f.alt, caption: s.figs?.[k]?.caption || f.caption })) }));
+  return { ...a, title: t.title, dek: t.dek, sections, faq: t.faq, lang: locale };
 }
 
 /** The share card shown under an article's title, in the language the text is in (scripts/og-cards.mjs; 1200 × 630). */

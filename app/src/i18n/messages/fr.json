@@ -789,6 +789,7 @@
     "title": "En profondeur",
     "sub": "Lectures approfondies sur les séismes, la géologie et la tectonique, avec leurs sources.",
     "refs": "Références",
+    "figure": "Figure {n}",
     "faq": "Questions fréquentes",
     "updated": "Mis à jour le {d}",
     "all": "Tous les articles En profondeur",

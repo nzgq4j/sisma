@@ -789,6 +789,7 @@
     "title": "Approfondimenti",
     "sub": "Letture approfondite su terremoti, geologia e tettonica, con le fonti.",
     "refs": "Bibliografia",
+    "figure": "Figura {n}",
     "faq": "Domande frequenti",
     "updated": "Aggiornato il {d}",
     "all": "Tutti gli approfondimenti",

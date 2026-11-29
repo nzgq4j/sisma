@@ -1038,5 +1038,109 @@
         "a": "Derzeit nicht. Manche Lichter wurden Tage vor einem Erdbeben gemeldet, doch die Sichtungsfenster können lang sein (beim Erdbeben von L'Aquila 2009 reichten sie von etwa neun Monaten vor dem Stoß bis fünf Monate danach), die Zählungen leiden unter Stichprobenverzerrung und Untererfassung, und für den vorgeschlagenen Mechanismus fehlen direkte Messungen während eines Erdbebens."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "Erdbeben im Los-Angeles-Becken: blinde Überschiebungen, mächtige Sedimente und vier prägende Ereignisse",
+    "dek": "Los Angeles liegt auf einem tiefen, mit Sedimenten gefüllten Becken, das von Verwerfungen durchzogen ist, die nicht bis an die Oberfläche reichen. Hier steht, wie das Becken entstand, welche vier Erdbeben sein Risiko geprägt haben und was die Wahrscheinlichkeiten aussagen.",
+    "sections": [
+      {
+        "h": "Ein Becken aus Rotation und Kompression",
+        "p": [
+          "Das Los-Angeles-Becken ist ein tiefer, schmaler Sedimenttrog von etwa 50 km Länge, dessen Sedimente an der tiefsten Stelle bis zu 10 km mächtig sind (Scharer, Dolan, and Treiman 2015). Es entstand im frühen bis mittleren Miozän, vor etwa 17 bis 13 Millionen Jahren, als sich die Kruste dehnte, während die westlichen Transverse Ranges um eine vertikale Achse rotierten (Ingersoll 2020). Seit mindestens 15 Millionen Jahren lagern sich dort Sedimentschichten ab (Pappas 2026).",
+          "Heute wird dieselbe Region zusammengedrückt. Geodätische Daten zeigen eine Nord-Süd-Verkürzung von 8 bis 9 mm pro Jahr quer durch den Großraum Los Angeles, die mit dem Big Bend der San-Andreas-Verwerfung zusammenhängt. Rollins et al. (2018) bringen diese Verkürzung mit mehreren schadensreichen Überschiebungsbeben des 20. Jahrhunderts und mit möglichen Erdbeben der Stärke Mw 7,0 oder mehr in Verbindung. Die Überschiebungen unter der Stadt sind in der Regel blind, das heißt, sie liegen verborgen unter der Oberfläche, was die Bewertung und Verringerung ihrer Gefährdung erschwert (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Blinde Überschiebungen unter der Stadt",
+        "p": [
+          "Shaw and Shearer (1999) nutzten reflexionsseismische Profile, Daten aus Ölbohrungen und relokalisierte Erdbeben, um unter dem Großraum Los Angeles eine aktive blinde Überschiebung zu identifizieren, die sie Puente-Hills-Überschiebung nannten. Shaw et al. (2002) kartierten sie als System aus drei nach Norden einfallenden Rampensegmenten, die sich über mehr als 40 km unter dem nördlichen Becken erstrecken. Sie verursachte das Whittier-Narrows-Erdbeben von 1987 (Shaw et al. 2002). Ein Exkursionsführer der Seismological Society of America nennt die Puente-Hills- und die Compton-Überschiebung als die beiden größten aktiven blinden Überschiebungssysteme unter dem Gebiet, das vom Griffith Park aus zu sehen ist (Scharer, Dolan, and Treiman 2015).",
+          "Bohrungsdaten aus jungen Sedimenten, die über der Puente-Hills-Überschiebung verfaltet sind, belegen mindestens vier große Erdbeben der Stärke Mw 7,2 bis 7,5 in den vergangenen 11.000 Jahren (Dolan, Christofferson, and Shaw 2003). Als die Ergebnisse erschienen, sagte Lucy Jones vom U.S. Geological Survey, die Belege für große Erdbeben unter der Innenstadt unterschieden sich deutlich vom Kenntnisstand der 1970er-Jahre, als ein Großteil der Innenstadt gebaut wurde, und der Bauingenieur Thomas Heaton bezeichnete die bei solchen Ereignissen zu erwartenden Erschütterungen und Bodenverschiebungen als schlimmsten Fall für eine Stadt (Christian Science Monitor 2003). Wie oft solche Ereignisse wiederkehren, ist umstritten. Bergen et al. (2017) berichten, dass sich die Versatzrate des westlichen Segments unter der Innenstadt von etwa 0,22 mm pro Jahr im späten Pleistozän auf etwa 1,33 mm pro Jahr im Holozän beschleunigt hat. Sie folgern, dass Größe oder Häufigkeit der Erdbeben auf diesem Segment im Lauf der Zeit zugenommen haben, was das Modell des charakteristischen Erdbebens infrage stellt."
+        ],
+        "figs": [
+          {
+            "alt": "Balkendiagramm der Versatzraten in Millimetern pro Jahr: westliches Segment der Puente-Hills-Überschiebung 0,22 im späten Pleistozän und 1,33 im Holozän, Hollywood-Verwerfung 0,33 bis 0,75.",
+            "caption": "Angegebene Versatzraten für das westliche Segment der Puente-Hills-Überschiebung (Bergen et al. 2017) und für die Hollywood-Verwerfung, Letztere als angegebene Spanne (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Vier Erdbeben, die das Risiko prägten",
+        "p": [
+          "Das Long-Beach-Erdbeben von 1933 (Mw 6,4) ereignete sich am 10. März um 17:54 Uhr an der Newport-Inglewood-Verwerfung (California Geological Survey n.d.). Spätere Analysen von Hough und Graves bezifferten den Bruch auf etwa 25 km entlang der Verwerfung (U.S. Geological Survey n.d.a). Schulgebäude wurden schwer beschädigt, und das Parlament des Bundesstaats verabschiedete einen Monat später den Field Act (California Geological Survey n.d.).",
+          "Das San-Fernando-Erdbeben von 1971 (M 6,6) ereignete sich am 9. Februar um 6:00 Uhr. Es war das schwerste Erdbeben in einem städtischen Gebiet Kaliforniens seit 1933, mit 64 Todesopfern und Schäden von mehr als 500 Millionen US-Dollar. Der Lower-Van-Norman-Damm brach beinahe (U.S. Geological Survey n.d.c).",
+          "Das Whittier-Narrows-Erdbeben von 1987 ereignete sich am 1. Oktober um 7:42 Uhr mit dem Zentrum in Rosemead und war das erste größere in Südkalifornien verspürte Erdbeben seit fast einer Generation. Es forderte acht Todesopfer und beschädigte rund 10.000 Bauwerke, die Kosten wurden auf 358 Millionen US-Dollar geschätzt. Die Quelle war eine zuvor nicht kartierte blinde Überschiebung, die heute zum Puente-Hills-System gezählt wird (KCET n.d.). Die Magnitude wird in den meisten Darstellungen mit 5,9 angegeben, bei Shaw et al. (2002) mit Mw 6,0. Lin and Stein (1989) schätzten für Whittier Narrows eine Wiederkehrzeit von etwa 200 Jahren, falls Erdbeben unter Magnitude 6 für diese Verwerfung typisch sind, und ein Wiederkehrintervall von 5 bis 18 Jahren innerhalb eines 150 km langen Streifens des nördlichen Beckens.",
+          "Das Northridge-Erdbeben von 1994 (Mw 6,7) ereignete sich am 17. Januar um 4:30 Uhr. Es erzeugte mehr als 3 Meter Aufschiebungsversatz an einer 15 km langen, nach Süden einfallenden Überschiebung und hob die Santa Susana Mountains um bis zu 70 Zentimeter an. Es richtete ein Vielfaches der Schäden des Ereignisses von 1971 an, vor allem weil die auslösende Verwerfung direkt unter der Stadt liegt (Jones et al. 1994). Die Zahlen zu Opfern und Kosten sind umstritten. History.com (2009) nennt 57 Todesopfer und Schäden von mehr als 20 Milliarden US-Dollar, Shaw and Shearer (1999) nennen Schäden von über 35 Milliarden US-Dollar, und Pratt et al. (2002) nennen mehr als 40 Milliarden US-Dollar und 33 Todesopfer. Sowohl das Erdbeben von 1987 als auch das von 1994 ereigneten sich an Überschiebungen, die vor ihrem Bruch unbekannt waren (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Diagramm von vier Erdbeben mit Magnituden: 1933 Long Beach Mw 6,4, 1971 San Fernando M 6,6, 1987 Whittier Narrows M 5,9, 1994 Northridge Mw 6,7.",
+            "caption": "Die vier prägenden Erdbeben, mit den Magnitudentypen, wie sie die Quellen angeben. Shaw et al. (2002) nennen für Whittier Narrows Mw 6,0."
+          },
+          {
+            "alt": "Zwei Balkendiagramme. Todesopfer: 57 bei History.com und 33 bei Pratt et al. Schäden: mehr als 20, 35 und 40 Milliarden US-Dollar in drei Quellen.",
+            "caption": "Umstrittene Zahlen zu Northridge: Todesopfer und Untergrenzen der Schadensschätzungen in drei Quellen (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Wie das Becken die Erschütterungen verstärkt",
+        "p": [
+          "Sedimente verstärken die Erschütterungen, und wie stark, hängt von ihrer Mächtigkeit ab. Olsen (2000) simulierte neun Erdbebenszenarien und stellte fest, dass die mittlere Verstärkung mit der Beckentiefe korreliert. Über Sedimenten von weniger als 2 km Mächtigkeit liegen die Werte nahe 1, über den tiefsten (etwa 9 km) und am steilsten einfallenden Teilen des Beckens erreichen sie Faktoren um 6.",
+          "Eine Studie von Villa und Clayton aus dem Jahr 2026 nutzte 273 temporäre seismische Stationen, die schwache Wellen ferner Erdbeben aufzeichneten, um ein dreidimensionales Modell des Beckens zu erstellen. Die Innenstadt von Los Angeles liegt über bis zu 10 km Sediment, während die Ränder des Beckens 1 bis 4 km mächtig sind. Unregelmäßige Ränder können seismische Wellen bündeln oder umlenken, und die Schäden nehmen zu, wenn Gebäude im Takt mit dem Sediment unter ihnen schwingen. Beim Northridge-Erdbeben erlitt Santa Monica stärkere Erschütterungsschäden als erwartet, weil Wellen entlang des Beckenrands liefen. Das Modell muss mit Erdbebenszenarien kombiniert werden, um zu zeigen, wo die Erschütterungen am stärksten wären (Pappas 2026).",
+          "Die Vorhersagen für ein San-Andreas-Erdbeben änderten sich mit besseren Modellen. Das ShakeOut-Szenario eines Bruchs der Stärke Mw 7,8 an der südlichen San-Andreas-Verwerfung sagte eine starke langperiodische Verstärkung in Los Angeles durch einen Wellenleiter aus miteinander verbundenen Sedimentbecken voraus. Eine Überarbeitung von 2024 mit aktualisierter Geschwindigkeitsstruktur und Verwerfungsgeometrie verringerte die simulierten langperiodischen Bodenbewegungen im Wellenleiter um 60 bis 70 Prozent und brachte sie näher an ein führendes empirisches Bodenbewegungsmodell heran (Yeh and Olsen 2024). Wie groß der Wellenleitereffekt ist, bleibt daher offen."
+        ],
+        "figs": [
+          {
+            "alt": "Querschnitt durch ein schüsselförmiges Sedimentbecken von bis zu etwa 10 km Tiefe, mit einer Verstärkung nahe 1 über dünnen Sedimenten und bis zu etwa 6 über den tiefsten, am steilsten einfallenden Teilen.",
+            "caption": "Schematischer Querschnitt durch das Becken. Die Sedimentmächtigkeiten stammen von Pappas (2026), die Verstärkungswerte von Olsen (2000); das Profil selbst ist eine Veranschaulichung."
+          }
+        ]
+      },
+      {
+        "h": "Verwerfungen an den Beckenrändern",
+        "p": [
+          "Die Hollywood-Verwerfung erstreckt sich über 14 km entlang des Südrands der östlichen Santa Monica Mountains, vom Los Angeles River bis in den Nordwesten von Beverly Hills (Dolan et al. 2000). Das Southern California Earthquake Data Center gibt eine Versatzrate von 0,33 bis 0,75 mm pro Jahr und wahrscheinliche Magnituden von Mw 5,8 bis 6,5 für einen Bruch der Verwerfung allein an, mit größeren Ereignissen, falls sie zusammen mit einer benachbarten Verwerfung bricht (Southern California Earthquake Data Center n.d.). Das angegebene Intervall von etwa 1.600 Jahren zwischen großen Brüchen ist in der Quelle mit einem Fragezeichen versehen."
+        ]
+      },
+      {
+        "h": "Wahrscheinlichkeiten und offene Fragen",
+        "p": [
+          "Der Uniform California Earthquake Rupture Forecast in Version 3 nennt folgende 30-Jahres-Wahrscheinlichkeiten für mindestens ein Erdbeben im Raum Los Angeles: 60 Prozent für Magnitude 6,7, 46 Prozent für Magnitude 7,0 und 31 Prozent für Magnitude 7,5 (U.S. Geological Survey n.d.b). Diese Zahlen beschreiben einen Zeitraum von drei Jahrzehnten und nennen kein Datum. Eine frühere Schätzung von Savage (1994) ging von einem Poisson-Prozess aus und zählte acht Erdbeben der Magnitude 7 oder mehr in Südkalifornien innerhalb von 200 Jahren. Sie ergab eine Wahrscheinlichkeit von 67 Prozent (plus oder minus 23 Prozent) für mindestens ein solches Beben in 30 Jahren und von 52 Prozent (plus oder minus 27 Prozent) für eines abseits des San-Andreas-Verwerfungssystems. Die beiden Schätzungen unterscheiden sich in Gebiet und Methode, ein Vergleich erfordert daher Vorsicht.",
+          "Drei Fragen bleiben offen. Die Wiederkehr und die Versatzgeschichte der Puente-Hills-Überschiebung sind umstritten. Die Stärke der Verstärkung durch den Beckenwellenleiter hängt vom verwendeten Geschwindigkeitsmodell ab. Zwei der vier prägenden Erdbeben brachen an Verwerfungen, die zuvor unbekannt waren, sodass der Katalog der blinden Überschiebungen unter dem Becken unvollständig sein könnte."
+        ],
+        "figs": [
+          {
+            "alt": "Balkendiagramm: 60 Prozent für Magnitude 6,7 oder mehr, 46 Prozent für 7,0 oder mehr, 31 Prozent für 7,5 oder mehr.",
+            "caption": "Wahrscheinlichkeiten für mindestens ein Erdbeben im Raum Los Angeles innerhalb von 30 Jahren (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Warum ist Los Angeles so erdbebengefährdet?",
+        "a": "Die Region Los Angeles wird zusammengedrückt: Geodätische Daten zeigen eine Nord-Süd-Verkürzung von 8 bis 9 mm pro Jahr quer durch den Großraum, die mit dem Big Bend der San-Andreas-Verwerfung zusammenhängt. Diese Verkürzung wird von Überschiebungen aufgenommen, viele davon blind, die bereits mehrere schadensreiche Erdbeben verursacht haben und Ereignisse der Stärke Mw 7,0 oder mehr hervorbringen könnten."
+      },
+      {
+        "q": "Was ist die Puente-Hills-Überschiebung?",
+        "a": "Eine aktive blinde Überschiebung unter dem Großraum Los Angeles, die 1999 anhand reflexionsseismischer Profile, Daten aus Ölbohrungen und relokalisierter Erdbeben identifiziert wurde. Sie ist ein System aus drei nach Norden einfallenden Rampensegmenten von mehr als 40 km Länge, sie verursachte das Whittier-Narrows-Erdbeben von 1987, und die über ihr verfalteten Sedimente belegen mindestens vier Erdbeben der Stärke Mw 7,2 bis 7,5 in den vergangenen 11.000 Jahren."
+      },
+      {
+        "q": "Was ist eine blinde Überschiebung?",
+        "a": "Eine Überschiebung, die nicht bis an die Oberfläche reicht, also verborgen im Untergrund liegt und sich nicht direkt kartieren lässt. Blinde Überschiebungen unter Los Angeles werden mit reflexionsseismischen Profilen, Bohrdaten und Erdbebenlokalisierungen aufgespürt; sowohl das Whittier-Narrows-Erdbeben von 1987 als auch das Northridge-Erdbeben von 1994 ereigneten sich an Überschiebungen, die vor ihrem Bruch unbekannt waren."
+      },
+      {
+        "q": "Welche Erdbeben haben das Risiko in Los Angeles geprägt?",
+        "a": "Vier Ereignisse: das Long-Beach-Erdbeben von 1933 (Mw 6,4), das zum Field Act für Schulgebäude führte; das San-Fernando-Erdbeben von 1971 (M 6,6) mit 64 Todesopfern; das Whittier-Narrows-Erdbeben von 1987 (M 5,9) an einer zuvor nicht kartierten blinden Überschiebung; und das Northridge-Erdbeben von 1994 (Mw 6,7) an einer Überschiebung direkt unter der Stadt."
+      },
+      {
+        "q": "Warum verstärkt das Los-Angeles-Becken die Erschütterungen?",
+        "a": "Das Becken ist mit bis zu etwa 10 km mächtigen Sedimenten gefüllt, und weiche Sedimente verstärken seismische Wellen. Simulationen ergaben eine Verstärkung nahe 1 über Sedimenten von weniger als 2 km Mächtigkeit und Faktoren um 6 über den tiefsten, am steilsten einfallenden Teilen. Unregelmäßige Beckenränder können Wellen zudem bündeln, wie 1994 in Santa Monica."
+      },
+      {
+        "q": "Wie wahrscheinlich ist ein großes Erdbeben in Los Angeles?",
+        "a": "Der Uniform California Earthquake Rupture Forecast in Version 3 nennt eine Wahrscheinlichkeit von 60 Prozent für mindestens ein Erdbeben der Magnitude 6,7 oder mehr im Raum Los Angeles innerhalb von 30 Jahren, 46 Prozent für Magnitude 7,0 und 31 Prozent für Magnitude 7,5. Das sind Wahrscheinlichkeiten über drei Jahrzehnte, keine Vorhersagen eines Datums."
+      }
+    ]
   }
 }

@@ -789,6 +789,7 @@
     "title": "In Depth",
     "sub": "Long reads on earthquakes, geology and tectonics, with sources.",
     "refs": "References",
+    "figure": "Figure {n}",
     "faq": "Frequently asked questions",
     "updated": "Updated {d}",
     "all": "All In Depth articles",

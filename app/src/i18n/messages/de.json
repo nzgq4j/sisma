@@ -789,6 +789,7 @@
     "title": "Im Detail",
     "sub": "Ausführliche Artikel über Erdbeben, Geologie und Tektonik, mit Quellen.",
     "refs": "Quellen",
+    "figure": "Abbildung {n}",
     "faq": "Häufige Fragen",
     "updated": "Aktualisiert am {d}",
     "all": "Alle Artikel aus „Im Detail“",

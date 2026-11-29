@@ -1038,5 +1038,109 @@
         "a": "Não, por enquanto. Algumas luzes foram relatadas dias antes de um terremoto, mas as janelas de avistamento podem ser longas (em torno do terremoto de L'Aquila de 2009, foram de cerca de nove meses antes do tremor a cinco meses depois), as contagens sofrem com o viés de amostragem e a subnotificação, e faltam ao mecanismo proposto medições diretas durante um terremoto."
       }
     ]
+  },
+  "los-angeles-basin-earthquakes": {
+    "title": "Terremotos na Bacia de Los Angeles: empurrões cegos, sedimentos profundos e quatro eventos decisivos",
+    "dek": "Los Angeles está sobre uma bacia profunda preenchida por sedimentos e cortada por falhas que não chegam à superfície. Veja como a bacia se formou, os quatro terremotos que definiram seu risco e o que dizem as probabilidades.",
+    "sections": [
+      {
+        "h": "Uma bacia formada por rotação e compressão",
+        "p": [
+          "A Bacia de Los Angeles é uma depressão sedimentar profunda e estreita, com cerca de 50 km de comprimento e sedimentos de até 10 km de espessura em seu ponto mais profundo (Scharer, Dolan, and Treiman 2015). Ela se formou entre o início e a metade do Mioceno, há cerca de 17 a 13 milhões de anos, quando a crosta se estendeu enquanto as Transverse Ranges ocidentais giravam em torno de um eixo vertical (Ingersoll 2020). Camadas de sedimentos se acumulam ali há pelo menos 15 milhões de anos (Pappas 2026).",
+          "Hoje a mesma região está sendo comprimida. Dados geodésicos mostram de 8 a 9 mm por ano de encurtamento norte-sul na região metropolitana de Los Angeles, associado à Grande Curva (Big Bend) da Falha de San Andreas. Rollins et al. (2018) relacionam esse encurtamento a vários terremotos de empurrão destrutivos do século XX e a possíveis terremotos de Mw 7,0 ou mais. As falhas de empurrão sob a cidade são tipicamente cegas, ou seja, ficam ocultas abaixo da superfície, o que dificulta os esforços para avaliar e reduzir o perigo que representam (Shaw and Shearer 1999)."
+        ]
+      },
+      {
+        "h": "Empurrões cegos sob a cidade",
+        "p": [
+          "Shaw and Shearer (1999) usaram perfis de reflexão sísmica, dados de poços de petróleo e terremotos relocalizados para identificar um empurrão cego ativo sob a região metropolitana de Los Angeles, que chamaram de empurrão de Puente Hills. Shaw et al. (2002) o mapearam como um sistema de três segmentos de rampa com mergulho para o norte, que se estende por mais de 40 km sob o norte da bacia. Ele gerou o terremoto de Whittier Narrows de 1987 (Shaw et al. 2002). Um guia de campo da Sociedade Sismológica da América aponta os empurrões cegos de Puente Hills e de Compton como os dois maiores sistemas de empurrões cegos ativos sob a área visível do Griffith Park (Scharer, Dolan, and Treiman 2015).",
+          "Dados de sondagens em sedimentos jovens dobrados acima do empurrão de Puente Hills registram pelo menos quatro grandes terremotos de Mw 7,2 a 7,5 nos últimos 11.000 anos (Dolan, Christofferson, and Shaw 2003). Quando os resultados foram divulgados, Lucy Jones, do Serviço Geológico dos Estados Unidos, disse que as evidências de grandes terremotos sob o centro da cidade diferiam muito do entendimento da década de 1970, quando grande parte do centro foi construída, e o engenheiro estrutural Thomas Heaton classificou o tremor e o deslocamento do solo esperados desses eventos como o pior cenário para uma cidade (Christian Science Monitor 2003). A recorrência desses eventos é controversa. Bergen et al. (2017) relatam que a taxa de deslizamento no segmento ocidental, sob o centro da cidade, acelerou de cerca de 0,22 mm por ano no Pleistoceno tardio para cerca de 1,33 mm por ano no Holoceno. Eles concluem que o tamanho ou a frequência dos terremotos nesse segmento aumentou com o tempo, o que contraria o modelo do terremoto característico."
+        ],
+        "figs": [
+          {
+            "alt": "Gráfico de barras das taxas de deslizamento em milímetros por ano: segmento ocidental do empurrão de Puente Hills, 0,22 no Pleistoceno tardio e 1,33 no Holoceno; Falha de Hollywood, 0,33 a 0,75.",
+            "caption": "Taxas de deslizamento citadas para o segmento ocidental do empurrão de Puente Hills (Bergen et al. 2017) e para a Falha de Hollywood, mostrada como um intervalo listado (Southern California Earthquake Data Center n.d.)."
+          }
+        ]
+      },
+      {
+        "h": "Quatro terremotos que definiram o risco",
+        "p": [
+          "O terremoto de Long Beach de 1933 (Mw 6,4) ocorreu às 17h54 de 10 de março, na Falha de Newport-Inglewood (California Geological Survey n.d.). Uma análise posterior de Hough e Graves situou a ruptura em cerca de 25 km ao longo da falha (U.S. Geological Survey n.d.a). Prédios escolares sofreram danos graves, e o legislativo estadual aprovou a Lei Field (Field Act) um mês depois (California Geological Survey n.d.).",
+          "O terremoto de San Fernando de 1971 (M 6,6) ocorreu às 6h00 de 9 de fevereiro. Foi o pior terremoto a atingir uma área urbana da Califórnia desde 1933, com 64 mortes e mais de US$ 500 milhões em danos. A barragem Lower Van Norman quase se rompeu (U.S. Geological Survey n.d.c).",
+          "O terremoto de Whittier Narrows de 1987 ocorreu às 7h42 de 1º de outubro, com centro em Rosemead, e foi o primeiro grande terremoto sentido no sul da Califórnia em quase uma geração. Causou oito mortes e danificou cerca de 10.000 estruturas, com custo estimado de US$ 358 milhões. A fonte foi um empurrão cego até então não mapeado, hoje parte do sistema de Puente Hills (KCET n.d.). A magnitude é dada como 5,9 na maioria dos relatos e como Mw 6,0 em Shaw et al. (2002). Lin and Stein (1989) estimaram um tempo de repetição de cerca de 200 anos em Whittier Narrows, caso terremotos de magnitude inferior a 6 sejam os característicos dessa falha, e um intervalo de recorrência de 5 a 18 anos numa faixa de 150 km de comprimento do norte da bacia.",
+          "O terremoto de Northridge de 1994 (Mw 6,7) ocorreu às 4h30 de 17 de janeiro. Produziu mais de 3 metros de deslizamento inverso numa falha de empurrão de 15 km de comprimento com mergulho para o sul e elevou as montanhas de Santa Susana em até 70 centímetros. Causou danos muitas vezes maiores que os do evento de 1971, principalmente porque a falha causadora fica diretamente sob a cidade (Jones et al. 1994). Os números de vítimas e de custos são controversos. O History.com (2009) indica 57 mortes e danos acima de US$ 20 bilhões, Shaw and Shearer (1999) citam danos superiores a US$ 35 bilhões, e Pratt et al. (2002) citam mais de US$ 40 bilhões e 33 mortes. Tanto o terremoto de 1987 quanto o de 1994 ocorreram em empurrões que eram desconhecidos antes de se romperem (KCET n.d.; History.com 2009)."
+        ],
+        "figs": [
+          {
+            "alt": "Gráfico de quatro terremotos com suas magnitudes: Long Beach 1933, Mw 6,4; San Fernando 1971, M 6,6; Whittier Narrows 1987, M 5,9; Northridge 1994, Mw 6,7.",
+            "caption": "Os quatro terremotos decisivos, com os tipos de magnitude indicados nas fontes. Shaw et al. (2002) indicam Mw 6,0 para Whittier Narrows."
+          },
+          {
+            "alt": "Dois gráficos de barras. Mortes: 57 segundo o History.com e 33 segundo Pratt et al. Danos: mais de 20, 35 e 40 bilhões de dólares em três fontes.",
+            "caption": "Números controversos de Northridge: mortes e estimativas mínimas de danos em três fontes (History.com 2009; Shaw and Shearer 1999; Pratt et al. 2002)."
+          }
+        ]
+      },
+      {
+        "h": "Como a bacia amplifica o tremor",
+        "p": [
+          "Os sedimentos amplificam o tremor, e o quanto amplificam depende de sua espessura. Olsen (2000) simulou nove cenários de terremoto e constatou que a amplificação média se correlaciona com a profundidade da bacia. Os valores ficam próximos de 1 sobre sedimentos com menos de 2 km de espessura e chegam a fatores próximos de 6 sobre as partes mais profundas (cerca de 9 km) e de mergulho mais íngreme da bacia.",
+          "Um estudo de 2026 de Villa e Clayton usou 273 estações sismológicas temporárias, que registraram ondas fracas de terremotos distantes, para construir um modelo tridimensional da bacia. O centro de Los Angeles fica sobre até 10 km de sedimentos, enquanto nas bordas da bacia a espessura é de 1 a 4 km. Bordas irregulares podem concentrar ou desviar as ondas sísmicas, e os danos aumentam quando os prédios oscilam em sintonia com os sedimentos abaixo deles. Durante o terremoto de Northridge, Santa Monica sofreu mais danos pelo tremor do que o esperado porque as ondas se propagaram ao longo da borda da bacia. O modelo precisa ser combinado com cenários de terremoto para mostrar onde o tremor seria mais forte (Pappas 2026).",
+          "As previsões para um terremoto na Falha de San Andreas mudaram à medida que os modelos melhoraram. O cenário ShakeOut, de uma ruptura de Mw 7,8 no sul da Falha de San Andreas, previa forte amplificação de longo período em Los Angeles por meio de um guia de ondas formado por bacias sedimentares interligadas. Uma revisão de 2024, com estrutura de velocidades e geometria de falhas atualizadas, reduziu em 60 a 70 por cento os movimentos simulados de longo período no guia de ondas, aproximando-os de um dos principais modelos empíricos de movimento do solo (Yeh and Olsen 2024). A magnitude do efeito de guia de ondas, portanto, ainda não está definida."
+        ],
+        "figs": [
+          {
+            "alt": "Seção transversal de uma bacia sedimentar em forma de tigela com até cerca de 10 km de profundidade, com amplificação próxima de 1 sobre sedimentos pouco espessos e de até cerca de 6 sobre as partes mais profundas e de mergulho mais íngreme.",
+            "caption": "Seção transversal esquemática da bacia. As espessuras de sedimentos vêm de Pappas (2026) e os valores de amplificação, de Olsen (2000); o perfil em si é ilustrativo."
+          }
+        ]
+      },
+      {
+        "h": "Falhas ao longo das margens da bacia",
+        "p": [
+          "A Falha de Hollywood se estende por 14 km ao longo da borda sul da parte leste das montanhas de Santa Monica, do rio Los Angeles até o noroeste de Beverly Hills (Dolan et al. 2000). O Southern California Earthquake Data Center indica uma taxa de deslizamento de 0,33 a 0,75 mm por ano e magnitudes prováveis de Mw 5,8 a 6,5 para uma ruptura apenas dessa falha, com eventos maiores caso ela se rompa junto com uma falha adjacente (Southern California Earthquake Data Center n.d.). O intervalo listado de cerca de 1.600 anos entre grandes rupturas aparece com um ponto de interrogação na fonte."
+        ]
+      },
+      {
+        "h": "Probabilidades e questões em aberto",
+        "p": [
+          "A Previsão Unificada de Rupturas Sísmicas da Califórnia, versão 3, indica as seguintes probabilidades em 30 anos de pelo menos um terremoto na área de Los Angeles: 60 por cento para magnitude 6,7, 46 por cento para magnitude 7,0 e 31 por cento para magnitude 7,5 (U.S. Geological Survey n.d.b). Esses números descrevem um intervalo de três décadas e não indicam uma data. Uma estimativa anterior de Savage (1994) supôs um processo de Poisson e contou oito terremotos de magnitude 7 ou mais no sul da Califórnia em 200 anos. Ela indicou 67 por cento de chance (mais ou menos 23 por cento) de pelo menos um em 30 anos, e 52 por cento (mais ou menos 27 por cento) de um fora do sistema da Falha de San Andreas. As duas estimativas diferem quanto à área e ao método, por isso a comparação exige cautela.",
+          "Três questões continuam em aberto. A recorrência e o histórico de deslizamento do empurrão de Puente Hills são controversos. A intensidade da amplificação pelo guia de ondas da bacia depende do modelo de velocidades utilizado. Dois dos quatro terremotos decisivos romperam falhas que eram desconhecidas até então, de modo que o catálogo de empurrões cegos sob a bacia pode estar incompleto."
+        ],
+        "figs": [
+          {
+            "alt": "Gráfico de barras: 60 por cento para magnitude 6,7 ou mais, 46 por cento para 7,0 ou mais, 31 por cento para 7,5 ou mais.",
+            "caption": "Probabilidades em trinta anos de pelo menos um terremoto na área de Los Angeles (U.S. Geological Survey n.d.b)."
+          }
+        ]
+      }
+    ],
+    "faq": [
+      {
+        "q": "Por que Los Angeles é propensa a terremotos?",
+        "a": "A região de Los Angeles está sendo comprimida: dados geodésicos mostram de 8 a 9 mm por ano de encurtamento norte-sul na região metropolitana, associado à Grande Curva (Big Bend) da Falha de San Andreas. Esse encurtamento é absorvido por falhas de empurrão, muitas delas cegas, que já produziram vários terremotos destrutivos e podem produzir eventos de Mw 7,0 ou mais."
+      },
+      {
+        "q": "O que é o empurrão de Puente Hills?",
+        "a": "Uma falha de empurrão cega e ativa sob a região metropolitana de Los Angeles, identificada em 1999 a partir de perfis de reflexão sísmica, dados de poços de petróleo e terremotos relocalizados. É um sistema de três segmentos de rampa com mergulho para o norte e mais de 40 km de extensão; gerou o terremoto de Whittier Narrows de 1987, e os sedimentos dobrados acima dele registram pelo menos quatro terremotos de Mw 7,2 a 7,5 nos últimos 11.000 anos."
+      },
+      {
+        "q": "O que é uma falha de empurrão cega?",
+        "a": "Uma falha de empurrão que não chega à superfície, de modo que fica oculta sob o solo e não pode ser mapeada diretamente. Os empurrões cegos sob Los Angeles são localizados com perfis de reflexão sísmica, dados de poços e localizações de terremotos; tanto o terremoto de Whittier Narrows de 1987 quanto o de Northridge de 1994 ocorreram em empurrões que eram desconhecidos antes de se romperem."
+      },
+      {
+        "q": "Quais terremotos moldaram o risco em Los Angeles?",
+        "a": "Quatro eventos: o terremoto de Long Beach de 1933 (Mw 6,4), que levou à Lei Field (Field Act) para prédios escolares; o terremoto de San Fernando de 1971 (M 6,6), com 64 mortes; o terremoto de Whittier Narrows de 1987 (M 5,9), num empurrão cego até então não mapeado; e o terremoto de Northridge de 1994 (Mw 6,7), num empurrão situado diretamente sob a cidade."
+      },
+      {
+        "q": "Por que a Bacia de Los Angeles amplifica o tremor?",
+        "a": "A bacia é preenchida por sedimentos de até cerca de 10 km de espessura, e sedimentos moles amplificam as ondas sísmicas. Simulações encontraram amplificação próxima de 1 sobre sedimentos com menos de 2 km de espessura e fatores próximos de 6 sobre as partes mais profundas e de mergulho mais íngreme. As bordas irregulares da bacia também podem concentrar as ondas, como ocorreu em Santa Monica em 1994."
+      },
+      {
+        "q": "Qual é a probabilidade de um grande terremoto em Los Angeles?",
+        "a": "A Previsão Unificada de Rupturas Sísmicas da Califórnia, versão 3, indica 60 por cento de chance de pelo menos um terremoto de magnitude 6,7 ou mais na área de Los Angeles em 30 anos, 46 por cento para magnitude 7,0 e 31 por cento para magnitude 7,5. São probabilidades ao longo de três décadas, não previsões de uma data."
+      }
+    ]
   }
 }
