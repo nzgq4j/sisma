@@ -409,6 +409,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Einheiten</strong>: Kilometer oder Meilen.</li>
             <li><strong>Kartenmarkierungen</strong>: Pins mit der Magnitude darin oder Kreise, deren Größe der Magnitude entspricht. Hier findest du auch die Farblegende.</li>
             <li><strong>Helfen, Spürkarten zu erstellen</strong>: schaltet das anonyme Teilen für Spürkarten ein oder aus (siehe <Link href="/help/felt">Ich habe es gespürt</Link>).</li>
+            <li><strong>Erdbebenklänge</strong>: standardmäßig aus. Eingeschaltet erhalten die Erdbebendetails eine Schaltfläche <strong>Anhören</strong>, die eine echte Aufzeichnung des nächsten offenen Seismometers (über EarthScope) 100-fach beschleunigt mit dem Seismogramm abspielt, damit das Beben hörbar wird. Tippe auf das Seismogramm, um darin zu springen. Für manche Erdbeben gibt es keine offene Aufzeichnung, und bei neuen kann es einige Minuten dauern.</li>
             <li><strong>Einführung anzeigen</strong> spielt die Willkommensschritte noch einmal ab.</li>
           </ul>
           <p>Wenn du angemeldet bist, werden deine Sprache und Darstellung in deinem Konto gespeichert.</p>

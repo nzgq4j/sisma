@@ -1157,5 +1157,24 @@
     "me_hint": "Oturum açan herkes için ücretsiz: Konumum’a veya kayıtlı yerlerinizden birine 1.000 km mesafedeki bir deprem için resmî tsunami uyarısı, tehdidi, izlemesi veya bildirimi yayımlandığında bildirim alırsınız.",
     "me_signin": "Kayıtlı yerleriniz için resmî tsunami bildirimleri almak üzere ücretsiz oturum açın.",
     "me_no_place": "Konumum’u kullanın veya aşağıya kayıtlı bir yer ekleyin: tsunami bildirimleri, bu yerlere 1.000 km mesafedeki depremler içindir."
+  },
+  "sound": {
+    "toggle": "Deprem sesleri",
+    "toggle_hint": "Deprem ayrıntılarına bir Dinle düğmesi ekler: sarsıntının duyulabilmesi için 100 kat hızlandırılmış gerçek bir sismometre kaydı. Varsayılan olarak kapalıdır.",
+    "title": "Deprem sesi",
+    "hint": "En yakın açık istasyondan gerçek sismometre verisi, {n} kat hızlandırılmış.",
+    "listen": "Dinle",
+    "loading": "Kayıt aranıyor…",
+    "retry": "Tekrar dene",
+    "none": "Bu deprem için açık bir sismometre kaydı bulunamadı.",
+    "too_soon": "Kayıt henüz kullanılamıyor. İstasyonların verilerini göndermesi birkaç dakika sürebilir; kısa süre sonra tekrar deneyin.",
+    "error": "Kayıt yüklenemedi.",
+    "play": "Oynat",
+    "pause": "Duraklat",
+    "after": "depremden sonra",
+    "wave_label": "{station} istasyonunda kaydedilen yaklaşık {min} dakikalık sismogram; ilerlemek için dokunun",
+    "recorded": "{site} ({station}) istasyonunda kaydedildi, {dist} uzakta",
+    "credit": "Sismik veri: {network} ({code}), EarthScope aracılığıyla. Filtrelenmiş ve {n} kat hızlandırılmış.",
+    "network_link": "Ağın atıf ve lisansı"
   }
 }

@@ -21,6 +21,7 @@ import { PIN_FONT_PX, PIN_HEAD, PIN_PATH, PIN_TEXT_DY, dotRadius } from '@/lib/p
 import { setUnits, useUnits, type Units } from '@/components/Units';
 import { openOnboarding } from '@/components/onboarding/store';
 import { FeltMapInfoSheet, setFeltMapSharing, useFeltMapSharing } from '@/components/FeltMap';
+import { setQuakeSounds, useQuakeSounds } from '@/components/QuakeSound';
 import { PRICES, TRIAL_DAYS, limits } from '@/lib/entitlements';
 import type { PlaceHit } from '@/lib/places';
 import { AlertDevice } from '@/components/alerts/shared';
@@ -379,6 +380,7 @@ function Preferences() {
       </div>
       <MarkerRow />
       <FeltMapRow />
+      <QuakeSoundsRow />
       <button type="button" className={styles.row} onClick={openOnboarding}>
         <span className="ms" aria-hidden="true">waving_hand</span><span className={styles.grow}>{m.acct.intro}</span><span className={`ms ${styles.chev}`} aria-hidden="true">chevron_right</span>
       </button>
@@ -487,6 +489,22 @@ function FeltMapRow() {
       </button>
       <FeltMapInfoSheet open={how} onClose={() => setHow(false)} />
     </>
+  );
+}
+
+/** Earthquake sounds: a Listen card in earthquake details with a real seismometer recording, sped up (off by default). */
+function QuakeSoundsRow() {
+  const { m } = useT();
+  const on = useQuakeSounds();
+  return (
+    <button type="button" className={styles.row} role="switch" aria-checked={on} onClick={() => setQuakeSounds(!on)}>
+      <span className="ms" aria-hidden="true">graphic_eq</span>
+      <span className={styles.grow}>
+        <span className={styles.placeName}>{m.sound.toggle}</span>
+        <span className={styles.rowHint}>{m.sound.toggle_hint}</span>
+      </span>
+      <span className={styles.switch} aria-hidden="true"><span /></span>
+    </button>
   );
 }
 

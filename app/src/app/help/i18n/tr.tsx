@@ -409,6 +409,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Birimler</strong>: kilometre veya mil.</li>
             <li><strong>Harita işaretleri</strong>: içinde büyüklüğün yazdığı iğneler veya büyüklüğe göre boyutlanan daireler. Renk açıklamasını da burada bulursun.</li>
             <li><strong>Depremin nerede hissedildiğini haritalamaya yardım et</strong>: anonim hissedilme haritası paylaşımını açar veya kapatır (bkz. <Link href="/help/felt">Hissettim</Link>).</li>
+            <li><strong>Deprem sesleri</strong>: varsayılan olarak kapalıdır. Açıldığında deprem ayrıntılarına, en yakın açık sismometrenin gerçek kaydını (EarthScope aracılığıyla) sarsıntı duyulabilsin diye 100 kat hızlandırarak sismogramla birlikte çalan bir <strong>Dinle</strong> düğmesi eklenir. Sismogramda ilerlemek için dokunun. Bazı depremlerin açık kaydı yoktur ve yeni depremlerin kayıtlarının gelmesi birkaç dakika sürebilir.</li>
             <li><strong>Tanıtımı göster</strong>, karşılama adımlarını yeniden oynatır.</li>
           </ul>
           <p>Giriş yaptığında dil ve görünüm tercihlerin hesabına kaydedilir.</p>
