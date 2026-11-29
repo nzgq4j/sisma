@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Vicini</strong>: prima i più vicini alla tua posizione o al luogo salvato che hai scelto.</li>
             <li><strong>Più forti</strong>: prima quelli di magnitudo più alta.</li>
           </ul>
-          <p>Ogni riga mostra la magnitudo in un badge colorato, il luogo con la bandiera del paese in cui si trova o a cui è vicino, distanza e direzione da un centro vicino, quanto tempo fa è avvenuto, quanto dista da te e a che profondità. Continua a scorrere: altri terremoti vengono aggiunti quando arrivi in fondo all’elenco.</p>
+          <p>Ogni riga mostra la magnitudo in un badge colorato, il luogo con la bandiera del paese in cui si trova o a cui è vicino, distanza e direzione da un centro vicino, quanto tempo fa è avvenuto, quanto dista da te e a che profondità. Continua a scorrere: altri terremoti vengono aggiunti quando arrivi in fondo all’elenco. Con <Ui>Suoni dei terremoti</Ui> attivo in <Ui>Profilo</Ui>, un’icona viola a onda sonora indica i terremoti con una registrazione di sismometro da ascoltare.</p>
           <p>Su un computer, l’elenco si trova nella pagina <Ui>Panoramica</Ui>, la prima del menu a sinistra, con una mappa accanto. Scegli un terremoto nell’elenco o sulla mappa e la mappa si ingrandisce su di esso, con i nomi delle città vicine. Resta lì quando chiudi il terremoto; <Ui>Ripristina vista</Ui> mostra di nuovo tutto il mondo. Scegli un paese o una regione in <Ui>Luogo</Ui>, in alto a destra, oppure toccane uno in <Ui>Regioni principali</Ui>, e la mappa si avvicina ai suoi terremoti; <Ui>Tutti i luoghi</Ui> mostra di nuovo tutto il mondo.</p>
           <h3>Colori della magnitudo</h3>
           <p>Gli stessi colori sono usati nell’elenco, sulla mappa e sul globo:</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Mostra zona</Ui> apre una mappa ravvicinata intorno al terremoto con gli eventi vicini e, se disponibile, la mappa del risentimento.</li>
             <li><Ui>Condividi</Ui> apre la scheda di condivisione (vedi <Link href="/help/share">Condivisione</Link>).</li>
             <li>Se qualcuno ha segnalato di averlo sentito, vedrai quante persone.</li>
+            <li>Con <Ui>Suoni dei terremoti</Ui> attivo in <Ui>Profilo</Ui>, <Ui>Ascolta</Ui> riproduce una vera registrazione del sismometro aperto più vicino, accelerata 50 volte, con il suo sismogramma. Tocca il sismogramma per spostarti; sotto sono indicati la stazione, la sua distanza e la rete sismica.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> quando un centro di allerta tsunami (PTWC, NTWC o la JMA giapponese) emette un messaggio ufficiale per un terremoto, il suo livello viene mostrato così com’è, per esempio <strong>Allerta tsunami</strong> o <strong>Avviso di tsunami</strong>, con il centro, l’ora, le coste indicate e <Ui>Leggi il messaggio ufficiale</Ui>. Allerte, minacce, sorveglianze e avvisi sono colorati e aggiungono un badge onda al segnaposto del terremoto e un’icona onda colorata alla sua riga; i messaggi informativi e le previsioni restano grigi. Un messaggio segnato come <em>Annullato</em> o <em>Non più in vigore</em> è stato ritirato o è scaduto. Senza un messaggio ufficiale, un forte terremoto sotto il mare mostra <em>Forte terremoto sotto il mare: controlla le informazioni ufficiali sugli tsunami</em>. sisma riporta questi messaggi e non è un servizio di allerta: segui sempre le autorità locali.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="L’app dice che sono offline">
           <p>sisma ha bisogno di una connessione per caricare i terremoti. Controlla il Wi-Fi o i dati mobili, poi riapri l’app.</p>
+        </Faq>
+        <Faq q="Una nuova funzione non compare">
+          <p>sisma si aggiorna da solo: quando esce una nuova versione, l’app la carica la prossima volta che ci torni o cambi schermata. Se qualcosa di annunciato manca ancora, chiudi completamente sisma e riaprilo.</p>
         </Faq>
 
         <p className={s.faqGroup}>Accesso</p>

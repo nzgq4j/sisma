@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Cercanos</strong>: primero los más cercanos a tu ubicación o a la ubicación guardada que elegiste.</li>
             <li><strong>Más fuertes</strong>: primero los de mayor magnitud.</li>
           </ul>
-          <p>Cada fila muestra la magnitud en una insignia de color, el lugar con la bandera del país en el que está o del más cercano, la distancia y la dirección desde una localidad cercana, hace cuánto ocurrió, a qué distancia está de ti y a qué profundidad fue. Sigue desplazándote y se añaden más sismos al llegar al final de la lista.</p>
+          <p>Cada fila muestra la magnitud en una insignia de color, el lugar con la bandera del país en el que está o del más cercano, la distancia y la dirección desde una localidad cercana, hace cuánto ocurrió, a qué distancia está de ti y a qué profundidad fue. Sigue desplazándote y se añaden más sismos al llegar al final de la lista. Con <Ui>Sonidos de terremotos</Ui> activado en <Ui>Perfil</Ui>, un icono morado de onda sonora marca los terremotos que tienen una grabación de sismómetro que puedes escuchar.</p>
           <p>En un ordenador, la lista está en la página <Ui>Resumen</Ui>, la primera del menú de la izquierda, con un mapa junto a ella. Elige un sismo en la lista o en el mapa y el mapa se acerca a él, con los nombres de las ciudades cercanas. Se queda ahí al cerrar el sismo; <Ui>Restablecer vista</Ui> vuelve a mostrar todo el mundo. Elige un país o región en <Ui>Lugar</Ui>, arriba a la derecha, o toca uno en <Ui>Regiones principales</Ui>, y el mapa se acerca a sus sismos; <Ui>Todos los lugares</Ui> vuelve a mostrar todo el mundo.</p>
           <h3>Colores de magnitud</h3>
           <p>Los mismos colores se usan en la lista, en el mapa y en el globo:</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Mostrar región</Ui> abre un mapa de cerca alrededor del sismo con los eventos cercanos y, cuando está disponible, el mapa de percepción.</li>
             <li><Ui>Compartir</Ui> abre la tarjeta para compartir (consulta <Link href="/help/share">Compartir</Link>).</li>
             <li>Si hay personas que reportaron haberlo sentido, verás cuántas.</li>
+            <li>Con <Ui>Sonidos de terremotos</Ui> activado en <Ui>Perfil</Ui>, <Ui>Escuchar</Ui> reproduce una grabación real del sismómetro abierto más cercano, acelerada 50×, con su sismograma. Toca el sismograma para desplazarte; debajo se indican la estación, su distancia y la red sísmica.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> cuando un centro de alerta de tsunamis (PTWC, NTWC o la JMA de Japón) emite un mensaje oficial por un sismo, su nivel se muestra tal como se emitió, por ejemplo <strong>Aviso de tsunami</strong> o <strong>Advertencia de tsunami</strong>, con el centro, la hora, las costas que nombra y <Ui>Leer el mensaje oficial</Ui>. Los avisos, amenazas, vigilancias y advertencias tienen color y añaden una insignia de ola al marcador del sismo y un icono de ola de color a su fila; las declaraciones informativas y los pronósticos quedan en gris. Un mensaje marcado como <em>Cancelado</em> o <em>Ya no está vigente</em> se retiró o caducó. Sin mensaje oficial, un gran sismo bajo el mar muestra <em>Gran sismo bajo el mar: consulta la información oficial sobre tsunamis</em>. sisma retransmite estos mensajes y no es un servicio de alertas: sigue siempre a las autoridades locales.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="La app dice que no tengo conexión">
           <p>sisma necesita conexión para cargar los sismos. Revisa el wifi o los datos móviles y vuelve a abrir la app.</p>
+        </Faq>
+        <Faq q="No aparece una función nueva">
+          <p>sisma se actualiza sola: cuando se publica una versión nueva, la app la carga la próxima vez que vuelvas a ella o cambies de pantalla. Si algo anunciado sigue sin aparecer, cierra sisma por completo y vuelve a abrirla.</p>
         </Faq>
 
         <p className={s.faqGroup}>Inicio de sesión</p>

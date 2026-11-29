@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Proches</strong> : les plus proches de votre position ou du lieu enregistré choisi d’abord.</li>
             <li><strong>Plus forts</strong> : la magnitude la plus élevée d’abord.</li>
           </ul>
-          <p>Chaque ligne indique la magnitude dans une pastille colorée, le lieu avec le drapeau du pays où il se trouve ou dont il est proche, la distance et la direction depuis une localité proche, il y a combien de temps le séisme s’est produit, à quelle distance de vous et à quelle profondeur. Continuez à faire défiler : d’autres séismes s’ajoutent quand vous arrivez en bas de la liste.</p>
+          <p>Chaque ligne indique la magnitude dans une pastille colorée, le lieu avec le drapeau du pays où il se trouve ou dont il est proche, la distance et la direction depuis une localité proche, il y a combien de temps le séisme s’est produit, à quelle distance de vous et à quelle profondeur. Continuez à faire défiler : d’autres séismes s’ajoutent quand vous arrivez en bas de la liste. Avec <Ui>Sons des séismes</Ui> activé dans <Ui>Profil</Ui>, une icône violette d’onde sonore signale les séismes qui ont un enregistrement de sismomètre à écouter.</p>
           <p>Sur un ordinateur, le fil se trouve sur la page <Ui>{"Vue d'ensemble"}</Ui>, la première du menu de gauche, avec une carte à côté de la liste. Choisissez un séisme dans la liste ou sur la carte et la carte zoome dessus, avec le nom des villes proches. Elle reste là quand vous fermez le séisme ; <Ui>Réinitialiser la vue</Ui> affiche à nouveau le monde entier. Choisissez un pays ou une région dans <Ui>Lieu</Ui>, en haut à droite, ou touchez-en un dans <Ui>Principales régions</Ui>, et la carte zoome sur ses séismes ; <Ui>Tous les lieux</Ui> affiche à nouveau le monde entier.</p>
           <h3>Couleurs des magnitudes</h3>
           <p>Les mêmes couleurs sont utilisées dans le fil, sur la carte et sur le globe :</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Afficher la région</Ui> ouvre une carte rapprochée autour du séisme avec les événements voisins et, si elle est disponible, la carte des ressentis.</li>
             <li><Ui>Partager</Ui> ouvre la carte de partage (voir <Link href="/help/share">Partage</Link>).</li>
             <li>Si des personnes l’ont ressenti, vous verrez combien.</li>
+            <li>Avec <Ui>Sons des séismes</Ui> activé dans <Ui>Profil</Ui>, <Ui>Écouter</Ui> joue un vrai enregistrement du sismomètre ouvert le plus proche, accéléré 50 fois, avec son sismogramme. Touchez le sismogramme pour vous y déplacer ; la station, sa distance et le réseau sismique sont indiqués en dessous.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami :</strong> quand un centre d’alerte aux tsunamis (PTWC, NTWC ou la JMA japonaise) émet un message officiel pour un séisme, son niveau s’affiche tel quel, par exemple <strong>Alerte au tsunami</strong> ou <strong>Avis de tsunami</strong>, avec le centre, l’heure, les côtes citées et <Ui>Lire le message officiel</Ui>. Les alertes, menaces, veilles et avis sont en couleur et ajoutent un badge vague au repère du séisme et une icône vague colorée à sa ligne ; les messages d’information et les prévisions restent en gris. Un message marqué <em>Annulé</em> ou <em>N’est plus en vigueur</em> a été retiré ou a expiré. Sans message officiel, un fort séisme sous la mer affiche <em>Fort séisme sous la mer : consultez les informations officielles sur les tsunamis</em>. sisma relaie ces messages et n’est pas un service d’alerte : suivez toujours les consignes des autorités locales.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="L’app indique que je suis hors ligne">
           <p>sisma a besoin d’une connexion pour charger les séismes. Vérifiez le Wi-Fi ou les données mobiles, puis rouvrez l’app.</p>
+        </Faq>
+        <Faq q="Une nouvelle fonction n’apparaît pas">
+          <p>sisma se met à jour tout seul : quand une nouvelle version est publiée, l’app la charge la prochaine fois que vous y revenez ou que vous changez d’écran. Si une nouveauté annoncée manque encore, fermez complètement sisma et rouvrez-le.</p>
         </Faq>
 
         <p className={s.faqGroup}>Connexion</p>

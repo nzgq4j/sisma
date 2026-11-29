@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Terdekat</strong>: yang paling dekat dengan lokasi Anda atau lokasi tersimpan pilihan Anda lebih dulu.</li>
             <li><strong>Terkuat</strong>: magnitudo tertinggi lebih dulu.</li>
           </ul>
-          <p>Setiap baris menampilkan magnitudo dalam lencana berwarna, tempatnya beserta bendera negara tempatnya berada atau yang terdekat, jarak dan arahnya dari kota terdekat, berapa lama yang lalu terjadi, seberapa jauh dari Anda, dan seberapa dalam. Terus gulir dan gempa lainnya ditambahkan saat Anda mencapai akhir daftar.</p>
+          <p>Setiap baris menampilkan magnitudo dalam lencana berwarna, tempatnya beserta bendera negara tempatnya berada atau yang terdekat, jarak dan arahnya dari kota terdekat, berapa lama yang lalu terjadi, seberapa jauh dari Anda, dan seberapa dalam. Terus gulir dan gempa lainnya ditambahkan saat Anda mencapai akhir daftar. Jika <Ui>Suara gempa</Ui> diaktifkan di <Ui>Saya</Ui>, ikon gelombang suara ungu menandai gempa yang memiliki rekaman seismometer yang bisa Anda dengarkan.</p>
           <p>Di komputer, daftar ada di halaman <Ui>Ringkasan</Ui>, item pertama di menu kiri, dengan peta di sampingnya. Pilih gempa di daftar atau di peta dan peta akan memperbesar ke gempa itu, dengan nama kota di sekitarnya. Peta tetap di sana saat Anda menutup gempa; <Ui>Atur ulang tampilan</Ui> menampilkan seluruh dunia lagi. Pilih negara atau wilayah di <Ui>Tempat</Ui> di kanan atas, atau ketuk salah satu di <Ui>Wilayah teratas</Ui>, dan peta memperbesar ke gempa-gempanya; <Ui>Semua tempat</Ui> menampilkan seluruh dunia lagi.</p>
           <h3>Warna magnitudo</h3>
           <p>Warna yang sama dipakai di daftar, di peta, dan di globe:</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Tampilkan wilayah</Ui> membuka peta jarak dekat di sekitar gempa dengan kejadian di sekitarnya dan, jika tersedia, peta guncangan yang dirasakan.</li>
             <li><Ui>Bagikan</Ui> membuka kartu berbagi (lihat <Link href="/help/share">Berbagi</Link>).</li>
             <li>Jika ada orang yang melaporkan merasakannya, Anda akan melihat jumlahnya.</li>
+            <li>Jika <Ui>Suara gempa</Ui> diaktifkan di <Ui>Saya</Ui>, <Ui>Dengarkan</Ui> memutar rekaman asli dari seismometer terbuka terdekat, dipercepat 50×, beserta seismogramnya. Ketuk seismogram untuk berpindah; stasiun, jaraknya, dan jaringan seismiknya disebutkan di bawahnya.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> saat pusat peringatan tsunami (PTWC, NTWC, atau JMA Jepang) mengeluarkan pesan resmi untuk sebuah gempa, tingkatnya ditampilkan apa adanya, misalnya <strong>Peringatan tsunami</strong> atau <strong>Imbauan tsunami</strong>, beserta pusatnya, waktunya, pantai yang disebut, dan <Ui>Baca pesan resmi</Ui>. Peringatan, ancaman, pemantauan, dan imbauan diberi warna serta menambahkan lencana gelombang pada penanda gempa dan ikon gelombang berwarna pada barisnya; pernyataan informasi dan prakiraan tetap abu-abu. Pesan bertanda <em>Dibatalkan</em> atau <em>Sudah tidak berlaku</em> sudah ditarik atau kedaluwarsa. Tanpa pesan resmi, gempa besar di bawah laut menampilkan <em>Gempa besar di bawah laut: periksa informasi tsunami resmi</em>. sisma meneruskan pesan-pesan ini dan bukan layanan peringatan: selalu ikuti arahan pihak berwenang setempat.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="Aplikasi mengatakan saya sedang offline">
           <p>sisma memerlukan koneksi untuk memuat gempa. Periksa Wi-Fi atau data seluler, lalu buka kembali aplikasinya.</p>
+        </Faq>
+        <Faq q="Fitur baru tidak muncul">
+          <p>sisma memperbarui dirinya sendiri: saat versi baru dirilis, aplikasi memuatnya ketika Anda kembali ke aplikasi atau berpindah layar. Jika fitur yang diumumkan masih belum ada, tutup sisma sepenuhnya lalu buka kembali.</p>
         </Faq>
 
         <p className={s.faqGroup}>Masuk</p>

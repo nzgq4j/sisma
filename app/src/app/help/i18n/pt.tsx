@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Próximos</strong>: os mais perto da sua localização ou do local salvo escolhido primeiro.</li>
             <li><strong>Mais fortes</strong>: os de maior magnitude primeiro.</li>
           </ul>
-          <p>Cada linha mostra a magnitude em um selo colorido, o local com a bandeira do país onde fica ou do qual está perto, a distância e a direção a partir de uma cidade próxima, há quanto tempo aconteceu, a que distância fica de você e a profundidade. Continue rolando e mais terremotos são adicionados ao chegar ao fim da lista.</p>
+          <p>Cada linha mostra a magnitude em um selo colorido, o local com a bandeira do país onde fica ou do qual está perto, a distância e a direção a partir de uma cidade próxima, há quanto tempo aconteceu, a que distância fica de você e a profundidade. Continue rolando e mais terremotos são adicionados ao chegar ao fim da lista. Com <Ui>Sons de terremotos</Ui> ativado em <Ui>Perfil</Ui>, um ícone roxo de onda sonora marca os terremotos que têm uma gravação de sismômetro para ouvir.</p>
           <p>No computador, a lista fica na página <Ui>Visão geral</Ui>, a primeira do menu à esquerda, com um mapa ao lado. Escolha um terremoto na lista ou no mapa e o mapa se aproxima dele, com os nomes das cidades próximas. Ele fica ali quando você fecha o terremoto; <Ui>Redefinir visualização</Ui> mostra o mundo inteiro de novo. Escolha um país ou região em <Ui>Local</Ui>, no canto superior direito, ou toque em um em <Ui>Principais regiões</Ui>, e o mapa se aproxima dos seus terremotos; <Ui>Todos os locais</Ui> mostra o mundo inteiro de novo.</p>
           <h3>Cores de magnitude</h3>
           <p>As mesmas cores são usadas na lista, no mapa e no globo:</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Mostrar região</Ui> abre um mapa aproximado em volta do terremoto com os eventos próximos e, quando houver, o mapa de percepção.</li>
             <li><Ui>Compartilhar</Ui> abre o cartão de compartilhamento (veja <Link href="/help/share">Compartilhar</Link>).</li>
             <li>Se alguém relatou ter sentido o terremoto, você vê quantas pessoas.</li>
+            <li>Com <Ui>Sons de terremotos</Ui> ativado em <Ui>Perfil</Ui>, <Ui>Ouvir</Ui> toca uma gravação real do sismômetro aberto mais próximo, acelerada 50 vezes, com o sismograma. Toque no sismograma para navegar; a estação, a distância e a rede sísmica aparecem abaixo.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> quando um centro de alerta de tsunami (PTWC, NTWC ou a JMA do Japão) emite uma mensagem oficial para um terremoto, o nível aparece como foi emitido, por exemplo <strong>Alerta de tsunami</strong> ou <strong>Aviso de tsunami</strong>, com o centro, o horário, as costas citadas e <Ui>Ler a mensagem oficial</Ui>. Alertas, ameaças, vigilâncias e avisos aparecem em cor e acrescentam um selo de onda ao marcador do terremoto e um ícone de onda colorido à sua linha; declarações informativas e previsões ficam em cinza. Uma mensagem marcada como <em>Cancelado</em> ou <em>Não está mais em vigor</em> foi retirada ou expirou. Sem mensagem oficial, um grande terremoto sob o mar mostra <em>Grande terremoto sob o mar: confira as informações oficiais sobre tsunami</em>. O sisma repassa essas mensagens e não é um serviço de alertas: siga sempre as autoridades locais.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="O app diz que estou off-line">
           <p>O sisma precisa de conexão para carregar os terremotos. Verifique o Wi-Fi ou os dados móveis e abra o app de novo.</p>
+        </Faq>
+        <Faq q="Um recurso novo não aparece">
+          <p>O sisma se atualiza sozinho: quando uma nova versão é publicada, o app a carrega na próxima vez que você voltar a ele ou mudar de tela. Se algo anunciado ainda não aparecer, feche o sisma completamente e abra de novo.</p>
         </Faq>
 
         <p className={s.faqGroup}>Entrar na conta</p>
