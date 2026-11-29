@@ -12,6 +12,7 @@ import { PaywallSheet } from '@/components/Paywall';
 import { Onboarding } from '@/components/onboarding/Onboarding';
 import { PushSync } from '@/components/PushDevice';
 import { InstallPrompt } from '@/components/InstallPrompt';
+import { UpdateCheck } from '@/components/UpdateCheck';
 import styles from '@/components/dash/dash.module.css';
 
 // App shell for /app/* (rendered by app/app/layout.tsx, which carries the page metadata). Phone (< 1024px): top app bar + bottom nav, content column up to 520px, edge-to-edge on Android.
@@ -37,6 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <PaywallSheet />
         <PushSync />
         <InstallPrompt />
+        <UpdateCheck />
         <Onboarding />
         <Splash />
       </FeltReportProvider>

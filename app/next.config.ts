@@ -1,4 +1,13 @@
 import type { NextConfig } from 'next';
+import { execSync } from 'node:child_process';
+
+/**
+ * The release this build is: the git commit (Vercel's VERCEL_GIT_COMMIT_SHA, or the local checkout). Built into both
+ * the app and /api/version, so an open app can tell when a newer release is live (components/UpdateCheck.tsx).
+ */
+const RELEASE = process.env.VERCEL_GIT_COMMIT_SHA || (() => {
+  try { return execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { return ''; }
+})();
 
 const SECURITY_HEADERS = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -10,6 +19,7 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_RELEASE: RELEASE },
   async headers() {
     return [
       { source: '/:path*', headers: SECURITY_HEADERS },
