@@ -49,7 +49,8 @@ export function useLakes() {
   return data;
 }
 
-type Detail = { countries: ReturnType<typeof feature>; borders: ReturnType<typeof mesh> };
+/** Countries (filled), borders between them (the map) and the coastline alone (the globe, which draws no borders). */
+type Detail = { countries: ReturnType<typeof feature>; borders: ReturnType<typeof mesh>; coast: ReturnType<typeof mesh> };
 let detailPromise: Promise<Detail | null> | null = null;
 let detailCache: Detail | null = null;
 
@@ -62,7 +63,7 @@ export function useDetailedWorld(wanted: boolean) {
     detailPromise ??= import('world-atlas/countries-50m.json')
       .then(mod => {
         const t = (mod.default ?? mod) as unknown as Topology<{ countries: GeometryCollection }>;
-        return (detailCache = { countries: feature(t, t.objects.countries), borders: mesh(t, t.objects.countries) });
+        return (detailCache = { countries: feature(t, t.objects.countries), borders: mesh(t, t.objects.countries), coast: mesh(t, t.objects.countries, (a, b) => a === b) });
       })
       .catch(() => null);
     detailPromise.then(d => { if (alive) setData(d); });
