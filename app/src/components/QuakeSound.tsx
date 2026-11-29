@@ -1,13 +1,14 @@
 'use client';
 // Earthquake sounds (Me → Earthquake sounds, off by default): in an earthquake's details, a Listen card that loads a
-// real seismometer recording from the nearest open station (/api/quake/sound) and plays it sped up 100×, with the
-// seismogram and a playhead. Playback uses an <audio> element with a WAV made on the device, so it is heard on iPhone
+// real seismometer recording from the nearest open station (/api/quake/sound) and plays it sped up SPEEDUP×, with the
+// seismogram and a playhead; in the list, SoundIcon marks earthquakes with a recording. Playback uses an <audio> element with a WAV made on the device, so it is heard on iPhone
 // even with the silent switch on (Web Audio is muted by it).
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useT } from '@/i18n/I18nProvider';
 import { useDistance } from './Units';
 import type { Row } from './QuakeData';
 import type { SoundResponse, SoundResult } from '@/app/api/quake/sound/route';
+import { SPEEDUP } from '@/lib/seismo/speed';
 import styles from './sound.module.css';
 
 // Setting: off unless switched on. Per device.
@@ -49,6 +50,61 @@ const decodePcm = (b64: string) => {
 };
 const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
+type QuakePoint = Pick<Row, 'lat' | 'lon' | 'time' | 'mag'>;
+const soundUrl = (q: QuakePoint, meta = false) =>
+  `/api/quake/sound?${new URLSearchParams({ lat: String(q.lat), lon: String(q.lon), time: String(q.time), mag: String(q.mag), ...(meta ? { meta: '1' } : {}) })}`;
+
+// List check: which earthquakes have a recording. Rows on screen are checked two at a time; answers are kept for the
+// session ("none" or "not yet" for 10 minutes, as on the server). The check uses the same cached service as Listen.
+type Known = { ok: boolean; at: number };
+const known = new Map<string, Known>();
+const waiting: { key: string; q: QuakePoint; done: () => void }[] = [];
+let running = 0;
+const keyOf = (q: QuakePoint) => `${q.lat.toFixed(2)},${q.lon.toFixed(2)},${Math.round(q.time / 1000)},${q.mag.toFixed(1)}`;
+const fresh = (k: Known | undefined) => !!k && (k.ok || Date.now() - k.at < 600_000);
+function pump() {
+  while (running < 2 && waiting.length) {
+    const job = waiting.shift()!;
+    if (fresh(known.get(job.key))) { job.done(); continue; }
+    running++;
+    fetch(soundUrl(job.q, true)).then(r => (r.ok ? r.json() : null)).then((d: { ok?: boolean } | null) => {
+      if (d) known.set(job.key, { ok: !!d.ok, at: Date.now() });
+    }).catch(() => {}).finally(() => { running--; job.done(); pump(); });
+  }
+}
+
+/** List-row icon: shown when Earthquake sounds is on and a recording of this earthquake is available. */
+export function SoundIcon({ q }: { q: QuakePoint }) {
+  const on = useQuakeSounds();
+  const { m } = useT();
+  const ref = useRef<HTMLSpanElement>(null);
+  const key = keyOf(q);
+  const [ok, setOk] = useState(() => !!known.get(key)?.ok);
+  useEffect(() => {
+    const el = ref.current;
+    if (!on || !el || ok) return;
+    // Too recent for any station to have sent its data: not checked yet.
+    if (Date.now() - q.time < 5 * 60_000) return;
+    let cancelled = false;
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      if (fresh(known.get(key))) { setOk(!!known.get(key)?.ok); return; }
+      waiting.push({ key, q, done: () => { if (!cancelled) setOk(!!known.get(key)?.ok); } });
+      pump();
+    }, { rootMargin: '200px' });
+    io.observe(el);
+    return () => { cancelled = true; io.disconnect(); };
+  }, [on, ok, key, q]);
+  if (!on) return null;
+  return (
+    <span ref={ref} className="ms" role={ok ? 'img' : undefined} aria-label={ok ? m.sound.available : undefined} title={ok ? m.sound.available : undefined}
+      aria-hidden={ok ? undefined : true} style={{ color: 'var(--violet-text)', fontSize: 20, width: ok ? undefined : 0, overflow: 'hidden', marginLeft: ok ? 0 : -12 /* no row gap while hidden */ }}>
+      {ok ? 'graphic_eq' : ''}
+    </span>
+  );
+}
+
 type State = { s: 'idle' } | { s: 'loading' } | { s: 'ready'; d: SoundResponse; url: string } | { s: 'none' } | { s: 'too_soon' } | { s: 'error' };
 
 export function QuakeSound({ q }: { q: Row }) {
@@ -63,8 +119,7 @@ export function QuakeSound({ q }: { q: Row }) {
   const load = async () => {
     setSt({ s: 'loading' });
     try {
-      const p = new URLSearchParams({ lat: String(q.lat), lon: String(q.lon), time: String(q.time), mag: String(q.mag) });
-      const r = await fetch(`/api/quake/sound?${p}`);
+      const r = await fetch(soundUrl(q));
       if (!r.ok) throw new Error(String(r.status));
       const d = (await r.json()) as SoundResult;
       if (!d.ok) { setSt({ s: d.reason }); return; }
@@ -80,7 +135,7 @@ export function QuakeSound({ q }: { q: Row }) {
       </div>
       {st.s === 'ready' ? <Player d={st.d} url={st.url} /> : (
         <>
-          <p className={styles.hint}>{k.hint.replace('{n}', '100')}</p>
+          <p className={styles.hint}>{k.hint.replace('{n}', String(SPEEDUP))}</p>
           {st.s === 'none' && <p className={styles.msg}>{k.none}</p>}
           {st.s === 'too_soon' && <p className={styles.msg}>{k.too_soon}</p>}
           {st.s === 'error' && <p className={styles.msg} role="alert">{k.error}</p>}

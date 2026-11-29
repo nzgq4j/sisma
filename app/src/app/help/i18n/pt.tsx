@@ -409,7 +409,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Unidades</strong>: quilômetros ou milhas.</li>
             <li><strong>Marcadores do mapa</strong>: alfinetes com a magnitude escrita dentro, ou círculos com tamanho conforme a magnitude. É aqui também que fica a legenda de cores.</li>
             <li><strong>Ajudar a mapear onde os tremores são sentidos</strong>: ativa ou desativa o compartilhamento anônimo para o mapa de percepção (veja <Link href="/help/felt">Eu senti</Link>).</li>
-            <li><strong>Sons de terremotos</strong>: desativado por padrão. Quando ativado, os detalhes dos terremotos ganham um botão <strong>Ouvir</strong> que toca uma gravação real do sismômetro aberto mais próximo (via EarthScope), acelerada 100 vezes para que o tremor possa ser ouvido, com o sismograma. Toque no sismograma para navegar. Alguns terremotos não têm gravação aberta, e as de terremotos recentes podem levar alguns minutos.</li>
+            <li><strong>Sons de terremotos</strong>: desativado por padrão. Quando ativado, os detalhes dos terremotos ganham um botão <strong>Ouvir</strong> que toca uma gravação real do sismômetro aberto mais próximo (via EarthScope), acelerada 50 vezes para que o tremor possa ser ouvido, com o sismograma. Toque no sismograma para navegar. Alguns terremotos não têm gravação aberta, e as de terremotos recentes podem levar alguns minutos.</li>
             <li><strong>Ver a introdução</strong> mostra de novo as etapas de boas-vindas.</li>
           </ul>
           <p>Quando você está conectado, seu idioma e sua aparência ficam salvos na sua conta.</p>

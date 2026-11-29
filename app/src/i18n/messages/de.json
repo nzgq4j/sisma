@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "Erdbebenklänge",
-    "toggle_hint": "Fügt den Erdbebendetails eine Schaltfläche Anhören hinzu: eine echte Seismometeraufzeichnung, 100-fach beschleunigt, damit das Beben hörbar wird. Standardmäßig aus.",
+    "toggle_hint": "Fügt den Erdbebendetails eine Schaltfläche Anhören hinzu: eine echte Seismometeraufzeichnung, 50-fach beschleunigt, damit das Beben hörbar wird. Standardmäßig aus.",
     "title": "Erdbebenklang",
     "hint": "Echte Seismometerdaten der nächsten offenen Station, {n}-fach beschleunigt.",
     "listen": "Anhören",
@@ -1175,6 +1175,7 @@
     "wave_label": "Seismogramm von {station}, etwa {min} Minuten; tippen, um darin zu springen",
     "recorded": "Aufgezeichnet in {site} ({station}), {dist} entfernt",
     "credit": "Seismische Daten: {network} ({code}), über EarthScope. Gefiltert und {n}-fach beschleunigt.",
-    "network_link": "Zitierweise und Lizenz des Netzes"
+    "network_link": "Zitierweise und Lizenz des Netzes",
+    "available": "Aufzeichnung verfügbar"
   }
 }

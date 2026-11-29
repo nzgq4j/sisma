@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "Suara gempa",
-    "toggle_hint": "Menambahkan tombol Dengarkan di detail gempa: rekaman seismometer asli, dipercepat 100× agar guncangannya bisa didengar. Nonaktif secara bawaan.",
+    "toggle_hint": "Menambahkan tombol Dengarkan di detail gempa: rekaman seismometer asli, dipercepat 50× agar guncangannya bisa didengar. Nonaktif secara bawaan.",
     "title": "Suara gempa",
     "hint": "Data seismometer asli dari stasiun terbuka terdekat, dipercepat {n}×.",
     "listen": "Dengarkan",
@@ -1175,6 +1175,7 @@
     "wave_label": "Seismogram yang direkam di {station}, sekitar {min} menit; ketuk untuk berpindah",
     "recorded": "Direkam di {site} ({station}), berjarak {dist}",
     "credit": "Data seismik: {network} ({code}), melalui EarthScope. Difilter dan dipercepat {n}×.",
-    "network_link": "Sitasi dan lisensi jaringan"
+    "network_link": "Sitasi dan lisensi jaringan",
+    "available": "Rekaman tersedia"
   }
 }

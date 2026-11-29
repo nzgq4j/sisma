@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "Deprem sesleri",
-    "toggle_hint": "Deprem ayrıntılarına bir Dinle düğmesi ekler: sarsıntının duyulabilmesi için 100 kat hızlandırılmış gerçek bir sismometre kaydı. Varsayılan olarak kapalıdır.",
+    "toggle_hint": "Deprem ayrıntılarına bir Dinle düğmesi ekler: sarsıntının duyulabilmesi için 50 kat hızlandırılmış gerçek bir sismometre kaydı. Varsayılan olarak kapalıdır.",
     "title": "Deprem sesi",
     "hint": "En yakın açık istasyondan gerçek sismometre verisi, {n} kat hızlandırılmış.",
     "listen": "Dinle",
@@ -1175,6 +1175,7 @@
     "wave_label": "{station} istasyonunda kaydedilen yaklaşık {min} dakikalık sismogram; ilerlemek için dokunun",
     "recorded": "{site} ({station}) istasyonunda kaydedildi, {dist} uzakta",
     "credit": "Sismik veri: {network} ({code}), EarthScope aracılığıyla. Filtrelenmiş ve {n} kat hızlandırılmış.",
-    "network_link": "Ağın atıf ve lisansı"
+    "network_link": "Ağın atıf ve lisansı",
+    "available": "Kayıt mevcut"
   }
 }

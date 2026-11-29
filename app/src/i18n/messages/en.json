@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "Earthquake sounds",
-    "toggle_hint": "Adds a Listen button to earthquake details: a real seismometer recording, sped up 100× so the shaking can be heard. Off by default.",
+    "toggle_hint": "Adds a Listen button to earthquake details: a real seismometer recording, sped up 50× so the shaking can be heard. Off by default.",
     "title": "Earthquake sound",
     "hint": "Real seismometer data from the nearest open station, sped up {n}×.",
     "listen": "Listen",
@@ -1175,6 +1175,7 @@
     "wave_label": "Seismogram recorded at {station}, about {min} minutes; tap to move through it",
     "recorded": "Recorded at {site} ({station}), {dist} away",
     "credit": "Seismic data: {network} ({code}), via EarthScope. Filtered and sped up {n}×.",
-    "network_link": "Network citation and licence"
+    "network_link": "Network citation and licence",
+    "available": "Recording available"
   }
 }
