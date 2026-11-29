@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "Sons des séismes",
-    "toggle_hint": "Ajoute un bouton Écouter aux détails des séismes : un vrai enregistrement de sismomètre, accéléré 100 fois pour que la secousse devienne audible. Désactivé par défaut.",
+    "toggle_hint": "Ajoute un bouton Écouter aux détails des séismes : un vrai enregistrement de sismomètre, accéléré 50 fois pour que la secousse devienne audible. Désactivé par défaut.",
     "title": "Son du séisme",
     "hint": "Données réelles de la station ouverte la plus proche, accélérées {n} fois.",
     "listen": "Écouter",
@@ -1175,6 +1175,7 @@
     "wave_label": "Sismogramme enregistré à {station}, environ {min} minutes ; touchez pour vous déplacer",
     "recorded": "Enregistré à {site} ({station}), à {dist}",
     "credit": "Données sismiques : {network} ({code}), via EarthScope. Filtrées et accélérées {n} fois.",
-    "network_link": "Citation et licence du réseau"
+    "network_link": "Citation et licence du réseau",
+    "available": "Enregistrement disponible"
   }
 }

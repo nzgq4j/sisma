@@ -4,6 +4,7 @@ import { MagBadge } from './MagBadge';
 import { useT } from '@/i18n/I18nProvider';
 import { useDistance } from './Units';
 import { TsunamiIcon } from './Tsunami';
+import { SoundIcon } from './QuakeSound';
 import { Flag, useCountryCode } from './Flag';
 
 export function timeAgo(t: (k: never, v?: Record<string, number>) => string, ms: number) {
@@ -35,6 +36,7 @@ export function QuakeRow({ q, onOpen }: { q: Quake & { distanceKm?: number | nul
         </div>
       </div>
       <TsunamiIcon q={q} />
+      <SoundIcon q={q} />
       <span className="ms" aria-hidden="true" style={{ color: 'var(--ink2)', fontSize: 20 }}>chevron_right</span>
     </button>
   );

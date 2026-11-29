@@ -409,7 +409,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Unités</strong> : kilomètres ou miles.</li>
             <li><strong>Marqueurs de la carte</strong> : des épingles avec la magnitude inscrite à l’intérieur, ou des cercles dont la taille dépend de la magnitude. C’est aussi là que se trouve la légende des couleurs.</li>
             <li><strong>Aider à cartographier où les séismes sont ressentis</strong> : active ou désactive le partage anonyme pour la carte des ressentis (voir <Link href="/help/felt">Je l’ai ressenti</Link>).</li>
-            <li><strong>Sons des séismes</strong> : désactivé par défaut. Activé, il ajoute aux détails des séismes un bouton <strong>Écouter</strong> qui joue un vrai enregistrement du sismomètre ouvert le plus proche (via EarthScope), accéléré 100 fois pour rendre la secousse audible, avec le sismogramme. Touchez le sismogramme pour vous y déplacer. Certains séismes n’ont pas d’enregistrement ouvert, et ceux des séismes récents peuvent mettre quelques minutes à arriver.</li>
+            <li><strong>Sons des séismes</strong> : désactivé par défaut. Activé, il ajoute aux détails des séismes un bouton <strong>Écouter</strong> qui joue un vrai enregistrement du sismomètre ouvert le plus proche (via EarthScope), accéléré 50 fois pour rendre la secousse audible, avec le sismogramme. Touchez le sismogramme pour vous y déplacer. Certains séismes n’ont pas d’enregistrement ouvert, et ceux des séismes récents peuvent mettre quelques minutes à arriver.</li>
             <li><strong>Revoir la présentation</strong> relance les étapes d’accueil.</li>
           </ul>
           <p>Quand vous êtes connecté, votre langue et votre apparence sont enregistrées dans votre compte.</p>

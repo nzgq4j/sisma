@@ -4,10 +4,10 @@
 // an envelope (min/max per bucket) is kept for drawing the seismogram.
 import type { MseedRecord } from './mseed';
 
-/** Playback speed-up: 100× brings ground motion of about 0.2–20 Hz to 20–2000 Hz. */
-export const SPEEDUP = 100;
-/** Corner of the high-pass filter, Hz of ground motion (20 Hz once sped up). */
-export const HIGHPASS_HZ = 0.2;
+import { SPEEDUP } from './speed';
+export { SPEEDUP };
+/** Corner of the high-pass filter, Hz of ground motion: 20 Hz, the bottom of hearing, once sped up. */
+export const HIGHPASS_HZ = 20 / SPEEDUP;
 /** Highest sample rate kept (Hz of ground motion); 100 Hz channels are halved. */
 export const MAX_RATE = 50;
 /** Points in the drawn envelope. */

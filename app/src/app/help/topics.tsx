@@ -422,7 +422,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Units</strong>: kilometres or miles.</li>
             <li><strong>Map markers</strong>: pins with the magnitude written inside, or circles sized by magnitude. This is also where you’ll find the colour legend.</li>
             <li><strong>Help map where quakes are felt</strong>: turns the anonymous felt-map sharing on or off (see <Link href="/help/felt">I felt it</Link>).</li>
-            <li><strong>Earthquake sounds</strong>: off by default. When on, earthquake details get a <strong>Listen</strong> button that plays a real recording from the nearest open seismometer (via EarthScope), sped up 100× so the shaking can be heard, with the seismogram. Tap the seismogram to move through it. Some earthquakes have no open recording, and new ones can take a few minutes to arrive.</li>
+            <li><strong>Earthquake sounds</strong>: off by default. When on, earthquake details get a <strong>Listen</strong> button that plays a real recording from the nearest open seismometer (via EarthScope), sped up 50× so the shaking can be heard, with the seismogram. Tap the seismogram to move through it. Some earthquakes have no open recording, and new ones can take a few minutes to arrive.</li>
             <li><strong>Show introduction</strong> replays the welcome steps.</li>
           </ul>
           <p>When you’re signed in, your language and appearance are saved to your account.</p>

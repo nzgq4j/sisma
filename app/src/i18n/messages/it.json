@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "Suoni dei terremoti",
-    "toggle_hint": "Aggiunge un pulsante Ascolta ai dettagli dei terremoti: una vera registrazione di un sismometro, accelerata 100 volte per rendere udibile lo scuotimento. Disattivato per impostazione predefinita.",
+    "toggle_hint": "Aggiunge un pulsante Ascolta ai dettagli dei terremoti: una vera registrazione di un sismometro, accelerata 50 volte per rendere udibile lo scuotimento. Disattivato per impostazione predefinita.",
     "title": "Suono del terremoto",
     "hint": "Dati reali della stazione aperta più vicina, accelerati {n} volte.",
     "listen": "Ascolta",
@@ -1175,6 +1175,7 @@
     "wave_label": "Sismogramma registrato a {station}, circa {min} minuti; tocca per spostarti",
     "recorded": "Registrato a {site} ({station}), a {dist}",
     "credit": "Dati sismici: {network} ({code}), tramite EarthScope. Filtrati e accelerati {n} volte.",
-    "network_link": "Citazione e licenza della rete"
+    "network_link": "Citazione e licenza della rete",
+    "available": "Registrazione disponibile"
   }
 }

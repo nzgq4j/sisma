@@ -1,8 +1,10 @@
 # Earthquake sounds
 
 **Me → Earthquake sounds** (off by default, stored on the device like the felt-map setting) adds a **Listen** card to
-earthquake details. Tapping Listen loads a real seismometer recording of the earthquake and plays it sped up 100×
-with the seismogram; nothing is fetched until then.
+earthquake details. Tapping Listen loads a real seismometer recording of the earthquake and plays it sped up 50×
+with the seismogram; nothing is fetched until then. With the setting on, the earthquake list shows a sound icon
+(next to the tsunami icon) on rows with a recording: rows on screen are checked two at a time through the same cached
+service (`meta=1`), and the icon appears only when a recording is confirmed.
 
 ## Where the data comes from
 
@@ -21,8 +23,8 @@ with the seismogram; nothing is fetched until then.
 
 - `mseed.ts` decodes miniSEED 2: Steim-1 and Steim-2 compression and the integer and float encodings. Each Steim
   record stores its last sample, and the decoder checks the decoded record against it (`verified`).
-- `trace.ts` joins the records into one trace, applies a zero-phase 0.2 Hz Butterworth high-pass (20 Hz once sped
-  up), decimates to at most 50 Hz, normalises to the peak and packs 16-bit samples, plus an envelope for drawing.
+- `trace.ts` joins the records into one trace, applies a zero-phase Butterworth high-pass at 20 Hz ÷ the speed-up
+  (0.4 Hz at 50×, so everything heard is above 20 Hz), decimates to at most 50 Hz, normalises to the peak and packs 16-bit samples, plus an envelope for drawing.
 - The app (`components/QuakeSound.tsx`) resamples to 22,050 Hz and plays a WAV through an `<audio>` element, so it is
   heard on iPhone even with the silent switch on.
 

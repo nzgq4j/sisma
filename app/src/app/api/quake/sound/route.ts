@@ -68,7 +68,7 @@ export async function GET(req: NextRequest) {
   const key = [lat.toFixed(2), lon.toFixed(2), String(Math.round(time / 1000)), mag.toFixed(1)];
   const age = Date.now() - time;
   try {
-    const result = await unstable_cache(() => findSound(lat, lon, time, mag), ['quake-sound', ...key, 'v1'], { revalidate: age > 86_400_000 ? 30 * 86_400 : 600 })();
+    const result = await unstable_cache(() => findSound(lat, lon, time, mag), ['quake-sound', ...key, 'v2'], { revalidate: age > 86_400_000 ? 30 * 86_400 : 600 })();
     // A "not yet" or "none" for a recent earthquake is kept briefly, so a later try can find data.
     const maxAge = result.ok ? 30 * 86_400 : age > 86_400_000 ? 86_400 : 600;
     // meta=1: everything but the samples and envelope (their sizes instead), for checks and monitoring.

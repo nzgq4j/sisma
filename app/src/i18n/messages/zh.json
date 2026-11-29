@@ -1160,7 +1160,7 @@
   },
   "sound": {
     "toggle": "地震之声",
-    "toggle_hint": "在地震详情中添加“收听”按钮：真实的地震仪记录，加速100倍，让震动可以被听到。默认关闭。",
+    "toggle_hint": "在地震详情中添加“收听”按钮：真实的地震仪记录，加速50倍，让震动可以被听到。默认关闭。",
     "title": "地震之声",
     "hint": "来自最近的公开台站的真实地震仪数据，加速{n}倍。",
     "listen": "收听",
@@ -1175,6 +1175,7 @@
     "wave_label": "在{station}记录的约{min}分钟地震图；轻点可跳转",
     "recorded": "记录于{site}（{station}），距离{dist}",
     "credit": "地震数据：{network}（{code}），经由EarthScope。已滤波并加速{n}倍。",
-    "network_link": "台网引用与许可"
+    "network_link": "台网引用与许可",
+    "available": "有记录可收听"
   }
 }
