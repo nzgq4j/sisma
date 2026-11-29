@@ -66,7 +66,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Nearest</strong>: closest to your location or your chosen saved location first.</li>
             <li><strong>Strongest</strong>: highest magnitude first.</li>
           </ul>
-          <p>Each row shows the magnitude in a coloured badge, the place with the flag of the country it is in or near, how far and in which direction it was from a nearby town, how long ago it happened, how far it is from you and how deep it was. Keep scrolling and more earthquakes are added as you reach the end of the list.</p>
+          <p>Each row shows the magnitude in a coloured badge, the place with the flag of the country it is in or near, how far and in which direction it was from a nearby town, how long ago it happened, how far it is from you and how deep it was. Keep scrolling and more earthquakes are added as you reach the end of the list. With <Ui>Earthquake sounds</Ui> on in <Ui>Me</Ui>, a purple sound-wave icon marks earthquakes that have a seismometer recording you can listen to.</p>
           <p>On a computer, the feed is on the <Ui>Overview</Ui> page, first in the menu on the left, with a map beside the list. Choose an earthquake in the list or on the map and the map zooms to it, with the names of nearby cities. It stays there when you close the earthquake; <Ui>Reset view</Ui> shows the whole world again. Choose a country or region in <Ui>Place</Ui> at the top right, or tap one under <Ui>Top regions</Ui>, and the map zooms to its earthquakes; <Ui>All places</Ui> shows the whole world again.</p>
           <h3>Magnitude colours</h3>
           <p>The same colours are used in the feed, on the map and on the globe:</p>
@@ -99,6 +99,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Show region</Ui> opens a close-up map around the earthquake with nearby events and, where available, the felt map.</li>
             <li><Ui>Share</Ui> opens the share card (see <Link href="/help/share">Sharing</Link>).</li>
             <li>If people reported feeling it, you’ll see how many.</li>
+            <li>With <Ui>Earthquake sounds</Ui> on in <Ui>Me</Ui>, <Ui>Listen</Ui> plays a real recording from the nearest open seismometer, sped up 50×, with its seismogram. Tap the seismogram to move through it; the station, its distance and the seismic network are named below it.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> when a tsunami warning centre (PTWC, NTWC or Japan’s JMA) issues an official message for an earthquake, its level is shown as issued, for example <strong>Tsunami warning</strong> or <strong>Tsunami advisory</strong>, with the centre, the time, the coasts it names and <Ui>Read the official message</Ui>. Warnings, threats, watches and advisories are coloured and add a wave badge to the earthquake’s pin and a coloured wave icon to its row; information statements and forecasts stay grey. A message marked <em>Cancelled</em> or <em>No longer in effect</em> has been withdrawn or has expired. Without an official message, a large earthquake under the sea shows <em>Large earthquake under the sea: check official tsunami information</em>. sisma relays these messages and is not a warning service: always follow local authorities.</p></Callout>
         </div>
@@ -474,6 +475,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="The app says I’m offline">
           <p>sisma needs a connection to load earthquakes. Check Wi-Fi or mobile data, then reopen the app.</p>
+        </Faq>
+        <Faq q="A new feature doesn’t appear">
+          <p>sisma updates itself: when a new version is published, the app loads it the next time you come back to it or move to another screen. If something announced is still missing, close sisma completely and open it again.</p>
         </Faq>
 
         <p className={s.faqGroup}>Signing in</p>

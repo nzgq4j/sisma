@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Nächste</strong>: die zu deinem Standort oder deinem gewählten gespeicherten Ort nächstgelegenen zuerst.</li>
             <li><strong>Stärkste</strong>: die mit der höchsten Magnitude zuerst.</li>
           </ul>
-          <p>Jede Zeile zeigt die Magnitude in einem farbigen Kennzeichen, den Ort mit der Flagge des Landes, in dem oder nahe dem er liegt, Entfernung und Richtung von einem nahen Ort, wie lange es her ist, wie weit es von dir entfernt ist und wie tief es war. Scrolle weiter: Am Ende der Liste kommen weitere Erdbeben dazu.</p>
+          <p>Jede Zeile zeigt die Magnitude in einem farbigen Kennzeichen, den Ort mit der Flagge des Landes, in dem oder nahe dem er liegt, Entfernung und Richtung von einem nahen Ort, wie lange es her ist, wie weit es von dir entfernt ist und wie tief es war. Scrolle weiter: Am Ende der Liste kommen weitere Erdbeben dazu. Ist <Ui>Erdbebenklänge</Ui> in <Ui>Profil</Ui> eingeschaltet, markiert ein lila Schallwellen-Symbol Erdbeben mit einer Seismometeraufzeichnung, die du anhören kannst.</p>
           <p>Auf einem Computer steht die Liste auf der Seite <Ui>Übersicht</Ui>, dem ersten Eintrag im Menü links, mit einer Karte daneben. Wählst du ein Erdbeben in der Liste oder auf der Karte, zoomt die Karte dorthin, mit den Namen naher Städte. Sie bleibt dort, wenn du das Erdbeben schließt; <Ui>Ansicht zurücksetzen</Ui> zeigt wieder die ganze Welt. Wählen Sie oben rechts unter <Ui>Ort</Ui> ein Land oder eine Region oder tippen Sie auf einen Eintrag unter <Ui>Häufigste Regionen</Ui>, und die Karte zoomt auf dessen Erdbeben; <Ui>Alle Orte</Ui> zeigt wieder die ganze Welt.</p>
           <h3>Magnitudenfarben</h3>
           <p>Dieselben Farben gelten in der Liste, auf der Karte und auf dem Globus:</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Region zeigen</Ui> öffnet eine Nahansicht der Karte rund um das Erdbeben mit Beben in der Nähe und, falls vorhanden, der Spürkarte.</li>
             <li><Ui>Teilen</Ui> öffnet die Teilen-Karte (siehe <Link href="/help/share">Teilen</Link>).</li>
             <li>Wenn Menschen gemeldet haben, dass sie es gespürt haben, siehst du, wie viele.</li>
+            <li>Ist <Ui>Erdbebenklänge</Ui> in <Ui>Profil</Ui> eingeschaltet, spielt <Ui>Anhören</Ui> eine echte Aufzeichnung des nächsten offenen Seismometers 50-fach beschleunigt mit dem Seismogramm ab. Tippe auf das Seismogramm, um darin zu springen; darunter stehen die Station, ihre Entfernung und das seismische Netz.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> Wenn ein Tsunami-Warnzentrum (PTWC, NTWC oder der japanische Wetterdienst JMA) eine offizielle Meldung zu einem Erdbeben herausgibt, wird ihre Stufe wie herausgegeben angezeigt, zum Beispiel <strong>Tsunamiwarnung</strong> oder <strong>Tsunamihinweis</strong>, mit dem Zentrum, der Uhrzeit, den genannten Küsten und <Ui>Offizielle Meldung lesen</Ui>. Warnungen, Gefahrenmeldungen, Vorwarnungen und Hinweise sind farbig und versehen die Markierung des Erdbebens mit einem Wellen-Symbol und seine Zeile mit einem farbigen Wellen-Icon; Informationsmeldungen und Vorhersagen bleiben grau. Eine Meldung mit <em>Aufgehoben</em> oder <em>Nicht mehr gültig</em> wurde zurückgezogen oder ist abgelaufen. Ohne offizielle Meldung zeigt ein starkes Erdbeben unter dem Meer <em>Starkes Erdbeben unter dem Meer: offizielle Tsunami-Informationen prüfen</em>. sisma gibt diese Meldungen weiter und ist kein Warndienst: Folge immer den örtlichen Behörden.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="Die App meldet, dass ich offline bin">
           <p>sisma braucht eine Verbindung, um Erdbeben zu laden. Prüfe WLAN oder mobile Daten und öffne die App dann erneut.</p>
+        </Faq>
+        <Faq q="Eine neue Funktion wird nicht angezeigt">
+          <p>sisma aktualisiert sich selbst: Wenn eine neue Version erscheint, lädt die App sie, sobald du zu ihr zurückkehrst oder zu einem anderen Bildschirm wechselst. Fehlt etwas Angekündigtes trotzdem, schließe sisma vollständig und öffne es erneut.</p>
         </Faq>
 
         <p className={s.faqGroup}>Anmelden</p>

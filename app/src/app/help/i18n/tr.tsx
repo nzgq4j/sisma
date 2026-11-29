@@ -53,7 +53,7 @@ export const TOPICS: Topic[] = [
             <li><strong>En yakın</strong>: önce konumuna veya seçtiğin kayıtlı konuma en yakın olanlar.</li>
             <li><strong>En güçlü</strong>: önce en büyük olanlar.</li>
           </ul>
-          <p>Her satırda renkli bir rozet içinde büyüklük, içinde ya da yakınında olduğu ülkenin bayrağıyla birlikte yer, yakındaki bir yerleşime uzaklığı ve yönü, ne kadar önce olduğu, sana olan uzaklığı ve derinliği görünür. Kaydırmaya devam et: listenin sonuna geldikçe daha fazla deprem eklenir.</p>
+          <p>Her satırda renkli bir rozet içinde büyüklük, içinde ya da yakınında olduğu ülkenin bayrağıyla birlikte yer, yakındaki bir yerleşime uzaklığı ve yönü, ne kadar önce olduğu, sana olan uzaklığı ve derinliği görünür. Kaydırmaya devam et: listenin sonuna geldikçe daha fazla deprem eklenir. <Ui>Profil</Ui> bölümünde <Ui>Deprem sesleri</Ui> açıksa, dinleyebileceğiniz bir sismometre kaydı olan depremler mor bir ses dalgası simgesiyle işaretlenir.</p>
           <p>Bilgisayarda akış, soldaki menünün ilk öğesi olan <Ui>Genel bakış</Ui> sayfasında, yanında bir haritayla yer alır. Listede veya haritada bir deprem seçtiğinde harita, yakındaki şehirlerin adlarıyla birlikte o depreme yakınlaşır. Depremi kapattığında harita orada kalır; <Ui>Görünümü sıfırla</Ui> yeniden tüm dünyayı gösterir. Sağ üstteki <Ui>Yer</Ui> kutusundan bir ülke veya bölge seçin ya da <Ui>Öne çıkan bölgeler</Ui> altındakilerden birine dokunun; harita o yerin depremlerine yakınlaşır. <Ui>Tüm yerler</Ui> yeniden tüm dünyayı gösterir.</p>
           <h3>Büyüklük renkleri</h3>
           <p>Akışta, haritada ve kürede aynı renkler kullanılır:</p>
@@ -86,6 +86,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Bölgeyi göster</Ui>, depremin çevresinde yakındaki olayları ve varsa hissedilme haritasını içeren yakın plan bir harita açar.</li>
             <li><Ui>Paylaş</Ui>, paylaşım kartını açar (bkz. <Link href="/help/share">Paylaşma</Link>).</li>
             <li>Depremi hisseden kişiler bildirim yaptıysa kaç kişi olduğunu görürsün.</li>
+            <li><Ui>Profil</Ui> bölümünde <Ui>Deprem sesleri</Ui> açıksa, <Ui>Dinle</Ui> en yakın açık sismometrenin gerçek kaydını 50 kat hızlandırılmış olarak sismogramla birlikte çalar. Sismogramda ilerlemek için dokunun; istasyon, uzaklığı ve sismik ağ altında belirtilir.</li>
           </ul>
           <Callout kind="note"><p><strong>Tsunami:</strong> bir tsunami uyarı merkezi (PTWC, NTWC veya Japonya’nın JMA’sı) bir deprem için resmî mesaj yayımladığında seviyesi yayımlandığı gibi gösterilir; örneğin <strong>Tsunami uyarısı</strong> veya <strong>Tsunami bildirimi</strong>; merkez, saat, adı geçen kıyılar ve <Ui>Resmî mesajı oku</Ui> da görünür. Uyarılar, tehditler, izlemeler ve bildirimler renklidir; depremin işaretine bir dalga rozeti, satırına renkli bir dalga simgesi ekler. Bilgi mesajları ve tahminler gri kalır. <em>İptal edildi</em> veya <em>Artık geçerli değil</em> olarak işaretlenen bir mesaj geri çekilmiş ya da süresi dolmuştur. Resmî mesaj yoksa deniz altındaki büyük bir depremde <em>Deniz altında büyük deprem: resmî tsunami bilgilerini kontrol edin</em> yazar. sisma bu mesajları aktarır ve bir uyarı hizmeti değildir: her zaman yerel yetkililerin talimatlarına uyun.</p></Callout>
         </div>
@@ -461,6 +462,9 @@ export const TOPICS: Topic[] = [
         </Faq>
         <Faq q="Uygulama çevrimdışı olduğumu söylüyor">
           <p>sisma’nın depremleri yüklemek için bağlantıya ihtiyacı var. Wi-Fi’yi veya mobil veriyi kontrol et, sonra uygulamayı yeniden aç.</p>
+        </Faq>
+        <Faq q="Yeni bir özellik görünmüyor">
+          <p>sisma kendini günceller: yeni bir sürüm yayımlandığında uygulama, ona bir sonraki dönüşünüzde veya başka bir ekrana geçtiğinizde yüklenir. Duyurulan bir özellik hâlâ görünmüyorsa sisma’yı tamamen kapatıp yeniden açın.</p>
         </Faq>
 
         <p className={s.faqGroup}>Giriş yapma</p>
