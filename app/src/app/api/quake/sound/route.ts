@@ -9,7 +9,8 @@ import {
 // GET /api/quake/sound?lat=&lon=&time=<epoch ms>&mag= → a recording of the earthquake from the nearest open
 // seismometer that has one (EarthScope FDSN services, lib/seismo/fdsn.ts), decoded and filtered for listening sped up
 // SPEEDUP× (lib/seismo/trace.ts), with the station and network to credit. Results are cached: a recording for a month,
-// "none yet" for ten minutes while the earthquake is less than a day old (stations can deliver data late).
+// "none yet" for ten minutes while the earthquake is less than a day old (stations can deliver data late). With
+// meta=1 the samples are left out (their counts instead), for checking the service.
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
@@ -70,7 +71,11 @@ export async function GET(req: NextRequest) {
     const result = await unstable_cache(() => findSound(lat, lon, time, mag), ['quake-sound', ...key, 'v1'], { revalidate: age > 86_400_000 ? 30 * 86_400 : 600 })();
     // A "not yet" or "none" for a recent earthquake is kept briefly, so a later try can find data.
     const maxAge = result.ok ? 30 * 86_400 : age > 86_400_000 ? 86_400 : 600;
-    return NextResponse.json(result, { headers: { 'cache-control': `public, max-age=300, s-maxage=${maxAge}` } });
+    // meta=1: everything but the samples and envelope (their sizes instead), for checks and monitoring.
+    const body = q.get('meta') === '1' && result.ok
+      ? { ...result, sound: { start: result.sound.start, rate: result.sound.rate, peakCounts: result.sound.peakCounts, samples: Buffer.from(result.sound.pcm, 'base64').length / 2, envelopePoints: result.sound.envelope.length } }
+      : result;
+    return NextResponse.json(body, { headers: { 'cache-control': `public, max-age=300, s-maxage=${maxAge}` } });
   } catch {
     return NextResponse.json({ error: 'unavailable' }, { status: 502, headers: { 'cache-control': 'no-store' } });
   }
