@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {dist} dari {place}. Ikuti arahan pihak berwenang setempat.",
     "tsunami_body_nomag": "{region} · {dist} dari {place}. Ikuti arahan pihak berwenang setempat.",
-    "your_location": "lokasi Anda"
+    "your_location": "lokasi Anda",
+    "device_ios_app": "Peringatan di iPhone dan iPad akan hadir di versi aplikasi berikutnya."
   },
   "region_chip": "Wilayah",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Hampir selesai",
     "slow_p": "Pembayaran Anda berhasil, tetapi paket Anda belum diperbarui. Seharusnya muncul dalam beberapa menit. Buka kembali sisma untuk memeriksa.",
     "ok": "Lanjutkan",
-    "play_not_ready": "Langganan di aplikasi belum tersedia. Coba lagi nanti."
+    "play_not_ready": "Langganan di aplikasi belum tersedia. Coba lagi nanti.",
+    "ios_soon": "Berlangganan di aplikasi iPhone belum tersedia."
   },
   "admin": {
     "title": "Administrasi",

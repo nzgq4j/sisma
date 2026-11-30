@@ -13,6 +13,7 @@ import { PRICES, TRIAL_DAYS, type Billing } from '@/lib/entitlements';
 import { trialEligible } from '@/lib/billing';
 import { autoCheckoutUsed, clearPendingUpgrade, markAutoCheckout, setPendingUpgrade, takePendingUpgrade } from '@/lib/pending-upgrade';
 import { buyWithPlay, inApp, playBillingReady, playPrices, restorePlay, type PlayResult } from '@/lib/play-client';
+import { isIosApp } from '@/lib/native';
 import { useApp } from './AppState';
 import { useAccount } from './Account';
 import { Sheet } from './Sheet';
@@ -31,6 +32,9 @@ export function PaywallSheet() {
   const [done, setDone] = useState(false);
   // Android app: null until checked; false when this app version or device cannot use Google Play billing.
   const app = typeof window !== 'undefined' && inApp();
+  // iOS app: no purchase until App Store in-app purchases arrive (docs/ios-setup.md, step 3). Apple doesn't allow
+  // selling the subscription there any other way, so the button is replaced by a note.
+  const ios = typeof window !== 'undefined' && isIosApp();
   const [play, setPlay] = useState<boolean | null>(null);
   const [localPrices, setLocalPrices] = useState<Partial<Record<Billing, string>>>({});
   const close = () => { setSheet(null); setState('idle'); };
@@ -151,14 +155,15 @@ export function PaywallSheet() {
               </button>
             ))}
           </div>
-          {blocked
+          {ios ? <p className={styles.msg} role="status">{b.ios_soon}</p>
+            : blocked
             ? <p className={styles.msg} role="status">{play === false && !hasPlugin() ? b.app_update : b.play_unavailable}</p>
             : <button type="button" className={styles.cta} onClick={start} disabled={state === 'busy' || (app && play === null)}>{label}</button>}
           {msg[state] && <p className={styles.msg} role={state === 'error' ? 'alert' : 'status'}>{msg[state]}</p>}
           {app && play && user && (
             <button type="button" className={styles.link} onClick={() => void restore()} disabled={state === 'busy'}>{b.restore}</button>
           )}
-          <p className={styles.fine}>{app ? b.play_fine : trial ? t('cancel_any') : b.cancel_any_paid}</p>
+          {!ios && <p className={styles.fine}>{app ? b.play_fine : trial ? t('cancel_any') : b.cancel_any_paid}</p>}
         </div>
       </Sheet>
       <ActivationSheet done={done} onDone={() => setDone(false)} />

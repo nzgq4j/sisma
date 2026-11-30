@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · a {dist} da {place}. Segui le autorità locali.",
     "tsunami_body_nomag": "{region} · a {dist} da {place}. Segui le autorità locali.",
-    "your_location": "te"
+    "your_location": "te",
+    "device_ios_app": "Gli avvisi su iPhone e iPad arriveranno in una prossima versione dell’app."
   },
   "region_chip": "Regione",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Quasi fatto",
     "slow_p": "Il pagamento è andato a buon fine, ma il piano non è ancora aggiornato. Dovrebbe comparire entro pochi minuti. Riapri sisma per controllare.",
     "ok": "Continua",
-    "play_not_ready": "Gli abbonamenti nell’app non sono ancora disponibili. Riprova più tardi."
+    "play_not_ready": "Gli abbonamenti nell’app non sono ancora disponibili. Riprova più tardi.",
+    "ios_soon": "L’abbonamento nell’app per iPhone non è ancora disponibile."
   },
   "admin": {
     "title": "Amministrazione",

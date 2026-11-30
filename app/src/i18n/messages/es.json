@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · a {dist} de {place}. Sigue a las autoridades locales.",
     "tsunami_body_nomag": "{region} · a {dist} de {place}. Sigue a las autoridades locales.",
-    "your_location": "tu ubicación"
+    "your_location": "tu ubicación",
+    "device_ios_app": "Las alertas en iPhone y iPad llegarán en una próxima versión de la app."
   },
   "region_chip": "Región",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Casi listo",
     "slow_p": "Tu pago se ha completado, pero tu plan aún no se ha actualizado. Debería aparecer en unos minutos. Vuelve a abrir sisma para comprobarlo.",
     "ok": "Continuar",
-    "play_not_ready": "Las suscripciones en la app aún no están disponibles. Inténtalo más tarde."
+    "play_not_ready": "Las suscripciones en la app aún no están disponibles. Inténtalo más tarde.",
+    "ios_soon": "Todavía no es posible suscribirse desde la app para iPhone."
   },
   "admin": {
     "title": "Administración",

@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {place} konumuna {dist}. Yerel yetkililerin talimatlarına uyun.",
     "tsunami_body_nomag": "{region} · {place} konumuna {dist}. Yerel yetkililerin talimatlarına uyun.",
-    "your_location": "senin"
+    "your_location": "senin",
+    "device_ios_app": "iPhone ve iPad'de uyarılar uygulamanın sonraki bir sürümünde gelecek."
   },
   "region_chip": "Bölge",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Neredeyse bitti",
     "slow_p": "Ödemeniz alındı ancak planınız henüz güncellenmedi. Birkaç dakika içinde görünmelidir. Kontrol etmek için sisma’yı yeniden açın.",
     "ok": "Devam",
-    "play_not_ready": "Uygulama içi abonelikler henüz kullanılamıyor. Lütfen daha sonra tekrar deneyin."
+    "play_not_ready": "Uygulama içi abonelikler henüz kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "ios_soon": "iPhone uygulamasında abonelik henüz kullanılamıyor."
   },
   "admin": {
     "title": "Yönetim",
