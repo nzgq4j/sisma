@@ -16,6 +16,12 @@
   display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; }
 .google:hover { background: #F8F8F8; }
 .google:disabled { opacity: .7; cursor: progress; }
+.apple { height: 52px; border: 0; border-radius: 26px; background: #000; color: #fff; font: 600 16px var(--font-figtree), sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+.apple:disabled { opacity: .7; cursor: progress; }
+/* Dark appearance: Apple's white button style. */
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .apple { background: #fff; color: #000; } }
+:root[data-theme='dark'] .apple { background: #fff; color: #000; }
 .or { display: flex; align-items: center; gap: 12px; color: var(--ink2); font-size: 13px; font-weight: 600; margin: 4px 0; }
 .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
 .seg { display: flex; background: var(--surface2); border-radius: 14px; padding: 4px; gap: 4px; }

@@ -77,3 +77,33 @@ describe('finishOAuthReturn', () => {
     expect((globalThis as unknown as { location: { href: string } }).location.href).toBe('https://sisma.io/app/me?upgrade=year');
   });
 });
+
+describe('startOAuth in the iOS app', () => {
+  it('signs in with Apple natively: hashed nonce to Apple, raw nonce to Supabase, and keeps the name Apple shares', async () => {
+    const calls: Record<string, unknown>[] = [];
+    const g = globalThis as Record<string, unknown>;
+    g.window = g;
+    g.location = { origin: 'https://sisma.io' };
+    g.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'ios', Plugins: { SocialLogin: {
+      initialize: async (o: Record<string, unknown>) => { calls.push({ initialize: o }); },
+      login: async (o: { provider: string; options: { nonce: string } }) => {
+        calls.push({ login: o });
+        return { result: { idToken: 'apple-id-token', profile: { givenName: 'Ada', familyName: 'Lovelace' } } };
+      },
+    } } };
+    const sb = { auth: {
+      signInWithIdToken: async (o: Record<string, unknown>) => { calls.push({ idToken: o }); return { error: null }; },
+      updateUser: async (o: Record<string, unknown>) => { calls.push({ updateUser: o }); return { error: null }; },
+    } } as unknown as Parameters<typeof startOAuth>[0];
+
+    expect(await startOAuth(sb, 'apple')).toBe('signed_in');
+    const login = calls.find(c => c.login)!.login as { provider: string; options: { nonce: string } };
+    const signIn = calls.find(c => c.idToken)!.idToken as { provider: string; token: string; nonce: string };
+    expect(login.provider).toBe('apple');
+    expect(signIn).toMatchObject({ provider: 'apple', token: 'apple-id-token' });
+    const sha = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(signIn.nonce)))].map(b => b.toString(16).padStart(2, '0')).join('');
+    expect(login.options.nonce).toBe(sha);
+    expect(calls.find(c => c.updateUser)!.updateUser).toEqual({ data: { full_name: 'Ada Lovelace' } });
+    expect((calls[0].initialize as Record<string, unknown>).google).toBeUndefined(); // no iOS Google client configured
+  });
+});

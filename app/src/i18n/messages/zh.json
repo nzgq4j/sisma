@@ -365,10 +365,11 @@
     "err_pwned": "此密码曾出现在其他网站的数据泄露中，因此不安全。请换一个密码，或使用 使用 Google 继续。",
     "check_spam": "一分钟后仍未收到？请查看垃圾邮件文件夹，并将邮件标记为“非垃圾邮件”，以便收到后续邮件。",
     "new_h": "新的 sisma 账户",
-    "new_p": "{email} 还没有 sisma 账户。要用这个 Google 账户创建一个，还是用其他账户登录？",
+    "new_p": "{email} 还没有 sisma 账户。要创建一个，还是用其他账户登录？",
     "new_keep": "创建账户",
     "new_other": "使用其他账户",
-    "new_err": "无法删除新账户，请重试。"
+    "new_err": "无法删除新账户，请重试。",
+    "continue_apple": "通过 Apple 继续"
   },
   "onboard": {
     "skip": "跳过",

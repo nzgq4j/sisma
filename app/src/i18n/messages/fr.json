@@ -365,10 +365,11 @@
     "err_pwned": "Ce mot de passe est apparu dans une fuite de données sur un autre site : il n’est donc pas sûr. Choisissez-en un autre ou utilisez Continuer avec Google.",
     "check_spam": "Rien après une minute ? Regardez dans vos courriers indésirables (spam) et marquez l’e-mail comme légitime pour recevoir les suivants.",
     "new_h": "Nouveau compte sisma",
-    "new_p": "Il n’existe pas encore de compte sisma pour {email}. Créer un compte avec ce compte Google, ou vous connecter avec un autre ?",
+    "new_p": "Il n’existe pas encore de compte sisma pour {email}. En créer un, ou vous connecter avec un autre compte ?",
     "new_keep": "Créer un compte",
     "new_other": "Utiliser un autre compte",
-    "new_err": "Impossible de supprimer le nouveau compte. Veuillez réessayer."
+    "new_err": "Impossible de supprimer le nouveau compte. Veuillez réessayer.",
+    "continue_apple": "Continuer avec Apple"
   },
   "onboard": {
     "skip": "Passer",

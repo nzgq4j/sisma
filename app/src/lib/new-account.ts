@@ -1,5 +1,5 @@
-// "Ask before creating": signing in with a Google account that has no sisma account makes Supabase create one on the
-// spot. Right after such a sign-in the app asks whether to keep it (Account.tsx, NewAccountSheet); "Use a different
+// "Ask before creating": signing in with a Google or Apple account that has no sisma account makes Supabase create one
+// on the spot. Right after such a sign-in the app asks whether to keep it (Account.tsx, NewAccountSheet); "Use a different
 // account" removes it again (POST /api/account/discard-new) and reopens sign-in.
 
 /** How long after creation an account still counts as just created (and may be discarded). */
@@ -10,17 +10,17 @@ interface UserLike {
   app_metadata?: { provider?: string; providers?: string[] } | null;
 }
 
-/** Google is the account's only sign-in method. */
-export function googleOnly(u: UserLike): boolean {
+/** Google or Apple is the account's only sign-in method. */
+export function socialOnly(u: UserLike): boolean {
   const providers = u.app_metadata?.providers ?? (u.app_metadata?.provider ? [u.app_metadata.provider] : []);
-  return providers.length === 1 && providers[0] === 'google';
+  return providers.length === 1 && (providers[0] === 'google' || providers[0] === 'apple');
 }
 
-/** True for an account that Google sign-in created moments ago and that has signed in only that once. */
-export function justCreatedByGoogle(u: UserLike, now: number): boolean {
+/** True for an account that Google or Apple sign-in created moments ago and that has signed in only that once. */
+export function justCreatedBySocial(u: UserLike, now: number): boolean {
   const created = Date.parse(u.created_at ?? ''), last = Date.parse(u.last_sign_in_at ?? '');
   if (!Number.isFinite(created) || !Number.isFinite(last)) return false;
-  return googleOnly(u) && now - created >= 0 && now - created < NEW_ACCOUNT_MS && Math.abs(last - created) < 60_000;
+  return socialOnly(u) && now - created >= 0 && now - created < NEW_ACCOUNT_MS && Math.abs(last - created) < 60_000;
 }
 
 const KEPT_KEY = 'sisma.newAccountKept';

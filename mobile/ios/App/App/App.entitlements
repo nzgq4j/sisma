@@ -5,6 +5,11 @@
 	<!-- Push notifications (APNs). Xcode switches this to production for App Store / TestFlight builds. -->
 	<key>aps-environment</key>
 	<string>development</string>
+	<!-- Sign in with Apple (lib/oauth.ts iosSignIn). -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
 	<!-- Universal links: https://sisma.io/app/... opens the app (https://sisma.io/.well-known/apple-app-site-association). -->
 	<key>com.apple.developer.associated-domains</key>
 	<array>

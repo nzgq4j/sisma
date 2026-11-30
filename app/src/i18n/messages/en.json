@@ -365,10 +365,11 @@
     "err_pwned": "This password has appeared in a data breach on another site, so it isn’t safe to use. Choose a different one, or use Continue with Google.",
     "check_spam": "Not there after a minute? Check your spam or junk folder, and mark the email as not spam so the next one arrives.",
     "new_h": "New sisma account",
-    "new_p": "There’s no sisma account for {email} yet. Create one with this Google account, or sign in with a different one?",
+    "new_p": "There’s no sisma account for {email} yet. Create one, or sign in with a different account?",
     "new_keep": "Create account",
     "new_other": "Use a different account",
-    "new_err": "Couldn’t remove the new account. Please try again."
+    "new_err": "Couldn’t remove the new account. Please try again.",
+    "continue_apple": "Continue with Apple"
   },
   "onboard": {
     "skip": "Skip",

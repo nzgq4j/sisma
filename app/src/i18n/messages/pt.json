@@ -365,10 +365,11 @@
     "err_pwned": "Esta senha apareceu em um vazamento de dados de outro site, então não é segura. Escolha outra ou use Continuar com o Google.",
     "check_spam": "Não chegou em um minuto? Confira a pasta de spam ou lixo eletrônico e marque o e-mail como “não é spam” para receber os próximos.",
     "new_h": "Nova conta do sisma",
-    "new_p": "Ainda não existe uma conta do sisma para {email}. Criar uma com esta conta do Google ou entrar com outra?",
+    "new_p": "Ainda não existe uma conta do sisma para {email}. Criar uma ou entrar com outra conta?",
     "new_keep": "Criar conta",
     "new_other": "Usar outra conta",
-    "new_err": "Não foi possível remover a nova conta. Tente novamente."
+    "new_err": "Não foi possível remover a nova conta. Tente novamente.",
+    "continue_apple": "Continuar com a Apple"
   },
   "onboard": {
     "skip": "Pular",

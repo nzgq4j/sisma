@@ -7,8 +7,8 @@ import { disablePush } from '@/lib/push-client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { enabledProviders, supabaseBrowser } from '@/lib/supabase-browser';
-import { errorCode, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
-import { justCreatedByGoogle, markKept, wasKept } from '@/lib/new-account';
+import { errorCode, iosSignIns, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
+import { justCreatedBySocial, markKept, wasKept } from '@/lib/new-account';
 import { isAndroidApp, isIosApp } from '@/lib/native';
 import { clearPendingUpgrade, peekPendingUpgrade } from '@/lib/pending-upgrade';
 import { effectivePlan, type Billing, type Plan } from '@/lib/entitlements';
@@ -81,10 +81,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => { alive = false; sub.subscription.unsubscribe(); };
   }, [sb]);
 
-  // Google sign-in that just created an account: ask whether to keep it (lib/new-account.ts).
+  // Google or Apple sign-in that just created an account: ask whether to keep it (lib/new-account.ts).
   const [newAcct, setNewAcct] = useState<User | null>(null);
   useEffect(() => {
-    const ask = !!user && justCreatedByGoogle(user, Date.now()) && !wasKept(user.id);
+    const ask = !!user && justCreatedBySocial(user, Date.now()) && !wasKept(user.id);
     void Promise.resolve().then(() => setNewAcct(ask ? user : null));
   }, [user]);
 
@@ -178,9 +178,11 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
   const [providers, setProviders] = useState<string[] | null>(null);
   useEffect(() => { if (open) void enabledProviders().then(setProviders); }, [open]);
   const googleOnly = isAndroidApp() && (providers === null || providers.includes('google'));
-  // iOS app: email and password until native Sign in with Apple and Google arrive (docs/ios-setup.md, step 2); the
-  // browser sign-in can't hand its result back to the iOS app.
-  const showGoogle = !isIosApp() && (googleOnly || !!providers?.includes('google'));
+  // iOS app: Sign in with Apple, Google once its iOS client exists (lib/oauth.ts iosSignIns), and email and password.
+  // The browser sign-in can't hand its result back to the iOS app, so Google is shown there only natively.
+  const ios = isIosApp() ? iosSignIns() : [];
+  const showApple = ios.includes('apple') && (providers === null || providers.includes('apple'));
+  const showGoogle = isIosApp() ? ios.includes('google') && !!providers?.includes('google') : googleOnly || !!providers?.includes('google');
   // Closed from outside while waiting on an email (signed in from another tab): start afresh next time, as close() does.
   useEffect(() => { if (!open && (status === 'signup_sent' || status === 'reset_sent')) void Promise.resolve().then(() => { setStatus('idle'); setPassword(''); }); }, [open, status]);
   // Read on click (`location` doesn't exist while prerendering). A plan chosen before signing up travels in the
@@ -216,11 +218,11 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
     if (!email.trim()) { setErr(a.enter_email); return; }
     void run(() => sb.auth.resetPasswordForEmail(email.trim(), { redirectTo: redirect() }), 'reset_sent');
   };
-  const google = async () => {
+  const social = async (provider: 'google' | 'apple') => {
     if (!sb) return;
     setStatus('oauth'); setErr(null);
     try {
-      const r = await startOAuth(sb, 'google');
+      const r = await startOAuth(sb, provider);
       if (r === 'cancelled') setStatus('idle');
       else if (r === 'signed_in') { setStatus('idle'); onClose(); }
     } catch (e) {
@@ -247,9 +249,15 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
             <form onSubmit={submit} className={styles.form}>
               {/* Google first, also when creating an account (it creates one on first use); email and password below.
                   In the Android app, Google only (when Google is switched on in Supabase; otherwise email and password). */}
+              {showApple && (
+                <button type="button" className={styles.apple} onClick={() => void social('apple')} disabled={status === 'oauth'}>
+                  <AppleMark />{a.continue_apple}
+                </button>
+              )}
+              {!showGoogle && showApple && <div className={styles.or} aria-hidden="true"><span>{a.or_email}</span></div>}
               {showGoogle && (
                 <>
-                  <button type="button" className={styles.google} onClick={google} disabled={status === 'oauth'}>
+                  <button type="button" className={styles.google} onClick={() => void social('google')} disabled={status === 'oauth'}>
                     <GoogleMark />{a.continue_google}
                   </button>
                   {googleOnly ? (err && <p className={styles.err} role="alert">{err}</p>)
@@ -289,7 +297,7 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
   );
 }
 
-/** Asked right after Google sign-in created an account: keep it, or remove it and sign in with another account.
+/** Asked right after Google or Apple sign-in created an account: keep it, or remove it and sign in with another account.
  *  Closing it keeps the account for now; it is asked again on the next load while the account is still new. */
 function NewAccountSheet({ user, onClose, onKeep, onDiscarded }: { user: User; onClose: () => void; onKeep: () => void; onDiscarded: () => void }) {
   const { m } = useT();
@@ -370,6 +378,16 @@ function PasswordSheet({ onClose }: { onClose: () => void }) {
 }
 
 /** Google's "G" mark, in Google's brand colours (required as-is by Google's sign-in branding guidelines). */
+/** Apple logo for the Sign in with Apple button (Apple's guidelines: logo and title, black or white button). */
+function AppleMark() {
+  return (
+    <svg width="17" height="20" viewBox="0 0 384 512" aria-hidden="true" style={{ flex: 'none', marginTop: -2 }} fill="currentColor">
+      {/* Font Awesome Free "apple" icon, CC BY 4.0 (fontawesome.com/license/free) */}
+      <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
+    </svg>
+  );
+}
+
 function GoogleMark() {
   return (
     <svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true" style={{ flex: 'none' }}>

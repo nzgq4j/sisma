@@ -8,18 +8,22 @@
 //   Google Cloud also needs an Android OAuth client for io.sisma.app with the SHA-1 of the key that signed the app.
 //   If the picker fails (anything but a cancel), sign-in falls back to the browser flow below, and later sign-ins on
 //   that phone go to the browser directly.
+// - iOS app: native Sign in with Apple and (once its iOS client exists) Google, both as ID tokens with a nonce
+//   (iosSignIn); email and password as on the web. The browser sign-in can't hand its result back to the iOS app.
 // - Android app (Capacitor): Google refuses sign-in inside an embedded WebView, so the Google page opens in the
 //   phone's browser (Custom Tab). When Supabase redirects back to https://sisma.io/app/me, Android hands that link to
 //   the app (App Links: AndroidManifest intent filter + /.well-known/assetlinks.json) and we load it in the WebView,
 //   where supabase-js picks up the session. Until App Links are verified, the browser simply stays signed in on the web.
 import type { Provider, SupabaseClient } from '@supabase/supabase-js';
-import { isAndroidApp } from './native';
+import { isAndroidApp, isIosApp } from './native';
 
 interface CapPlugins {
   Browser?: { open: (o: { url: string; presentationStyle?: string }) => Promise<void>; close: () => Promise<void> };
   SocialLogin?: {
-    initialize: (o: { google: { webClientId: string } }) => Promise<void>;
-    login: (o: { provider: 'google'; options: { nonce?: string } }) => Promise<{ result: { idToken?: string | null } }>;
+    initialize: (o: { google?: { webClientId?: string; iOSClientId?: string }; apple?: Record<string, never> }) => Promise<void>;
+    login: (o: { provider: 'google' | 'apple'; options: { nonce?: string } }) => Promise<{
+      result: { idToken?: string | null; profile?: { givenName?: string | null; familyName?: string | null } };
+    }>;
   };
   App?: { addListener: (e: 'appUrlOpen', cb: (d: { url: string }) => void) => Promise<{ remove: () => void }> | { remove: () => void } };
 }
@@ -53,6 +57,17 @@ export function errorCode(e: unknown): string {
   return /\[(\d{1,5})\]/.exec(String(err?.message ?? ''))?.[1] ?? '';
 }
 
+/** The Google OAuth client of type "iOS" for io.sisma.app (project io-sisma-app), or '' until it exists: Google
+ *  sign-in in the iOS app stays off without it (the app's Info.plist must also list its reversed ID as a URL scheme,
+ *  or Google's SDK stops the app; docs/ios-setup.md, step 2). Not secret. */
+export const GOOGLE_IOS_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_IOS_CLIENT_ID || '';
+
+/** iOS app: the native sign-ins available, in the order shown (Apple first). Email and password are offered too. */
+export function iosSignIns(): ('apple' | 'google')[] {
+  if (typeof window === 'undefined' || !isIosApp() || !capacitor()?.SocialLogin) return [];
+  return GOOGLE_IOS_CLIENT_ID ? ['apple', 'google'] : ['apple'];
+}
+
 /** The Google OAuth client of type "Web application" (project io-sisma-app). Not secret. */
 export const GOOGLE_WEB_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID
   || '512767380789-psjt0a0ek4i4jp2btqkjqlas6vb3pgq8.apps.googleusercontent.com';
@@ -72,18 +87,52 @@ function markPickerFailed() {
 
 const hex = (b: ArrayBuffer | Uint8Array) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 let socialReady: Promise<void> | null = null;
+let iosReady: Promise<void> | null = null;
+
+/** A nonce pair: Google or Apple gets the SHA-256 (it goes into the ID token), Supabase the raw value to check it. */
+async function nonces() {
+  const raw = hex(crypto.getRandomValues(new Uint8Array(32)));
+  return { raw, hashed: hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw))) };
+}
+
+/**
+ * iOS app: Sign in with Apple (AuthenticationServices) or Google (Google's iOS SDK), then signInWithIdToken. Apple
+ * shares the person's name only the first time they sign in to the app, so it is saved as the account's name then
+ * (Account.tsx copies full_name to the profile's display name).
+ */
+async function iosSignIn(sb: SupabaseClient, social: NonNullable<CapPlugins['SocialLogin']>, provider: 'apple' | 'google'): Promise<OAuthStart> {
+  iosReady ??= social.initialize({ apple: {}, ...(GOOGLE_IOS_CLIENT_ID ? { google: { iOSClientId: GOOGLE_IOS_CLIENT_ID } } : {}) })
+    .catch(e => { iosReady = null; throw e; });
+  await iosReady;
+  const { raw, hashed } = await nonces();
+  let result: { idToken?: string | null; profile?: { givenName?: string | null; familyName?: string | null } };
+  try {
+    ({ result } = await social.login({ provider, options: { nonce: hashed } }));
+  } catch (e) {
+    if ((e as { code?: string })?.code === 'USER_CANCELLED') return 'cancelled';
+    throw e;
+  }
+  if (!result.idToken) throw new Error('no_id_token');
+  const { error } = await sb.auth.signInWithIdToken({ provider, token: result.idToken, nonce: raw });
+  if (error) throw error;
+  const name = [result.profile?.givenName, result.profile?.familyName].filter(Boolean).join(' ').trim();
+  if (provider === 'apple' && name) await sb.auth.updateUser({ data: { full_name: name } }).catch(() => {});
+  return 'signed_in';
+}
 
 /** Starts sign-in with a provider (rejects on an error). */
 export async function startOAuth(sb: SupabaseClient, provider: Provider): Promise<OAuthStart> {
   const redirectTo = `${location.origin}${OAUTH_RETURN_PATH}`;
   const native = capacitor();
   const queryParams = provider === 'google' ? { prompt: 'select_account' } : undefined;
+  if (native?.SocialLogin && (provider === 'apple' || provider === 'google') && iosSignIns().includes(provider)) {
+    return iosSignIn(sb, native.SocialLogin, provider);
+  }
   if (provider === 'google' && native?.SocialLogin && isAndroidApp() && !(native.Browser && pickerFailed())) {
     const social = native.SocialLogin;
     socialReady ??= social.initialize({ google: { webClientId: GOOGLE_WEB_CLIENT_ID } }).catch(e => { socialReady = null; throw e; });
     await socialReady;
-    const raw = hex(crypto.getRandomValues(new Uint8Array(32)));
-    const hashed = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw)));
+    const { raw, hashed } = await nonces();
     let idToken: string | null | undefined;
     try {
       idToken = (await social.login({ provider: 'google', options: { nonce: hashed } })).result.idToken;
