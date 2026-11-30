@@ -31,9 +31,20 @@ export function providerToken(c: ApnsConfig, now = Date.now()): string {
   return jwt.value;
 }
 
-/** The notification as APNs expects it: Apple's keys under aps, the event link alongside (read on tap). */
+/**
+ * The notification as APNs expects it: Apple's keys under aps, the event link alongside (read on tap). iPhone mirrors
+ * it to a paired Apple Watch. Strong earthquakes and tsunami alerts are Time Sensitive (they break through Focus and
+ * notification summaries; the app has the Time Sensitive Notifications entitlement); the rest are 'active', the default.
+ * Earthquakes and tsunamis are grouped in separate threads.
+ */
 export function apnsPayload(msg: PushMessage) {
-  return { aps: { alert: { title: msg.title, body: msg.body }, sound: 'default', 'thread-id': 'alerts' }, url: msg.url };
+  return {
+    aps: {
+      alert: { title: msg.glanceTitle ?? msg.title, body: msg.body }, sound: 'default',
+      'thread-id': msg.tag.startsWith('tsunami-') ? 'tsunami' : 'alerts', 'interruption-level': msg.urgent ? 'time-sensitive' : 'active',
+    },
+    url: msg.url,
+  };
 }
 
 const sessions = new Map<string, ClientHttp2Session>();
