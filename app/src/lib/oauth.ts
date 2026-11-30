@@ -6,6 +6,7 @@
 //   the Client ID set in Supabase → Google), which supabase-js exchanges for a session with signInWithIdToken. A nonce
 //   protects against token replay: Google gets its SHA-256, Supabase the raw value and checks they match.
 //   Google Cloud also needs an Android OAuth client for io.sisma.app with the SHA-1 of the key that signed the app.
+//   If the picker fails (anything but a cancel), sign-in falls back to the browser flow below.
 // - Android app (Capacitor): Google refuses sign-in inside an embedded WebView, so the Google page opens in the
 //   phone's browser (Custom Tab). When Supabase redirects back to https://sisma.io/app/me, Android hands that link to
 //   the app (App Links: AndroidManifest intent filter + /.well-known/assetlinks.json) and we load it in the WebView,
@@ -76,7 +77,11 @@ export async function startOAuth(sb: SupabaseClient, provider: Provider): Promis
       idToken = (await social.login({ provider: 'google', options: { nonce: hashed } })).result.idToken;
     } catch (e) {
       if ((e as { code?: string })?.code === 'USER_CANCELLED') return 'cancelled';
-      throw e;
+      // The account picker can fail on some phones (seen: "[16] Account reauth failed" on a Play Store install). Log
+      // it, then sign in through Google's page in the phone's browser instead, which does not use the picker.
+      if (!native.Browser) throw e;
+      reportOAuthError(e);
+      return browserOAuth(sb, native.Browser, provider, redirectTo, queryParams);
     }
     if (!idToken) throw new Error('no_id_token');
     const { error } = await sb.auth.signInWithIdToken({ provider: 'google', token: idToken, nonce: raw });
@@ -84,14 +89,18 @@ export async function startOAuth(sb: SupabaseClient, provider: Provider): Promis
     return 'signed_in';
   }
   // Older app versions without the plugin: Google in the phone's browser, back through an app link.
-  if (native?.Browser) {
-    const { data, error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo, skipBrowserRedirect: true, queryParams } });
-    if (error || !data.url) throw error ?? new Error('no_url');
-    await native.Browser.open({ url: data.url, presentationStyle: 'popover' });
-    return 'redirected';
-  }
+  if (native?.Browser) return browserOAuth(sb, native.Browser, provider, redirectTo, queryParams);
   const { error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo, queryParams } });
   if (error) throw error;
+  return 'redirected';
+}
+
+/** Google's page in a Custom Tab; the return link comes back to the app (listenForOAuthReturn). */
+async function browserOAuth(sb: SupabaseClient, browser: NonNullable<CapPlugins['Browser']>, provider: Provider,
+  redirectTo: string, queryParams?: Record<string, string>): Promise<OAuthStart> {
+  const { data, error } = await sb.auth.signInWithOAuth({ provider, options: { redirectTo, skipBrowserRedirect: true, queryParams } });
+  if (error || !data.url) throw error ?? new Error('no_url');
+  await browser.open({ url: data.url, presentationStyle: 'popover' });
   return 'redirected';
 }
 
