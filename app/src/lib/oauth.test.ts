@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { errorCode, finishOAuthReturn, startOAuth } from './oauth';
+import { errorCode, finishOAuthReturn, pickerSkipActive, PICKER_SKIP_MS, startOAuth } from './oauth';
 
 describe('errorCode', () => {
   it('uses the plugin code, else the bracketed number in Google\'s message', () => {
@@ -123,5 +123,17 @@ describe('startOAuth in the iOS app', () => {
     expect(login.options.nonce).toBe(sha);
     expect(calls.find(c => c.updateUser)!.updateUser).toEqual({ data: { full_name: 'Ada Lovelace' } });
     expect((calls[0].initialize as Record<string, unknown>).google).toBeUndefined(); // no iOS Google client configured
+  });
+});
+
+describe('pickerSkipActive', () => {
+  it('skips the picker for a day after it failed, then tries it again; the old "1" counts as expired', () => {
+    const now = Date.parse('2026-12-01T12:00:00Z');
+    expect(pickerSkipActive(String(now - 3600_000), now)).toBe(true);
+    expect(pickerSkipActive(String(now - PICKER_SKIP_MS), now)).toBe(false);
+    expect(pickerSkipActive('1', now)).toBe(false);
+    expect(pickerSkipActive(null, now)).toBe(false);
+    expect(pickerSkipActive('garbage', now)).toBe(false);
+    expect(pickerSkipActive(String(now + 3600_000), now)).toBe(false); // a clock that went back: try the picker
   });
 });
