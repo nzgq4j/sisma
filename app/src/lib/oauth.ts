@@ -20,9 +20,9 @@ import { isAndroidApp, isIosApp } from './native';
 interface CapPlugins {
   Browser?: { open: (o: { url: string; presentationStyle?: string }) => Promise<void>; close: () => Promise<void> };
   SocialLogin?: {
-    initialize: (o: { google?: { webClientId?: string; iOSClientId?: string }; apple?: Record<string, never> }) => Promise<void>;
+    initialize: (o: { google?: { webClientId?: string; iOSClientId?: string }; apple?: { useProperTokenExchange?: boolean } }) => Promise<void>;
     login: (o: { provider: 'google' | 'apple'; options: { nonce?: string } }) => Promise<{
-      result: { idToken?: string | null; profile?: { givenName?: string | null; familyName?: string | null } };
+      result: { idToken?: string | null; authorizationCode?: string; profile?: { givenName?: string | null; familyName?: string | null } };
     }>;
   };
   App?: { addListener: (e: 'appUrlOpen', cb: (d: { url: string }) => void) => Promise<{ remove: () => void }> | { remove: () => void } };
@@ -101,11 +101,13 @@ async function nonces() {
  * (Account.tsx copies full_name to the profile's display name).
  */
 async function iosSignIn(sb: SupabaseClient, social: NonNullable<CapPlugins['SocialLogin']>, provider: 'apple' | 'google'): Promise<OAuthStart> {
-  iosReady ??= social.initialize({ apple: {}, ...(GOOGLE_IOS_CLIENT_ID ? { google: { iOSClientId: GOOGLE_IOS_CLIENT_ID } } : {}) })
+  // useProperTokenExchange: Apple's one-time authorization code comes back as authorizationCode (the plugin sends it
+  // nowhere itself, as no redirect URL is set); the server keeps the refresh token it yields to revoke on deletion.
+  iosReady ??= social.initialize({ apple: { useProperTokenExchange: true }, ...(GOOGLE_IOS_CLIENT_ID ? { google: { iOSClientId: GOOGLE_IOS_CLIENT_ID } } : {}) })
     .catch(e => { iosReady = null; throw e; });
   await iosReady;
   const { raw, hashed } = await nonces();
-  let result: { idToken?: string | null; profile?: { givenName?: string | null; familyName?: string | null } };
+  let result: { idToken?: string | null; authorizationCode?: string; profile?: { givenName?: string | null; familyName?: string | null } };
   try {
     ({ result } = await social.login({ provider, options: { nonce: hashed } }));
   } catch (e) {
@@ -113,8 +115,16 @@ async function iosSignIn(sb: SupabaseClient, social: NonNullable<CapPlugins['Soc
     throw e;
   }
   if (!result.idToken) throw new Error('no_id_token');
-  const { error } = await sb.auth.signInWithIdToken({ provider, token: result.idToken, nonce: raw });
+  const { data, error } = await sb.auth.signInWithIdToken({ provider, token: result.idToken, nonce: raw });
   if (error) throw error;
+  // Sign in with Apple: hand the authorization code to the server (lib/apple-signin.ts), so deleting the account can
+  // revoke Apple's tokens. Best effort: sign-in doesn't depend on it.
+  if (provider === 'apple' && result.authorizationCode && data?.session) {
+    await fetch('/api/auth/apple-token', {
+      method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${data.session.access_token}` },
+      body: JSON.stringify({ code: result.authorizationCode }),
+    }).catch(() => {});
+  }
   const name = [result.profile?.givenName, result.profile?.familyName].filter(Boolean).join(' ').trim();
   if (provider === 'apple' && name) await sb.auth.updateUser({ data: { full_name: name } }).catch(() => {});
   return 'signed_in';

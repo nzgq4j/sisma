@@ -36,7 +36,14 @@ same "New sisma account" question as on the web.
 2. Supabase → Authentication → Sign In / Providers → **Apple**: switch on, and put `io.sisma.app` in **Client IDs**.
    No secret key is needed for native sign-in. (If Sign in with Apple is later added to the website, its Services ID
    goes **first** in that list, then `io.sisma.app`.) Save.
-3. Run the app on an iPhone signed in to an Apple Account, tap **Continue with Apple**.
+3. Token revocation (App Store Review Guideline 5.1.1(v)): deleting an account that used Sign in with Apple revokes
+   the app's Apple tokens (`lib/apple-signin.ts`). At sign-in the app sends Apple's one-time authorization code to
+   `POST /api/auth/apple-token`; the server exchanges it for a refresh token (kept in `apple_tokens`, server-only) and
+   revokes it on deletion. It needs a key with **Sign in with Apple** enabled: tick it on the APNs key from step 4 (one
+   key can have both; then nothing else to set), or create a separate key and set `APPLE_SIWA_KEY_ID` and
+   `APPLE_SIWA_PRIVATE_KEY` (Sensitive) in Vercel. When creating the key, Sign in with Apple asks for the primary App
+   ID: `io.sisma.app`.
+4. Run the app on an iPhone signed in to an Apple Account, tap **Continue with Apple**.
 
 The Apple button appears only when Supabase reports the Apple provider on, so nothing changes in the app until step 2.
 

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { adminClient, userForRequest } from '@/lib/auth';
 import { justCreatedBySocial } from '@/lib/new-account';
+import { revokeAppleTokens } from '@/lib/apple-signin';
 
 // POST /api/account/discard-new (Authorization: Bearer <access token>) — removes an account that Google or Apple sign-in has
 // just created, when the user answers "Use a different account" (lib/new-account.ts). Only an account created moments ago,
@@ -16,6 +17,7 @@ export async function POST(req: NextRequest) {
   if (p && (p.subscription_status || p.stripe_customer_id || p.play_purchase_token || p.complimentary || p.is_admin)) {
     return NextResponse.json({ error: 'not_new' }, { status: 409 });
   }
+  await revokeAppleTokens(db, user.id); // a just-created Apple account: revoke what Apple issued for it
   const { error } = await db.auth.admin.deleteUser(user.id);
   if (error) return NextResponse.json({ error: 'delete_failed' }, { status: 500 });
   return NextResponse.json({ deleted: true });
