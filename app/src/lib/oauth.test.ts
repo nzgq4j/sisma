@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { errorCode, startOAuth } from './oauth';
+import { errorCode, finishOAuthReturn, startOAuth } from './oauth';
 
 describe('errorCode', () => {
   it('uses the plugin code, else the bracketed number in Google\'s message', () => {
@@ -15,6 +15,8 @@ describe('startOAuth in the Android app', () => {
     const opened: string[] = [];
     const g = globalThis as Record<string, unknown>;
     g.window = g;
+    const store = new Map<string, string>();
+    g.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } };
     g.location = { origin: 'https://sisma.io' };
     g.fetch = async () => new Response(null, { status: 204 });
     g.Capacitor = { isNativePlatform: () => true, Plugins: {
@@ -26,13 +28,52 @@ describe('startOAuth in the Android app', () => {
   };
 
   it('falls back to the browser when the account picker fails', async () => {
-    const { opened, sb } = setup(async () => { throw new Error('Google Sign-In failed: [16] Account reauth failed.'); });
+    let tries = 0;
+    const { opened, sb } = setup(async () => { tries++; throw new Error('Google Sign-In failed: [16] Account reauth failed.'); });
     expect(await startOAuth(sb, 'google')).toBe('redirected');
     expect(opened).toHaveLength(1);
+    // Next time on this phone: straight to the browser, without the failing picker.
+    expect(await startOAuth(sb, 'google')).toBe('redirected');
+    expect(tries).toBe(1);
+    expect(opened).toHaveLength(2);
   });
   it('does not open the browser when the user cancels', async () => {
     const { opened, sb } = setup(async () => { throw Object.assign(new Error('cancelled'), { code: 'USER_CANCELLED' }); });
     expect(await startOAuth(sb, 'google')).toBe('cancelled');
     expect(opened).toHaveLength(0);
+  });
+});
+
+describe('finishOAuthReturn', () => {
+  const setup = () => {
+    const calls: string[] = [];
+    const g = globalThis as Record<string, unknown>;
+    g.window = g;
+    g.location = { origin: 'https://sisma.io', href: '' };
+    g.history = { replaceState: (_: unknown, __: string, url: string) => calls.push(`replace ${url}`) };
+    g.fetch = async () => { calls.push('report'); return new Response(null, { status: 204 }); };
+    const sb = { auth: {
+      setSession: async (s: { access_token: string; refresh_token: string }) => { calls.push(`set ${s.access_token} ${s.refresh_token}`); return { error: null }; },
+      exchangeCodeForSession: async (c: string) => { calls.push(`code ${c}`); return { error: null }; },
+    } } as unknown as Parameters<typeof finishOAuthReturn>[0];
+    return { calls, sb };
+  };
+
+  it('sets the session from the fragment, even when the app is already on /app/me', async () => {
+    const { calls, sb } = setup();
+    expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me#access_token=AT&refresh_token=RT&expires_in=3600'))).toBe('signed_in');
+    expect(calls).toEqual(['set AT RT', 'replace /app/me']);
+  });
+  it('exchanges a PKCE code', async () => {
+    const { calls, sb } = setup();
+    expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me?code=C1'))).toBe('signed_in');
+    expect(calls[0]).toBe('code C1');
+  });
+  it('logs an error returned by Supabase, and loads other links normally', async () => {
+    const { calls, sb } = setup();
+    expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me#error=access_denied&error_description=denied'))).toBe('error');
+    expect(calls).toEqual(['report']);
+    expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me?upgrade=year'))).toBe('loaded');
+    expect((globalThis as unknown as { location: { href: string } }).location.href).toBe('https://sisma.io/app/me?upgrade=year');
   });
 });

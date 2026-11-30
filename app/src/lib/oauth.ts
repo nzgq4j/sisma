@@ -6,7 +6,8 @@
 //   the Client ID set in Supabase → Google), which supabase-js exchanges for a session with signInWithIdToken. A nonce
 //   protects against token replay: Google gets its SHA-256, Supabase the raw value and checks they match.
 //   Google Cloud also needs an Android OAuth client for io.sisma.app with the SHA-1 of the key that signed the app.
-//   If the picker fails (anything but a cancel), sign-in falls back to the browser flow below.
+//   If the picker fails (anything but a cancel), sign-in falls back to the browser flow below, and later sign-ins on
+//   that phone go to the browser directly.
 // - Android app (Capacitor): Google refuses sign-in inside an embedded WebView, so the Google page opens in the
 //   phone's browser (Custom Tab). When Supabase redirects back to https://sisma.io/app/me, Android hands that link to
 //   the app (App Links: AndroidManifest intent filter + /.well-known/assetlinks.json) and we load it in the WebView,
@@ -58,6 +59,16 @@ export const GOOGLE_WEB_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID
 /** 'signed_in': done here (Android account picker); 'redirected': handed to Google, finishes on return; 'cancelled'. */
 export type OAuthStart = 'signed_in' | 'redirected' | 'cancelled';
 
+/** After the account picker fails once on this phone, later sign-ins go straight to the browser, so the user doesn't
+ *  go through the failing picker (which the plugin also retries once) before every working sign-in. */
+const PICKER_FAILED_KEY = 'sisma.googlePickerFailed';
+function pickerFailed(): boolean {
+  try { return localStorage.getItem(PICKER_FAILED_KEY) === '1'; } catch { return false; }
+}
+function markPickerFailed() {
+  try { localStorage.setItem(PICKER_FAILED_KEY, '1'); } catch { /* storage unavailable: the picker is tried again */ }
+}
+
 const hex = (b: ArrayBuffer | Uint8Array) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 let socialReady: Promise<void> | null = null;
 
@@ -66,7 +77,7 @@ export async function startOAuth(sb: SupabaseClient, provider: Provider): Promis
   const redirectTo = `${location.origin}${OAUTH_RETURN_PATH}`;
   const native = capacitor();
   const queryParams = provider === 'google' ? { prompt: 'select_account' } : undefined;
-  if (provider === 'google' && native?.SocialLogin) {
+  if (provider === 'google' && native?.SocialLogin && !(native.Browser && pickerFailed())) {
     const social = native.SocialLogin;
     socialReady ??= social.initialize({ google: { webClientId: GOOGLE_WEB_CLIENT_ID } }).catch(e => { socialReady = null; throw e; });
     await socialReady;
@@ -81,6 +92,7 @@ export async function startOAuth(sb: SupabaseClient, provider: Provider): Promis
       // it, then sign in through Google's page in the phone's browser instead, which does not use the picker.
       if (!native.Browser) throw e;
       reportOAuthError(e);
+      markPickerFailed();
       return browserOAuth(sb, native.Browser, provider, redirectTo, queryParams);
     }
     if (!idToken) throw new Error('no_id_token');
@@ -104,18 +116,35 @@ async function browserOAuth(sb: SupabaseClient, browser: NonNullable<CapPlugins[
   return 'redirected';
 }
 
-/** Android app: when sign-in finishes in the browser and Android opens our return link in the app, load it here. */
-export function listenForOAuthReturn(): () => void {
+/**
+ * Android app: finishes a sign-in whose return link (https://sisma.io/app/me…) Android handed to the app. Supabase puts
+ * the session in the fragment (#access_token=…&refresh_token=…) or, for PKCE, a ?code; the app is usually already on
+ * /app/me, so loading the link would only change the fragment and never reach supabase-js. The session is set here
+ * instead. Errors go to the server log (no tokens). Other links on that path are simply loaded.
+ */
+export async function finishOAuthReturn(sb: SupabaseClient, u: URL): Promise<'signed_in' | 'error' | 'loaded'> {
+  const h = new URLSearchParams(u.hash.replace(/^#/, '')), q = u.searchParams;
+  const problem = h.get('error_description') ?? q.get('error_description') ?? h.get('error') ?? q.get('error');
+  const at = h.get('access_token'), rt = h.get('refresh_token'), code = q.get('code');
+  if (!problem && !(at && rt) && !code) { location.href = u.toString(); return 'loaded'; }
+  let error: { message: string } | null = problem ? { message: problem } : null;
+  if (!error) ({ error } = at && rt ? await sb.auth.setSession({ access_token: at, refresh_token: rt }) : await sb.auth.exchangeCodeForSession(code!));
+  if (error) { reportOAuthError({ code: 'return', message: error.message }); return 'error'; }
+  history.replaceState(null, '', OAUTH_RETURN_PATH); // the tokens leave the address
+  return 'signed_in';
+}
+
+/** Android app: when sign-in finishes in the browser and Android opens our return link in the app, finish it here. */
+export function listenForOAuthReturn(sb: SupabaseClient | null): () => void {
   const native = capacitor();
-  if (!native?.App) return () => {};
+  if (!native?.App || !sb) return () => {};
   let handle: { remove: () => void } | undefined;
   void Promise.resolve(native.App.addListener('appUrlOpen', ({ url }) => {
-    try {
-      const u = new URL(url);
-      if (u.origin !== location.origin || !u.pathname.startsWith(OAUTH_RETURN_PATH)) return;
-      void native.Browser?.close().catch(() => {});
-      location.href = u.toString(); // supabase-js reads the session from the URL on load
-    } catch { /* not a URL we handle */ }
+    let u: URL;
+    try { u = new URL(url); } catch { return; } // not a URL we handle
+    if (u.origin !== location.origin || !u.pathname.startsWith(OAUTH_RETURN_PATH)) return;
+    void native.Browser?.close().catch(() => {});
+    void finishOAuthReturn(sb, u).catch(e => reportOAuthError(e));
   })).then(h => { handle = h; });
   return () => handle?.remove();
 }
