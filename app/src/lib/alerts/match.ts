@@ -6,7 +6,7 @@
 import { distanceKm } from '../geo';
 import type { Quake } from '../quakes/types';
 
-export interface AlertDevice { id: string; kind: 'fcm' | 'webpush'; token: string; locale: string; units: 'km' | 'mi' }
+export interface AlertDevice { id: string; kind: 'fcm' | 'apns' | 'webpush'; token: string; locale: string; units: 'km' | 'mi' }
 export interface AlertRecipient {
   userId: string; minMagnitude: number; radiusKm: number;
   locations: { name: string; lat: number; lon: number }[];

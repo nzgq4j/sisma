@@ -1,9 +1,10 @@
 // Device registration for earthquake alerts (browser only). Android app: @capacitor/push-notifications (FCM), only in
 // app builds at or above NEXT_PUBLIC_FCM_MIN_BUILD (older builds have no Firebase config and would crash on register).
+// iOS app: the same plugin returns the APNs device token (kind 'apns', sent by lib/alerts/apns.ts).
 // Browsers: Web Push through /sw.js with the VAPID public key. The token is kept in localStorage so this device can be
 // tested, refreshed (language, units) and removed on sign-out; the server keeps the list per account.
 
-export type PushState = 'checking' | 'on' | 'off' | 'blocked' | 'unsupported' | 'ios' | 'ios_app' | 'app_update' | 'error';
+export type PushState = 'checking' | 'on' | 'off' | 'blocked' | 'unsupported' | 'ios' | 'app_update' | 'error';
 type Perm = 'granted' | 'denied' | 'prompt';
 
 import { isIosApp } from './native';
@@ -28,9 +29,9 @@ const cap = (): Cap | null => {
 export const storedToken = () => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } };
 const storeToken = (t: string | null) => { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch { /* storage unavailable */ } };
 
-async function nativeReady(): Promise<NativePush | 'app_update' | 'ios_app' | null> {
+async function nativeReady(): Promise<NativePush | 'app_update' | null> {
   const c = cap(); if (!c) return null;
-  if (isIosApp()) return 'ios_app'; // APNs push for the iOS app comes in a later step (docs/ios-setup.md)
+  if (isIosApp()) return c.Plugins?.PushNotifications ?? 'app_update'; // every iOS build has the plugin
   const push = c.Plugins?.PushNotifications;
   const build = Number((await c.Plugins?.App?.getInfo().catch(() => null))?.build ?? 0);
   if (!push || !FCM_MIN_BUILD || build < FCM_MIN_BUILD) return 'app_update';
@@ -44,7 +45,7 @@ const webSupported = () => !!VAPID && 'serviceWorker' in navigator && 'PushManag
 /** What this device can do right now, without prompting. */
 export async function pushState(): Promise<PushState> {
   const native = await nativeReady();
-  if (native === 'app_update' || native === 'ios_app') return native;
+  if (native === 'app_update') return native;
   if (native) {
     const p = (await native.checkPermissions()).receive as Perm;
     return p === 'denied' ? 'blocked' : p === 'granted' && storedToken() ? 'on' : 'off';
@@ -72,7 +73,7 @@ async function nativeToken(push: NativePush): Promise<string> {
   });
 }
 
-async function save(accessToken: string, kind: 'fcm' | 'webpush', token: string, locale: string, units: string) {
+async function save(accessToken: string, kind: 'fcm' | 'apns' | 'webpush', token: string, locale: string, units: string) {
   const r = await fetch('/api/push/register', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${accessToken}` },
     body: JSON.stringify({ kind, token, locale, units }),
@@ -85,11 +86,11 @@ async function save(accessToken: string, kind: 'fcm' | 'webpush', token: string,
 export async function enablePush(accessToken: string, locale: string, units: string): Promise<PushState> {
   try {
     const native = await nativeReady();
-    if (native === 'app_update' || native === 'ios_app') return native;
+    if (native === 'app_update') return native;
     if (native) {
       const p = (await native.requestPermissions()).receive as Perm;
       if (p !== 'granted') return 'blocked';
-      await save(accessToken, 'fcm', await nativeToken(native), locale, units);
+      await save(accessToken, isIosApp() ? 'apns' : 'fcm', await nativeToken(native), locale, units);
       return 'on';
     }
     if (!webSupported()) return isIos() && !standalone() ? 'ios' : 'unsupported';
@@ -106,7 +107,7 @@ export async function enablePush(accessToken: string, locale: string, units: str
 /** Re-sends this device's token with the current language and units (no prompt). */
 export async function refreshPush(accessToken: string, locale: string, units: string) {
   const token = storedToken(); if (!token) return;
-  const kind = token.startsWith('{') ? 'webpush' : 'fcm';
+  const kind = token.startsWith('{') ? 'webpush' : isIosApp() ? 'apns' : 'fcm';
   await save(accessToken, kind, token, locale, units).catch(() => {});
 }
 
@@ -123,10 +124,10 @@ export async function sendTestPush(accessToken: string): Promise<boolean> {
   return !!r?.ok;
 }
 
-/** Android app: open the event when a notification is tapped. */
+/** Android and iOS apps: open the event when a notification is tapped (the link is in the payload's data / url). */
 export function listenForPushTaps(go: (url: string) => void): () => void {
   const push = cap()?.Plugins?.PushNotifications;
-  if (!push || !FCM_MIN_BUILD) return () => {};
+  if (!push || (!FCM_MIN_BUILD && !isIosApp())) return () => {};
   const h = push.addListener('pushNotificationActionPerformed', v => { const url = v.notification?.data?.url; if (url?.startsWith('/')) go(url); });
   return () => { void h.then(x => x.remove()); };
 }

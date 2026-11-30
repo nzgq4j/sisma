@@ -15,7 +15,7 @@ export function AlertDevice() {
   const push = usePushDevice();
   const msg: Record<string, string | null> = {
     checking: null, on: n.device_on, off: null, blocked: n.device_blocked, unsupported: n.device_unsupported,
-    ios: n.device_ios, ios_app: n.device_ios_app, app_update: n.device_app_update, error: n.device_error,
+    ios: n.device_ios, app_update: n.device_app_update, error: n.device_error,
   };
   return (
     <div className={styles.deviceRow} aria-live="polite">
