@@ -84,7 +84,7 @@ export default function AdminGuidePage() {
           <li>Every post starts as a <Ui>Draft</Ui>. Read it, then <Ui>Approve</Ui>, <Ui>Edit</Ui> (text, time, notes; the brief and the checked facts are shown) or <Ui>Skip</Ui>. <Ui>Approve N drafts</Ui> approves a whole week.</li>
           <li><Ui>Publish approved posts automatically</Ui> (off until you switch it on): each approved post goes out at its time, one at a time, never within 10 minutes of another sisma post. Drafts are never posted.</li>
           <li>A remembrance post goes out only within 3 hours of its time (others within 24 hours); after that it is marked <Ui>Missed</Ui>. Give it a new time to bring it back as a draft.</li>
-          <li>After sisma posts an M7+ earthquake or a tsunami alert (warning, threat, watch or advisory; not an information statement or a cancellation), planned posts wait 24 hours (<Ui>On hold</Ui> at the top of the calendar).</li>
+          <li>After sisma posts an M7.5+ earthquake or a tsunami warning, threat or watch (not an advisory, an information statement or a cancellation), planned posts wait 12 hours (<Ui>On hold</Ui> at the top of the calendar).</li>
           <li><Ui>Post now</Ui> publishes a post straight away. <Ui>Refresh engagement</Ui> fetches likes, reposts, replies and quotes for posted items.</li>
         </ul>
         <Callout kind="note"><p>The calendar’s posts and strategy are stored in the database and shown only to administrators; they are not part of the app’s code.</p></Callout>

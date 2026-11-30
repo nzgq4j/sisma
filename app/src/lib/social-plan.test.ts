@@ -50,13 +50,16 @@ describe('textProblem', () => {
 });
 
 describe('holds', () => {
-  it('holds after an M7+ earthquake or a tsunami alert in effect, not after information, forecasts or cancellations', () => {
-    expect(holds({ mag: '7.0', tsunami_key: null })).toBe(true);
-    expect(holds({ mag: 6.9, tsunami_key: null })).toBe(false);
+  it('holds after an M7.5+ earthquake or a tsunami warning, threat or watch; not after advisories, information, forecasts or cancellations', () => {
+    expect(holds({ mag: '7.5', tsunami_key: null })).toBe(true);
+    expect(holds({ mag: 7.4, tsunami_key: null })).toBe(false);
+    expect(holds({ mag: '7.0', tsunami_key: null })).toBe(false);
     expect(holds({ mag: '4.1', tsunami_key: 'ntwc:tp8wuz|information|a' })).toBe(false);
     expect(holds({ mag: null, tsunami_key: 'jma:1|forecast|a' })).toBe(false);
     expect(holds({ mag: null, tsunami_key: 'ptwc:1|threat|a' })).toBe(true);
-    expect(holds({ mag: null, tsunami_key: 'jma:1|advisory|a' })).toBe(true);
+    expect(holds({ mag: null, tsunami_key: 'jma:1|advisory|a' })).toBe(false);
+    expect(holds({ mag: null, tsunami_key: 'ntwc:1|watch|a' })).toBe(true);
+    expect(holds({ mag: null, tsunami_key: 'jma:1|major_warning|a' })).toBe(true);
     expect(holds({ mag: null, tsunami_key: 'jma:1|warning|c' })).toBe(false);
   });
 });
