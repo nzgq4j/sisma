@@ -138,7 +138,7 @@ convenient. Skip this step if you don't want it.
      `NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE` = `1` in Vercel and redeploy. No app release needed either way.
    - If the account picker fails for any reason other than a cancel (for example "[16] Account reauth failed"), the
      error is still logged and sign-in continues automatically with Google's page in the phone's browser (Custom Tab).
-     After one failure the phone remembers it and later sign-ins open the browser directly. On return, the app sets
+     After one failure the phone opens the browser directly for the next 24 hours, then tries the picker again (so a fix to the Google Cloud setup takes effect within a day). On return, the app sets
      the session from the link itself (`finishOAuthReturn`), as the app is usually already on `/app/me`.
    - Choosing a Google account that has no sisma account creates one (Supabase does this on first Google sign-in). The
      app and website then ask "New sisma account: Create account / Use a different account" (`lib/new-account.ts`);

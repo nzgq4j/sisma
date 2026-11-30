@@ -6,8 +6,8 @@
 //   the Client ID set in Supabase → Google), which supabase-js exchanges for a session with signInWithIdToken. A nonce
 //   protects against token replay: Google gets its SHA-256, Supabase the raw value and checks they match.
 //   Google Cloud also needs an Android OAuth client for io.sisma.app with the SHA-1 of the key that signed the app.
-//   If the picker fails (anything but a cancel), sign-in falls back to the browser flow below, and later sign-ins on
-//   that phone go to the browser directly.
+//   If the picker fails (anything but a cancel), sign-in falls back to the browser flow below, and for the next 24
+//   hours sign-ins on that phone go to the browser directly.
 // - iOS app: native Sign in with Apple and (once its iOS client exists) Google, both as ID tokens with a nonce
 //   (iosSignIn); email and password as on the web. The browser sign-in can't hand its result back to the iOS app.
 // - Android app (Capacitor): Google refuses sign-in inside an embedded WebView, so the Google page opens in the
@@ -86,11 +86,19 @@ export type OAuthStart = 'signed_in' | 'redirected' | 'cancelled';
 /** After the account picker fails once on this phone, later sign-ins go straight to the browser, so the user doesn't
  *  go through the failing picker (which the plugin also retries once) before every working sign-in. */
 const PICKER_FAILED_KEY = 'sisma.googlePickerFailed';
+/** How long the browser is used instead of the picker after it failed; then the picker is tried again, so a fix (for
+ *  example to the app's Google Cloud setup) takes effect within a day without clearing the app's storage. */
+export const PICKER_SKIP_MS = 24 * 3600_000;
+/** Whether a stored failure time still means "skip the picker" (pure; tested). Older builds stored '1', no time: expired. */
+export function pickerSkipActive(stored: string | null, now: number): boolean {
+  const at = Number(stored);
+  return !!stored && stored !== '1' && Number.isFinite(at) && at <= now && now - at < PICKER_SKIP_MS;
+}
 function pickerFailed(): boolean {
-  try { return localStorage.getItem(PICKER_FAILED_KEY) === '1'; } catch { return false; }
+  try { return pickerSkipActive(localStorage.getItem(PICKER_FAILED_KEY), Date.now()); } catch { return false; }
 }
 function markPickerFailed() {
-  try { localStorage.setItem(PICKER_FAILED_KEY, '1'); } catch { /* storage unavailable: the picker is tried again */ }
+  try { localStorage.setItem(PICKER_FAILED_KEY, String(Date.now())); } catch { /* storage unavailable: the picker is tried again */ }
 }
 
 const hex = (b: ArrayBuffer | Uint8Array) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
