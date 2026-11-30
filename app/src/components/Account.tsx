@@ -159,9 +159,12 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
   const [show, setShow] = useState(false);
   const [status, setStatus] = useState<Status>('idle');
   const [err, setErr] = useState<string | null>(null);
-  const [providers, setProviders] = useState<string[]>([]);
+  // null until the enabled providers are known. The Android app assumes Google from the start, so the email form
+  // never flashes before the Google-only sheet; it appears only if Supabase reports Google switched off.
+  const [providers, setProviders] = useState<string[] | null>(null);
   useEffect(() => { if (open) void enabledProviders().then(setProviders); }, [open]);
-  const googleOnly = isNativeApp() && providers.includes('google');
+  const googleOnly = isNativeApp() && (providers === null || providers.includes('google'));
+  const showGoogle = googleOnly || !!providers?.includes('google');
   // Closed from outside while waiting on an email (signed in from another tab): start afresh next time, as close() does.
   useEffect(() => { if (!open && (status === 'signup_sent' || status === 'reset_sent')) void Promise.resolve().then(() => { setStatus('idle'); setPassword(''); }); }, [open, status]);
   // Read on click (`location` doesn't exist while prerendering). A plan chosen before signing up travels in the
@@ -228,7 +231,7 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
             <form onSubmit={submit} className={styles.form}>
               {/* Google first, also when creating an account (it creates one on first use); email and password below.
                   In the Android app, Google only (when Google is switched on in Supabase; otherwise email and password). */}
-              {providers.includes('google') && (
+              {showGoogle && (
                 <>
                   <button type="button" className={styles.google} onClick={google} disabled={status === 'oauth'}>
                     <GoogleMark />{a.continue_google}
