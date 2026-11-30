@@ -365,10 +365,11 @@
     "err_pwned": "Kata sandi ini pernah muncul dalam kebocoran data di situs lain, jadi tidak aman dipakai. Pilih yang lain, atau gunakan Lanjutkan dengan Google.",
     "check_spam": "Belum masuk setelah satu menit? Periksa folder spam atau sampah, lalu tandai email sebagai bukan spam agar email berikutnya sampai.",
     "new_h": "Akun sisma baru",
-    "new_p": "Belum ada akun sisma untuk {email}. Buat akun dengan akun Google ini, atau masuk dengan akun lain?",
+    "new_p": "Belum ada akun sisma untuk {email}. Buat akun, atau masuk dengan akun lain?",
     "new_keep": "Buat akun",
     "new_other": "Gunakan akun lain",
-    "new_err": "Tidak dapat menghapus akun baru. Silakan coba lagi."
+    "new_err": "Tidak dapat menghapus akun baru. Silakan coba lagi.",
+    "continue_apple": "Lanjutkan dengan Apple"
   },
   "onboard": {
     "skip": "Lewati",

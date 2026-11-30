@@ -365,10 +365,11 @@
     "err_pwned": "Bu şifre başka bir sitedeki veri sızıntısında ortaya çıktığı için güvenli değil. Başka bir şifre seç ya da Google ile devam et seçeneğini kullan.",
     "check_spam": "Bir dakika içinde gelmedi mi? Spam veya gereksiz klasörüne bak ve sonrakilerin gelmesi için e-postayı spam değil olarak işaretle.",
     "new_h": "Yeni sisma hesabı",
-    "new_p": "{email} için henüz bir sisma hesabı yok. Bu Google hesabıyla bir hesap oluşturulsun mu, yoksa başka bir hesapla mı giriş yapmak istersin?",
+    "new_p": "{email} için henüz bir sisma hesabı yok. Bir hesap oluşturulsun mu, yoksa başka bir hesapla mı giriş yapmak istersin?",
     "new_keep": "Hesap oluştur",
     "new_other": "Başka bir hesap kullan",
-    "new_err": "Yeni hesap kaldırılamadı. Lütfen tekrar dene."
+    "new_err": "Yeni hesap kaldırılamadı. Lütfen tekrar dene.",
+    "continue_apple": "Apple ile Devam Et"
   },
   "onboard": {
     "skip": "Atla",
