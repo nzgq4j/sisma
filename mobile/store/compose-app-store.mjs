@@ -1,8 +1,9 @@
-// App Store screenshots: frames iPhone screenshots (from the Simulator or a phone) in an iPhone-style frame over
-// backdrop.webp with the two-line headline of store-text.json (white line, violet line), as compose-store.mjs does for
-// Google Play. Input: out/app-store-screens/<locale>/iphone/<n>-<name>.png, where <name> is a store-text.json key
-// (feed, detail, map, region, globe, depth, science, alerts). Output: out/app-store/<locale>/iphone-6.9/<n>-<name>.jpg at
-// 1320 × 2868, App Store Connect's 6.9" iPhone size (JPEG, no transparency).
+// App Store screenshots: frames iPhone and iPad screenshots (from the Simulator or a device) in a device-style frame
+// over backdrop.webp with the two-line headline of store-text.json (white line, violet line), as compose-store.mjs does
+// for Google Play. Input: out/app-store-screens/<locale>/{iphone,ipad}/<n>-<name>.png, where <name> is a store-text.json
+// key (feed, detail, map, region, globe, depth, science, alerts). Output: out/app-store/<locale>/iphone-6.9/ at
+// 1320 × 2868 and out/app-store/<locale>/ipad-13/ at 2064 × 2752, App Store Connect's 6.9" iPhone and 13" iPad sizes
+// (JPEG, no transparency). Screenshots in portrait.
 //
 //   NODE_PATH=$(npm root -g) node mobile/store/compose-app-store.mjs [locale …]
 import { createRequire } from 'node:module';
@@ -18,8 +19,12 @@ const TEXT = JSON.parse(readFileSync(`${dir}store-text.json`, 'utf8'));
 const ONLY = process.argv.slice(2);
 const ACCENT = '#8F74FF';
 const CJK = { ja: "'Noto Sans CJK JP'", zh: "'Noto Sans CJK SC'" };
-/** Canvas, screen width in the frame (height follows the screenshot), frame top, headline band, corner radius. */
-const IPHONE = { out: 'iphone-6.9', W: 1320, H: 2868, sw: 960, top: 610, band: 560, radius: 132, bezel: 30 };
+/** Canvas, screen width in the frame (height follows the screenshot), frame top, headline band, corner radius, bezel,
+ *  the screenshots' pixel ratio (to size the Dynamic Island in points), and whether the device has one. */
+const DEVICES = {
+  iphone: { out: 'iphone-6.9', W: 1320, H: 2868, sw: 960, top: 610, band: 560, radius: 132, bezel: 30, dpr: 3, island: true },
+  ipad: { out: 'ipad-13', W: 2064, H: 2752, sw: 1460, top: 540, band: 500, radius: 44, bezel: 46, dpr: 2, island: false },
+};
 
 const b64 = (file, type) => `data:${type};base64,${readFileSync(file).toString('base64')}`;
 const backdrop = b64(`${dir}backdrop.webp`, 'image/webp');
@@ -30,9 +35,9 @@ const fonts = `
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1E00-1EFF, U+2020, U+20A0-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }`;
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
 
-function page(l, shot, shotW, shotH, [a, b]) {
-  const { W, H, sw, top, band, radius, bezel } = IPHONE;
-  const sh = Math.round(sw * shotH / shotW), k = sw / (shotW / 3); // CSS points → px (screenshots are @3x)
+function page(d, l, shot, shotW, shotH, [a, b]) {
+  const { W, H, sw, top, band, radius, bezel } = d;
+  const sh = Math.round(sw * shotH / shotW), k = sw / (shotW / d.dpr); // points → px in the frame
   const rim = 6, fw = sw + 2 * (bezel + rim), fh = sh + 2 * (bezel + rim);
   const font = CJK[l] ? `${CJK[l]}, sans-serif` : 'Figtree, sans-serif';
   return `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><style>${fonts}
@@ -52,24 +57,26 @@ body { width: ${W}px; height: ${H}px; overflow: hidden; position: relative; back
 .btn { position: absolute; width: 9px; border-radius: 4px; background: linear-gradient(90deg, #5d626e, #c8ccd5 50%, #5d626e); }
 </style></head><body><div class="shade"></div><div class="foot"></div>
 <div class="head"><div class="l1">${esc(a)}</div><div class="l2">${esc(b)}</div></div>
-<div class="dev"><div class="btn" style="right:-7px;top:${Math.round(fh * .26)}px;height:${Math.round(fh * .11)}px"></div>
+<div class="dev">${d.island ? `<div class="btn" style="right:-7px;top:${Math.round(fh * .26)}px;height:${Math.round(fh * .11)}px"></div>
 <div class="btn" style="left:-7px;top:${Math.round(fh * .17)}px;height:${Math.round(fh * .035)}px"></div>
-<div class="btn" style="left:-7px;top:${Math.round(fh * .23)}px;height:${Math.round(fh * .07)}px"></div><div class="btn" style="left:-7px;top:${Math.round(fh * .32)}px;height:${Math.round(fh * .07)}px"></div>
-<div class="bezel"><img src="${shot}" alt=""><div class="island"></div></div></div></body></html>`;
+<div class="btn" style="left:-7px;top:${Math.round(fh * .23)}px;height:${Math.round(fh * .07)}px"></div><div class="btn" style="left:-7px;top:${Math.round(fh * .32)}px;height:${Math.round(fh * .07)}px"></div>`
+    : `<div class="btn" style="right:-7px;top:${Math.round(fh * .06)}px;height:${Math.round(fh * .05)}px"></div><div class="btn" style="right:-7px;top:${Math.round(fh * .12)}px;height:${Math.round(fh * .05)}px"></div>`}
+<div class="bezel"><img src="${shot}" alt="">${d.island ? '<div class="island"></div>' : ''}</div></div></body></html>`;
 }
 
 const browser = await chromium.launch();
-for (const l of Object.keys(TEXT).filter(k => !k.startsWith('_') && (!ONLY.length || ONLY.includes(k)))) {
-  const src = `${dir}out/app-store-screens/${l}/iphone`;
+for (const l of Object.keys(TEXT).filter(k => !k.startsWith('_') && (!ONLY.length || ONLY.includes(k)))) for (const [kind, D] of Object.entries(DEVICES)) {
+  const src = `${dir}out/app-store-screens/${l}/${kind}`;
   if (!existsSync(src)) continue;
-  const out = `${dir}out/app-store/${l}/${IPHONE.out}`;
+  const out = `${dir}out/app-store/${l}/${D.out}`;
   mkdirSync(out, { recursive: true });
-  const tab = await browser.newPage({ viewport: { width: IPHONE.W, height: IPHONE.H }, deviceScaleFactor: 1 });
+  const tab = await browser.newPage({ viewport: { width: D.W, height: D.H }, deviceScaleFactor: 1 });
   for (const f of readdirSync(src).filter(f => /^\d+-\w+\.png$/.test(f)).sort()) {
     const name = f.replace(/^\d+-|\.png$/g, ''), lines = TEXT[l][name];
     if (!lines) { console.warn(`${l}/${f}: no headline "${name}" in store-text.json`); continue; }
     const meta = await sharp(`${src}/${f}`).metadata();
-    await tab.setContent(page(l, b64(`${src}/${f}`, 'image/png'), meta.width, meta.height, lines), { waitUntil: 'load' });
+    if (meta.width > meta.height) { console.warn(`${l}/${kind}/${f}: landscape screenshot skipped (use portrait)`); continue; }
+    await tab.setContent(page(D, l, b64(`${src}/${f}`, 'image/png'), meta.width, meta.height, lines), { waitUntil: 'load' });
     // Both lines the same size, as large as fits the band's width.
     await tab.evaluate(async ({ band }) => {
       await document.fonts.ready;
@@ -78,10 +85,10 @@ for (const l of Object.keys(TEXT).filter(k => !k.startsWith('_') && (!ONLY.lengt
       const fit = () => lines.every(d => d.getBoundingClientRect().width <= head.clientWidth) && lines.reduce((h, d) => h + d.getBoundingClientRect().height, 0) <= band * 0.62;
       lines.forEach(d => { d.style.fontSize = size + 'px'; });
       while (!fit() && size > 40) { size -= 2; lines.forEach(d => { d.style.fontSize = size + 'px'; }); }
-    }, { band: IPHONE.band });
+    }, { band: D.band });
     const png = await tab.screenshot({ type: 'png' });
     await sharp(png).flatten({ background: '#05060a' }).jpeg({ quality: 92 }).toFile(`${out}/${f.replace('.png', '.jpg')}`);
-    console.log(`${l}/${IPHONE.out}/${f.replace('.png', '.jpg')}`);
+    console.log(`${l}/${D.out}/${f.replace('.png', '.jpg')}`);
   }
   await tab.close();
 }

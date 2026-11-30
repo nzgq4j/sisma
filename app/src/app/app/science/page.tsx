@@ -43,7 +43,9 @@ export default function SciencePage() {
         <span className={styles.topicText}>
           <span className={styles.meta}>{m.ribbon.plus}</span>
           <span className={styles.topicTitle}>{m.ribbon.title}</span>
-          <span className={styles.blurb}>{m.ribbon.card_sub}</span>
+          {/* card_sub is the share card's template: filled with the Ribbon's defaults (FireRibbon: 30 days, M2.5+). */}
+          <span className={styles.blurb}>{m.ribbon.card_sub.replace('{period}', m.ribbon.period_month)
+            .replace('{min}', `M${new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(2.5)}+`)}</span>
         </span>
       </Link>
       <div className={styles.libraryHead}>

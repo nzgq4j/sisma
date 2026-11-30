@@ -1,5 +1,5 @@
 {
-  "_comment": "Play Store headlines: [white line, violet line] per screen (capture-screens.mjs order). tagline: the feature graphic, the app's own tagline (messages app_tag), uppercased and split in two.",
+  "_comment": "Play Store headlines: [white line, violet line] per screen (capture-screens.mjs order). tagline: the feature graphic, the app's own tagline (messages app_tag), uppercased and split in two. ribbon: the Pacific Fire Ribbon (Science); sounds: an earthquake with the Listen card.",
   "en": {
     "feed": [
       "EARTHQUAKES",
@@ -36,6 +36,14 @@
     "alerts": [
       "ALERTS THAT",
       "MATTER"
+    ],
+    "ribbon": [
+      "FOLLOW THE",
+      "RING OF FIRE"
+    ],
+    "sounds": [
+      "HEAR THE",
+      "EARTH MOVE"
     ]
   },
   "es": {
@@ -74,6 +82,14 @@
     "alerts": [
       "ALERTAS",
       "QUE IMPORTAN"
+    ],
+    "ribbon": [
+      "SIGUE EL",
+      "CINTURÓN DE FUEGO"
+    ],
+    "sounds": [
+      "ESCUCHA",
+      "LA TIERRA"
     ]
   },
   "ja": {
@@ -112,6 +128,14 @@
     "alerts": [
       "大切な場所の",
       "地震アラート"
+    ],
+    "ribbon": [
+      "環太平洋火山帯を",
+      "ライブで"
+    ],
+    "sounds": [
+      "地震の揺れを",
+      "音で聴く"
     ]
   },
   "id": {
@@ -150,6 +174,14 @@
     "alerts": [
       "PERINGATAN",
       "YANG PENTING"
+    ],
+    "ribbon": [
+      "IKUTI",
+      "CINCIN API"
+    ],
+    "sounds": [
+      "DENGARKAN",
+      "BUMI BERGERAK"
     ]
   },
   "tr": {
@@ -188,6 +220,14 @@
     "alerts": [
       "ÖNEMLİ OLAN",
       "UYARILAR"
+    ],
+    "ribbon": [
+      "ATEŞ ÇEMBERİNİ",
+      "İZLE"
+    ],
+    "sounds": [
+      "YERİN SESİNİ",
+      "DİNLE"
     ]
   },
   "it": {
@@ -226,6 +266,14 @@
     "alerts": [
       "AVVISI",
       "CHE CONTANO"
+    ],
+    "ribbon": [
+      "SEGUI L'ANELLO",
+      "DI FUOCO"
+    ],
+    "sounds": [
+      "ASCOLTA",
+      "LA TERRA"
     ]
   },
   "pt": {
@@ -264,6 +312,14 @@
     "alerts": [
       "ALERTAS",
       "QUE IMPORTAM"
+    ],
+    "ribbon": [
+      "ACOMPANHE O",
+      "CÍRCULO DE FOGO"
+    ],
+    "sounds": [
+      "OUÇA A",
+      "TERRA TREMER"
     ]
   },
   "zh": {
@@ -302,6 +358,14 @@
     "alerts": [
       "重要地点",
       "地震提醒"
+    ],
+    "ribbon": [
+      "追踪",
+      "环太平洋火山带"
+    ],
+    "sounds": [
+      "聆听",
+      "大地震动"
     ]
   },
   "fr": {
@@ -340,6 +404,14 @@
     "alerts": [
       "DES ALERTES",
       "UTILES"
+    ],
+    "ribbon": [
+      "SUIVEZ LA",
+      "CEINTURE DE FEU"
+    ],
+    "sounds": [
+      "ÉCOUTEZ",
+      "LA TERRE"
     ]
   },
   "de": {
@@ -378,6 +450,14 @@
     "alerts": [
       "ALARME,",
       "DIE ZÄHLEN"
+    ],
+    "ribbon": [
+      "DEN FEUERRING",
+      "LIVE VERFOLGEN"
+    ],
+    "sounds": [
+      "DIE ERDE",
+      "HÖREN"
     ]
   }
 }

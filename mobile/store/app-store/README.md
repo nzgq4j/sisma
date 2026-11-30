@@ -103,11 +103,18 @@ On the Mac, in Xcode: choose the Simulator as the run destination, Run, then in 
    6. Globe depth view 7. Science 8. Me → Alerts (signed in with sisma+) or the sisma+ sheet.
 4. Repeat on the iPad Pro 13-inch Simulator.
 
-Upload them as they are, or frame them with the store headlines (`../store-text.json`): put the iPhone screenshots in
-`mobile/store/out/app-store-screens/<locale>/iphone/` as `<n>-<name>.png` (name = feed, detail, map, region, globe,
-depth, science or alerts) and run `NODE_PATH=$(npm root -g) node mobile/store/compose-app-store.mjs [locale]`; the
-framed 1320 × 2868 JPEGs land in `mobile/store/out/app-store/<locale>/iphone-6.9/`. The first English set (Feed, Map,
-Globe, Science, Me) was framed from screenshots taken on 30 Nov 2026.
+Two more screens worth including (headlines `ribbon` and `sounds`):
+
+- **Pacific Fire Ribbon** (sisma+): Science → Pacific Fire Ribbon, signed in with a sisma+ account.
+- **Earthquake sounds**: Me → turn on Earthquake sounds, open a recent strong earthquake, tap **Listen** and pause
+  partway so the waveform shows.
+
+Upload them as they are, or frame them with the store headlines (`../store-text.json`): put the screenshots, in
+portrait, in `mobile/store/out/app-store-screens/<locale>/iphone/` and `…/<locale>/ipad/` as `<n>-<name>.png`
+(name = feed, detail, map, region, globe, depth, science, alerts, ribbon or sounds; `<n>` sets the order) and run
+`NODE_PATH=$(npm root -g) node mobile/store/compose-app-store.mjs [locale]`. The framed JPEGs land in
+`mobile/store/out/app-store/<locale>/iphone-6.9/` (1320 × 2868) and `…/ipad-13/` (2064 × 2752). The first English
+iPhone set (Feed, Map, Globe, Science, Me) was framed from screenshots taken on 30 Nov 2026.
 
 ## 6. Before submitting — still to do
 
