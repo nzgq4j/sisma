@@ -40,6 +40,7 @@ import styles from './ribbon.module.css';
 const Ribbon3D = dynamic(() => import('./Ribbon3D'), { ssr: false });
 /** The linked map (world outlines and d3-geo), loaded with the data. */
 const RibbonMap = dynamic(() => import('./RibbonMap'), { ssr: false });
+const VolcanoTerrain = dynamic(() => import('./VolcanoTerrain'), { ssr: false });
 const SPANS = [800, 1600, 3200];
 
 /** The time, to the minute, for ages and fading (re-renders once a minute). */
@@ -590,6 +591,8 @@ function Detail({ q, onClose, when }: { q: RibbonQuake; onClose: () => void; whe
 
 function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }) {
   const { m, nf, locale } = useT();
+  const [terrain, setTerrain] = useState(false);
+  const closeTerrain = useCallback(() => setTerrain(false), []);
   const k = m.ribbon;
   const dist = useDistance();
   const f2 = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
@@ -626,6 +629,10 @@ function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }
           {v.report.sources && <p className={styles.reportSrc}>{k.v_sources.replace('{s}', v.report.sources)}</p>}
         </div>
       ) : <p className={styles.reportNote}>{v.status === 'unknown' ? k.v_unknown_note : k.v_no_report}</p>}
+      {v.elevation !== null && v.elevation < 0
+        ? <p className={styles.reportNote}>{k.vt_under}</p>
+        : <button type="button" className={styles.vtBtn} onClick={() => setTerrain(true)}><span className="ms" aria-hidden="true">landscape</span>{k.vt_open}</button>}
+      {terrain && <VolcanoTerrain n={v.n} name={v.name} onClose={closeTerrain} />}
       <dl>
         {rows.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
       </dl>
