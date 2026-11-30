@@ -27,6 +27,21 @@ function capacitor(): CapPlugins | null {
 
 export const OAUTH_RETURN_PATH = '/app/me';
 
+/** True in the Android app (any native build): sign-in there is Google only (components/Account.tsx). */
+export const isNativeApp = () => typeof window !== 'undefined' && capacitor() !== null;
+
+/**
+ * Sends a Google sign-in error from the app (the plugin's code and message only: no account details) to the server
+ * log, so failures on phones can be diagnosed (POST /api/auth/client-error).
+ */
+export function reportOAuthError(e: unknown) {
+  const err = e as { code?: unknown; message?: unknown };
+  const body = JSON.stringify({ code: String(err?.code ?? ''), message: String(err?.message ?? e ?? ''), native: isNativeApp() });
+  void fetch('/api/auth/client-error', { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(() => {});
+}
+/** A short code to show with the error ("10", "NO_CREDENTIAL"…), or ''. */
+export const errorCode = (e: unknown) => String((e as { code?: unknown })?.code ?? '').slice(0, 40);
+
 /** The Google OAuth client of type "Web application" (project io-sisma-app). Not secret. */
 export const GOOGLE_WEB_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID
   || '512767380789-psjt0a0ek4i4jp2btqkjqlas6vb3pgq8.apps.googleusercontent.com';
