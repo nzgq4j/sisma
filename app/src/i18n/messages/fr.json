@@ -363,7 +363,12 @@
     "help": "Aide et assistance",
     "my_location_alerts": "Aussi utilisée pour vos alertes, arrondie à environ 1 km",
     "err_pwned": "Ce mot de passe est apparu dans une fuite de données sur un autre site : il n’est donc pas sûr. Choisissez-en un autre ou utilisez Continuer avec Google.",
-    "check_spam": "Rien après une minute ? Regardez dans vos courriers indésirables (spam) et marquez l’e-mail comme légitime pour recevoir les suivants."
+    "check_spam": "Rien après une minute ? Regardez dans vos courriers indésirables (spam) et marquez l’e-mail comme légitime pour recevoir les suivants.",
+    "new_h": "Nouveau compte sisma",
+    "new_p": "Il n’existe pas encore de compte sisma pour {email}. Créer un compte avec ce compte Google, ou vous connecter avec un autre ?",
+    "new_keep": "Créer un compte",
+    "new_other": "Utiliser un autre compte",
+    "new_err": "Impossible de supprimer le nouveau compte. Veuillez réessayer."
   },
   "onboard": {
     "skip": "Passer",

@@ -134,6 +134,10 @@ convenient. Skip this step if you don't want it.
      error is still logged and sign-in continues automatically with Google's page in the phone's browser (Custom Tab).
      After one failure the phone remembers it and later sign-ins open the browser directly. On return, the app sets
      the session from the link itself (`finishOAuthReturn`), as the app is usually already on `/app/me`.
+   - Choosing a Google account that has no sisma account creates one (Supabase does this on first Google sign-in). The
+     app and website then ask "New sisma account: Create account / Use a different account" (`lib/new-account.ts`);
+     the second removes the just-created account (`POST /api/account/discard-new`, refused for any account that is not
+     brand new, Google-only and without a subscription) and reopens sign-in.
      The return link comes back to the app only if `/.well-known/assetlinks.json` lists the SHA-256 of the key that
      signed the installed app (`ANDROID_CERT_SHA256`; for a Play install, the Play app-signing key); otherwise the
      browser is signed in instead of the app.

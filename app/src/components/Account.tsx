@@ -8,6 +8,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { User } from '@supabase/supabase-js';
 import { enabledProviders, supabaseBrowser } from '@/lib/supabase-browser';
 import { errorCode, isNativeApp, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
+import { justCreatedByGoogle, markKept, wasKept } from '@/lib/new-account';
 import { clearPendingUpgrade, peekPendingUpgrade } from '@/lib/pending-upgrade';
 import { effectivePlan, type Billing, type Plan } from '@/lib/entitlements';
 import { useT } from '@/i18n/I18nProvider';
@@ -79,6 +80,13 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => { alive = false; sub.subscription.unsubscribe(); };
   }, [sb]);
 
+  // Google sign-in that just created an account: ask whether to keep it (lib/new-account.ts).
+  const [newAcct, setNewAcct] = useState<User | null>(null);
+  useEffect(() => {
+    const ask = !!user && justCreatedByGoogle(user, Date.now()) && !wasKept(user.id);
+    void Promise.resolve().then(() => setNewAcct(ask ? user : null));
+  }, [user]);
+
   // Android app: finish a Google sign-in that returned from the phone's browser.
   useEffect(() => listenForOAuthReturn(sb), [sb]);
 
@@ -128,6 +136,11 @@ export function AccountProvider({ children }: { children: ReactNode }) {
       {children}
       <SignInSheet open={signIn} onClose={() => setSignIn(false)} onCancel={() => { cancelRef.current?.(); cancelRef.current = null; }} />
       {pwOpen && <PasswordSheet onClose={() => setPwOpen(false)} />}
+      {newAcct && (
+        <NewAccountSheet user={newAcct} onClose={() => setNewAcct(null)}
+          onKeep={() => { markKept(newAcct.id); setNewAcct(null); }}
+          onDiscarded={() => { setNewAcct(null); clearPendingUpgrade(); setSignIn(true); }} />
+      )}
     </Ctx.Provider>
   );
 }
@@ -268,6 +281,36 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
               </>}
             </form>
           )}
+      </div>
+    </Sheet>
+  );
+}
+
+/** Asked right after Google sign-in created an account: keep it, or remove it and sign in with another account.
+ *  Closing it keeps the account for now; it is asked again on the next load while the account is still new. */
+function NewAccountSheet({ user, onClose, onKeep, onDiscarded }: { user: User; onClose: () => void; onKeep: () => void; onDiscarded: () => void }) {
+  const { m } = useT();
+  const a = m.acct as unknown as Record<string, string>;
+  const sb = supabaseBrowser();
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const other = async () => {
+    if (!sb) return;
+    setBusy(true); setErr(null);
+    const token = (await sb.auth.getSession()).data.session?.access_token;
+    const r = token ? await fetch('/api/account/discard-new', { method: 'POST', headers: { authorization: `Bearer ${token}` } }).catch(() => null) : null;
+    if (!r?.ok) { setBusy(false); setErr(a.new_err); return; }
+    await sb.auth.signOut({ scope: 'local' }); // the account is gone; just forget the session here
+    onDiscarded();
+  };
+  return (
+    <Sheet open onClose={onClose} title={a.new_h}>
+      <div className={styles.signIn}>
+        <span className={`ms ${styles.bigIcon}`} aria-hidden="true">person_add</span>
+        <p className={styles.p}>{a.new_p.replace('{email}', user.email ?? '')}</p>
+        {err && <p className={styles.err} role="alert">{err}</p>}
+        <button type="button" className={styles.primary} onClick={onKeep} disabled={busy}>{a.new_keep}</button>
+        <button type="button" className={styles.secondary} onClick={other} disabled={busy}>{a.new_other}</button>
       </div>
     </Sheet>
   );
