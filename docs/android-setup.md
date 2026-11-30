@@ -130,6 +130,12 @@ convenient. Skip this step if you don't want it.
      code and message (no account details) to the server log: Vercel → Logs, search `google sign-in error`. Code 10
      ("Developer console is not set up correctly") means the installed app's signing key has no Android OAuth client:
      add one with the SHA-1 above (for an install from Google Play, the Play app-signing key).
+   - **The in-app picker is off by default** (`NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE`): on the Play Store build it failed
+     with "[16] Account reauth failed" (most likely the Android OAuth client's SHA-1 doesn't match the Play app-signing
+     key), so Android signs in with Google's page in the browser, which returns to the app. To use the picker: check
+     that an Android OAuth client in project io-sisma-app has package `io.sisma.app` and the SHA-1 of the **app signing
+     key** (Play Console → App integrity → App signing; the one whose SHA-256 is in `ANDROID_CERT_SHA256`), then set
+     `NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE` = `1` in Vercel and redeploy. No app release needed either way.
    - If the account picker fails for any reason other than a cancel (for example "[16] Account reauth failed"), the
      error is still logged and sign-in continues automatically with Google's page in the phone's browser (Custom Tab).
      After one failure the phone remembers it and later sign-ins open the browser directly. On return, the app sets

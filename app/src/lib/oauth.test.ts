@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { errorCode, finishOAuthReturn, startOAuth } from './oauth';
 
 describe('errorCode', () => {
@@ -11,6 +11,23 @@ describe('errorCode', () => {
 });
 
 describe('startOAuth in the Android app', () => {
+  it('uses Google\'s page in the browser by default, without the in-app picker', async () => {
+    let tries = 0;
+    const g = globalThis as Record<string, unknown>;
+    g.window = g; g.location = { origin: 'https://sisma.io' };
+    const opened: string[] = [];
+    g.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', Plugins: {
+      SocialLogin: { initialize: async () => {}, login: async () => { tries++; return { result: { idToken: 'x' } }; } },
+      Browser: { open: async (o: { url: string }) => { opened.push(o.url); }, close: async () => {} },
+    } };
+    const sb = { auth: { signInWithOAuth: async () => ({ data: { url: 'https://example.supabase.co/auth/v1/authorize?provider=google' }, error: null }) } } as unknown as Parameters<typeof startOAuth>[0];
+    expect(await startOAuth(sb, 'google')).toBe('redirected');
+    expect(tries).toBe(0);
+    expect(opened).toHaveLength(1);
+  });
+  describe('with the in-app picker switched on (NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE=1)', () => {
+  beforeEach(() => { process.env.NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE = '1'; });
+  afterEach(() => { delete process.env.NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE; });
   const setup = (login: () => Promise<unknown>) => {
     const opened: string[] = [];
     const g = globalThis as Record<string, unknown>;
@@ -41,6 +58,7 @@ describe('startOAuth in the Android app', () => {
     const { opened, sb } = setup(async () => { throw Object.assign(new Error('cancelled'), { code: 'USER_CANCELLED' }); });
     expect(await startOAuth(sb, 'google')).toBe('cancelled');
     expect(opened).toHaveLength(0);
+  });
   });
 });
 
