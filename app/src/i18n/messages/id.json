@@ -363,7 +363,12 @@
     "help": "Bantuan & dukungan",
     "my_location_alerts": "Juga dipakai untuk peringatan Anda, dibulatkan sekitar 1 km",
     "err_pwned": "Kata sandi ini pernah muncul dalam kebocoran data di situs lain, jadi tidak aman dipakai. Pilih yang lain, atau gunakan Lanjutkan dengan Google.",
-    "check_spam": "Belum masuk setelah satu menit? Periksa folder spam atau sampah, lalu tandai email sebagai bukan spam agar email berikutnya sampai."
+    "check_spam": "Belum masuk setelah satu menit? Periksa folder spam atau sampah, lalu tandai email sebagai bukan spam agar email berikutnya sampai.",
+    "new_h": "Akun sisma baru",
+    "new_p": "Belum ada akun sisma untuk {email}. Buat akun dengan akun Google ini, atau masuk dengan akun lain?",
+    "new_keep": "Buat akun",
+    "new_other": "Gunakan akun lain",
+    "new_err": "Tidak dapat menghapus akun baru. Silakan coba lagi."
   },
   "onboard": {
     "skip": "Lewati",

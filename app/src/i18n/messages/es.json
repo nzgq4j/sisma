@@ -363,7 +363,12 @@
     "help": "Ayuda y soporte",
     "my_location_alerts": "También se usa para tus alertas, redondeada a 1 km aprox.",
     "err_pwned": "Esta contraseña ha aparecido en una filtración de datos de otro sitio, así que no es segura. Elige otra o usa Continuar con Google.",
-    "check_spam": "¿No te llega en un minuto? Revisa la carpeta de spam o correo no deseado y marca el correo como «no es spam» para que el siguiente llegue bien."
+    "check_spam": "¿No te llega en un minuto? Revisa la carpeta de spam o correo no deseado y marca el correo como «no es spam» para que el siguiente llegue bien.",
+    "new_h": "Nueva cuenta de sisma",
+    "new_p": "Todavía no hay ninguna cuenta de sisma para {email}. ¿Quieres crear una con esta cuenta de Google o iniciar sesión con otra?",
+    "new_keep": "Crear cuenta",
+    "new_other": "Usar otra cuenta",
+    "new_err": "No se pudo eliminar la nueva cuenta. Inténtalo de nuevo."
   },
   "onboard": {
     "skip": "Omitir",

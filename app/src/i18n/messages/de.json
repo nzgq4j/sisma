@@ -363,7 +363,12 @@
     "help": "Hilfe & Support",
     "my_location_alerts": "Auch für deine Alarme genutzt, auf etwa 1 km gerundet",
     "err_pwned": "Dieses Passwort ist bei einem Datenleck auf einer anderen Website aufgetaucht und daher nicht sicher. Wähle ein anderes oder nutze Weiter mit Google.",
-    "check_spam": "Nach einer Minute noch nichts da? Sieh im Spam- oder Junk-Ordner nach und markiere die E-Mail als „kein Spam“, damit die nächste ankommt."
+    "check_spam": "Nach einer Minute noch nichts da? Sieh im Spam- oder Junk-Ordner nach und markiere die E-Mail als „kein Spam“, damit die nächste ankommt.",
+    "new_h": "Neues sisma-Konto",
+    "new_p": "Für {email} gibt es noch kein sisma-Konto. Mit diesem Google-Konto eines erstellen oder mit einem anderen anmelden?",
+    "new_keep": "Konto erstellen",
+    "new_other": "Anderes Konto verwenden",
+    "new_err": "Das neue Konto konnte nicht entfernt werden. Bitte versuch es noch einmal."
   },
   "onboard": {
     "skip": "Überspringen",

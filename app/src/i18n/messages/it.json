@@ -363,7 +363,12 @@
     "help": "Aiuto e supporto",
     "my_location_alerts": "Usata anche per i tuoi avvisi, arrotondata a circa 1 km",
     "err_pwned": "Questa password è comparsa in una violazione di dati su un altro sito, quindi non è sicura. Scegline un’altra oppure usa Continua con Google.",
-    "check_spam": "Non arriva entro un minuto? Controlla la cartella spam o posta indesiderata e segna l’email come non spam per ricevere le prossime."
+    "check_spam": "Non arriva entro un minuto? Controlla la cartella spam o posta indesiderata e segna l’email come non spam per ricevere le prossime.",
+    "new_h": "Nuovo account sisma",
+    "new_p": "Non esiste ancora un account sisma per {email}. Vuoi crearne uno con questo account Google o accedere con un altro?",
+    "new_keep": "Crea account",
+    "new_other": "Usa un altro account",
+    "new_err": "Impossibile rimuovere il nuovo account. Riprova."
   },
   "onboard": {
     "skip": "Salta",
