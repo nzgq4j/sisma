@@ -7,7 +7,7 @@ import { disablePush } from '@/lib/push-client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { enabledProviders, supabaseBrowser } from '@/lib/supabase-browser';
-import { listenForOAuthReturn, startOAuth } from '@/lib/oauth';
+import { errorCode, isNativeApp, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
 import { clearPendingUpgrade, peekPendingUpgrade } from '@/lib/pending-upgrade';
 import { effectivePlan, type Billing, type Plan } from '@/lib/entitlements';
 import { useT } from '@/i18n/I18nProvider';
@@ -147,7 +147,8 @@ const authError = (code: string | undefined, a: Record<string, string>, reasons?
           : code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' ? a.rate_limited
             : a.error;
 
-/** Sign in: Google (when enabled) or email + password; new users create an account (email + password); password reset. */
+/** Sign in: Google (when enabled) or email + password; new users create an account (email + password); password reset.
+ *  In the Android app: Google only. */
 function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () => void; onCancel: () => void }) {
   const { t, m, locale } = useT();
   const a = m.acct as unknown as Record<string, string>;
@@ -160,6 +161,7 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
   const [err, setErr] = useState<string | null>(null);
   const [providers, setProviders] = useState<string[]>([]);
   useEffect(() => { if (open) void enabledProviders().then(setProviders); }, [open]);
+  const googleOnly = isNativeApp() && providers.includes('google');
   // Closed from outside while waiting on an email (signed in from another tab): start afresh next time, as close() does.
   useEffect(() => { if (!open && (status === 'signup_sent' || status === 'reset_sent')) void Promise.resolve().then(() => { setStatus('idle'); setPassword(''); }); }, [open, status]);
   // Read on click (`location` doesn't exist while prerendering). A plan chosen before signing up travels in the
@@ -202,7 +204,11 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
       const r = await startOAuth(sb, 'google');
       if (r === 'cancelled') setStatus('idle');
       else if (r === 'signed_in') { setStatus('idle'); onClose(); }
-    } catch { setStatus('idle'); setErr(a.oauth_error); }
+    } catch (e) {
+      reportOAuthError(e);
+      const code = errorCode(e);
+      setStatus('idle'); setErr(code ? `${a.oauth_error} (${code})` : a.oauth_error);
+    }
   };
 
   const sentBody = status === 'signup_sent' ? a.signup_sent_p : a.reset_sent_p;
@@ -220,15 +226,18 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
             </>
           ) : (
             <form onSubmit={submit} className={styles.form}>
-              {/* Google first, also when creating an account (it creates one on first use); email and password below. */}
+              {/* Google first, also when creating an account (it creates one on first use); email and password below.
+                  In the Android app, Google only (when Google is switched on in Supabase; otherwise email and password). */}
               {providers.includes('google') && (
                 <>
                   <button type="button" className={styles.google} onClick={google} disabled={status === 'oauth'}>
                     <GoogleMark />{a.continue_google}
                   </button>
-                  <div className={styles.or} aria-hidden="true"><span>{a.or_email}</span></div>
+                  {googleOnly ? (err && <p className={styles.err} role="alert">{err}</p>)
+                    : <div className={styles.or} aria-hidden="true"><span>{a.or_email}</span></div>}
                 </>
               )}
+              {!googleOnly && <>
               <p className={styles.p}>{mode === 'password' ? a.password_p : a.signup_p}</p>
               <label className={styles.label} htmlFor="sisma-email">{a.email}</label>
               <input id="sisma-email" className={styles.input} type="email" inputMode="email" autoComplete="email" required
@@ -253,6 +262,7 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
                 </div>
               )}
               {mode === 'signup' && <button type="button" className={styles.linkBtn} onClick={() => reset('password')}>{a.have_account}</button>}
+              </>}
             </form>
           )}
       </div>

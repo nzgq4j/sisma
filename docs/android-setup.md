@@ -124,6 +124,12 @@ convenient. Skip this step if you don't want it.
    - Android app (1.1+): Google's own account picker inside the app (plugin `@capgo/capacitor-social-login`, Credential
      Manager); the ID token goes to Supabase (`signInWithIdToken`, with a nonce), so no browser and no app link are
      needed. Keep **Skip nonce checks** off in Supabase. Older app builds without the plugin still use the browser.
+   - In the Android app the sign-in sheet shows **only** Continue with Google (no email and password, no "Create an
+     account"); the website keeps both. If Google is switched off in Supabase, the app falls back to email and password.
+   - A failed Google sign-in in the app shows Google's error code after the message (for example "(10)") and sends the
+     code and message (no account details) to the server log: Vercel → Logs, search `google sign-in error`. Code 10
+     ("Developer console is not set up correctly") means the installed app's signing key has no Android OAuth client:
+     add one with the SHA-1 above (for an install from Google Play, the Play app-signing key).
 
 ## 5. Payments — Google Play, Stripe and Google Pay
 
