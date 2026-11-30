@@ -545,7 +545,9 @@
     "st_comp": "Geschenkt",
     "comp_line": "Kostenlos auf Lebenszeit, ohne Abo",
     "comp_hint": "sisma hat dir sisma+ geschenkt. Du brauchst kein Abo.",
-    "comp_cancel_hint": "sisma hat dir sisma+ geschenkt. Du kannst dieses Abo kündigen und behältst alles."
+    "comp_cancel_hint": "sisma hat dir sisma+ geschenkt. Du kannst dieses Abo kündigen und behältst alles.",
+    "app_store": "Abo verwalten",
+    "app_store_hint": "Dieses Abo wurde in der iPhone-App abgeschlossen und wird daher in deinem Apple Account verwaltet."
   },
   "ptr": {
     "pull": "Zum Aktualisieren ziehen",
@@ -645,7 +647,12 @@
     "slow_p": "Deine Zahlung ist eingegangen, aber dein Tarif ist noch nicht aktualisiert. Er sollte in wenigen Minuten erscheinen. Öffne sisma erneut, um nachzusehen.",
     "ok": "Weiter",
     "play_not_ready": "Abos in der App sind noch nicht verfügbar. Versuche es später erneut.",
-    "ios_soon": "Ein Abo in der iPhone-App ist noch nicht möglich."
+    "ios_fine": "Wird über deinen Apple Account abgerechnet. sisma+ verlängert sich jedes Jahr, sofern es nicht mindestens 24 Stunden vor Ende des aktuellen Zeitraums gekündigt wird. Verwalten oder kündigen in den Einstellungen deines Apple Accounts.",
+    "terms": "Nutzungsbedingungen",
+    "privacy": "Datenschutzerklärung",
+    "ios_unavailable": "In-App-Käufe sind auf diesem Gerät nicht verfügbar (prüfe die Bildschirmzeit-Beschränkungen).",
+    "restore_none_ios": "Für diesen Apple Account wurde kein App Store-Abo gefunden.",
+    "other_account_ios": "Dieses App Store-Abo gehört zu einem anderen sisma-Konto."
   },
   "admin": {
     "title": "Verwaltung",

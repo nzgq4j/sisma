@@ -545,7 +545,9 @@
     "st_comp": "Cortesia",
     "comp_line": "Grátis para sempre, sem assinatura",
     "comp_hint": "O sisma deu o sisma+ para sua conta de graça. Você não precisa de assinatura.",
-    "comp_cancel_hint": "O sisma deu o sisma+ para sua conta de graça, então você pode cancelar esta assinatura e manter tudo."
+    "comp_cancel_hint": "O sisma deu o sisma+ para sua conta de graça, então você pode cancelar esta assinatura e manter tudo.",
+    "app_store": "Gerenciar assinatura",
+    "app_store_hint": "Esta assinatura foi comprada no app para iPhone, então é gerenciada na sua Conta Apple."
   },
   "ptr": {
     "pull": "Puxe para atualizar",
@@ -645,7 +647,12 @@
     "slow_p": "Seu pagamento foi aprovado, mas seu plano ainda não foi atualizado. Ele deve aparecer em alguns minutos. Abra o sisma de novo para conferir.",
     "ok": "Continuar",
     "play_not_ready": "As assinaturas no app ainda não estão disponíveis. Tente de novo mais tarde.",
-    "ios_soon": "Ainda não é possível assinar pelo app para iPhone."
+    "ios_fine": "Cobrado na sua Conta Apple. O sisma+ é renovado todo ano, a menos que seja cancelado pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele nos ajustes da sua Conta Apple.",
+    "terms": "Termos de Uso",
+    "privacy": "Política de Privacidade",
+    "ios_unavailable": "As compras no app não estão disponíveis neste dispositivo (verifique as restrições do Tempo de Uso).",
+    "restore_none_ios": "Nenhuma assinatura da App Store foi encontrada para esta Conta Apple.",
+    "other_account_ios": "Esta assinatura da App Store pertence a outra conta do sisma."
   },
   "admin": {
     "title": "Administração",

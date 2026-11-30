@@ -545,7 +545,9 @@
     "st_comp": "赠送",
     "comp_line": "终身免费，无需订阅",
     "comp_hint": "sisma 已免费为你的账户开通 sisma+，无需订阅。",
-    "comp_cancel_hint": "sisma 已免费为你的账户开通 sisma+，你可以取消此订阅，所有功能仍然保留。"
+    "comp_cancel_hint": "sisma 已免费为你的账户开通 sisma+，你可以取消此订阅，所有功能仍然保留。",
+    "app_store": "管理订阅",
+    "app_store_hint": "此订阅是在 iPhone 应用中购买的，因此需在你的 Apple 账户中管理。"
   },
   "ptr": {
     "pull": "下拉刷新",
@@ -645,7 +647,12 @@
     "slow_p": "付款已完成，但你的方案尚未更新，应会在几分钟内显示。请重新打开 sisma 查看。",
     "ok": "继续",
     "play_not_ready": "应用内订阅暂不可用，请稍后再试。",
-    "ios_soon": "iPhone 应用暂不支持订阅。"
+    "ios_fine": "费用将计入你的 Apple 账户。除非在当前周期结束前至少 24 小时取消，否则 sisma+ 每年自动续订。可在 Apple 账户设置中管理或取消。",
+    "terms": "使用条款",
+    "privacy": "隐私政策",
+    "ios_unavailable": "此设备无法使用 App 内购买（请检查屏幕使用时间限制）。",
+    "restore_none_ios": "未找到此 Apple 账户的 App Store 订阅。",
+    "other_account_ios": "此 App Store 订阅属于另一个 sisma 账户。"
   },
   "admin": {
     "title": "管理",

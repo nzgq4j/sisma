@@ -13,12 +13,11 @@ Google Play billing and Google's Android account picker run only in the Android 
 | --- | --- | --- |
 | 1 | Xcode project, icon and launch screen, permissions text, entitlements, universal links file, website split by platform | Done (this step) |
 | 2 | Sign-in: native **Sign in with Apple**, email and password, and native **Google** | Code done; needs the setup below |
-| 3 | Purchases: sisma+ through **App Store in-app purchase** | To do |
+| 3 | Purchases: sisma+ through **App Store in-app purchase** | Code done; needs the setup below |
 | 4 | Earthquake and tsunami **push alerts** (APNs) | To do |
 | 5 | App Store listing, screenshots, privacy details, review | To do |
 
-Until steps 3–4, the iOS app shows "Subscribing in the iPhone app isn’t available
-yet" instead of a purchase button, and says alerts arrive in a later version. Everything else works as on the web.
+Until step 4, the iOS app says alerts arrive in a later version. Everything else works as on the web.
 
 ### Step 2 — sign-in
 
@@ -59,10 +58,40 @@ removed those capabilities in Xcode to run the Simulator, restore them before pu
 
 ### Step 3 — purchases
 
-Apple requires digital subscriptions sold in the app to use in-app purchase (Guideline 3.1.1). The purchase plugin
-already in the app (`@capgo/native-purchases`) supports StoreKit. Needs: a subscription group and a yearly product in App
-Store Connect, an App Store Server API key (server side, never in the app), a server route that verifies purchases
-(like `/api/play/verify`) and one for App Store Server Notifications (like `/api/play/rtdn`).
+Apple requires digital subscriptions sold in the app to use in-app purchase (Guideline 3.1.1); people pay through their
+Apple Account (which can use their Apple Pay cards). On the website, Stripe Checkout already offers Apple Pay in Safari
+(switched on in the Stripe account's payment methods); nothing to do there.
+
+How it works (same shape as Google Play):
+
+- `lib/app-store-client.ts` (in the app): StoreKit 2 through `@capgo/native-purchases`. The purchase carries the
+  account's id (the Supabase user id, a UUID) as `appAccountToken`; Apple returns a signed transaction (JWS).
+- `POST /api/app-store/verify`: checks the JWS (`lib/app-store.ts`, `verifyAppleJws`): ES256 signature, certificate
+  chain up to **Apple Root CA - G3** (pinned SHA-256 fingerprint), Apple's marker extensions, validity dates; then the
+  bundle ID, the product and the account, and records the plan (`billing_source = 'app_store'`,
+  `app_store_original_transaction_id`, unique). No Apple API key is needed for this.
+- `POST /api/app-store/notifications`: App Store Server Notifications V2 (renewals, expiry, auto-renew off, billing
+  retry and grace period, refunds), verified the same way.
+- The paywall (`lib/store-client.ts`) uses Google Play on Android and the App Store on iOS, with **Restore purchase**,
+  Apple's renewal terms and links to the Terms and Privacy pages. Me → Subscription opens Apple's subscription sheet.
+- Sandbox purchases (TestFlight, App Review) are accepted: Apple's reviewers buy with sandbox accounts.
+- A subscription that ends in one store doesn't switch off a running one from another (Stripe, Play, App Store).
+
+**Setup (after the Apple Developer membership is approved):**
+
+1. App Store Connect → **Business**: accept the Paid Apps agreement and add banking and tax details (in-app purchases
+   don't work until this is active).
+2. App Store Connect → your app → **Subscriptions**: create a subscription group (e.g. "sisma+"), then an
+   auto-renewable subscription with product ID **`sisma_yearly`**, duration 1 year, price US$6.99 (and other
+   countries), display name and description in your languages, and a review screenshot of the paywall.
+3. On that subscription → **Introductory Offers**: Free, 3 days, new subscribers (matches the 3-day trial elsewhere).
+4. App Store Connect → your app → **App Information → App Store Server Notifications**: Version 2, Production and
+   Sandbox URL `https://sisma.io/api/app-store/notifications`. Use "Request a Test Notification" to check: the Vercel log
+   shows the request and the route answers `received`.
+5. Test: App Store Connect → Users and Access → **Sandbox** → add a test account; on the iPhone, Settings → App Store →
+   Sandbox Account; buy in a development build. Sandbox renews a yearly subscription about every hour.
+6. App Review: submit the subscription with the first app version (it needs the review screenshot), and put the Terms
+   of Use (`https://sisma.io/terms`) in the app description or as the EULA.
 
 ### Step 4 — push
 

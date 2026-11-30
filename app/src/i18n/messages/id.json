@@ -545,7 +545,9 @@
     "st_comp": "Gratis dari sisma",
     "comp_line": "Gratis selamanya, tanpa langganan",
     "comp_hint": "sisma memberi akun Anda sisma+ secara gratis. Anda tidak perlu berlangganan.",
-    "comp_cancel_hint": "sisma memberi akun Anda sisma+ secara gratis, jadi Anda bisa membatalkan langganan ini dan tetap memiliki semuanya."
+    "comp_cancel_hint": "sisma memberi akun Anda sisma+ secara gratis, jadi Anda bisa membatalkan langganan ini dan tetap memiliki semuanya.",
+    "app_store": "Kelola langganan",
+    "app_store_hint": "Langganan ini dibeli di aplikasi iPhone, jadi dikelola di Akun Apple Anda."
   },
   "ptr": {
     "pull": "Tarik untuk memuat ulang",
@@ -645,7 +647,12 @@
     "slow_p": "Pembayaran Anda berhasil, tetapi paket Anda belum diperbarui. Seharusnya muncul dalam beberapa menit. Buka kembali sisma untuk memeriksa.",
     "ok": "Lanjutkan",
     "play_not_ready": "Langganan di aplikasi belum tersedia. Coba lagi nanti.",
-    "ios_soon": "Berlangganan di aplikasi iPhone belum tersedia."
+    "ios_fine": "Ditagihkan ke Akun Apple Anda. sisma+ diperpanjang setiap tahun kecuali dibatalkan setidaknya 24 jam sebelum periode saat ini berakhir. Kelola atau batalkan di pengaturan Akun Apple Anda.",
+    "terms": "Ketentuan Penggunaan",
+    "privacy": "Kebijakan Privasi",
+    "ios_unavailable": "Pembelian dalam aplikasi tidak tersedia di perangkat ini (periksa batasan Durasi Layar).",
+    "restore_none_ios": "Tidak ditemukan langganan App Store untuk Akun Apple ini.",
+    "other_account_ios": "Langganan App Store ini milik akun sisma lain."
   },
   "admin": {
     "title": "Administrasi",

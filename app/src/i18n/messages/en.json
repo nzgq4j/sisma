@@ -545,7 +545,9 @@
     "st_comp": "Complimentary",
     "comp_line": "Free for life, no subscription needed",
     "comp_hint": "sisma has given your account sisma+ for free. You don’t need a subscription.",
-    "comp_cancel_hint": "sisma has given your account sisma+ for free, so you can cancel this subscription and keep everything."
+    "comp_cancel_hint": "sisma has given your account sisma+ for free, so you can cancel this subscription and keep everything.",
+    "app_store": "Manage subscription",
+    "app_store_hint": "This subscription was bought in the iPhone app, so it is managed in your Apple Account."
   },
   "ptr": {
     "pull": "Pull to refresh",
@@ -645,7 +647,12 @@
     "slow_p": "Your payment went through, but your plan hasn’t updated yet. It should appear within a few minutes. Reopen sisma to check.",
     "ok": "Continue",
     "play_not_ready": "Subscriptions in the app aren’t available yet. Please try again later.",
-    "ios_soon": "Subscribing in the iPhone app isn’t available yet."
+    "ios_fine": "Billed to your Apple Account. sisma+ renews every year unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your Apple Account settings.",
+    "terms": "Terms of Use",
+    "privacy": "Privacy Policy",
+    "ios_unavailable": "In-app purchases aren’t available on this device (check Screen Time restrictions).",
+    "restore_none_ios": "No App Store subscription was found for this Apple Account.",
+    "other_account_ios": "This App Store subscription belongs to another sisma account."
   },
   "admin": {
     "title": "Administration",
