@@ -111,6 +111,13 @@ through Firebase:
   50 minutes), topic `io.sisma.app`. Each token goes to production APNs first; a development build's token (run from
   Xcode) is retried on the development service. Tokens APNs reports as gone are removed, as for Android.
 - Tapping an alert opens the event, as on Android. Me → Alerts → **Send a test alert** works the same way.
+- **Apple Watch**: iPhone forwards the alerts to a paired Apple Watch (no watch app needed) when the iPhone is locked
+  or asleep. The Watch's first view shows only the title, so iPhone and Watch get a title that always says where
+  (`glanceTitle`: "M6.4 earthquake · Near coast of Honshu" when the alert was sent for the magnitude alone).
+- **Time Sensitive**: M6+ earthquakes and all tsunami alerts are sent with `interruption-level: time-sensitive`, so they
+  come through Focus modes and notification summaries on iPhone and Watch; other alerts are `active`. This needs the
+  Time Sensitive Notifications capability (already in `App.entitlements`; no Apple approval needed). People can turn
+  it off per app in Settings → Notifications → sisma. Earthquake and tsunami alerts are grouped in separate threads.
 
 **Setup (after the Apple Developer membership is approved):**
 

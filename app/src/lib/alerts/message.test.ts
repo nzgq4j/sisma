@@ -17,6 +17,14 @@ describe('alertMessage', () => {
     expect(alertMessage(q, null, S, 'en', 'km').title).toBe('M5.0 earthquake');
     expect(alertMessage(q, null, S, 'en', 'km', 'Japan').title).toBe('M5.0 earthquake · Japan');
   });
+  it('gives iPhone and Apple Watch a title that says where, and marks M6+ urgent', () => {
+    const any = alertMessage(q, null, S, 'en', 'km');
+    expect(any.glanceTitle).toBe('M5.0 earthquake · Japan');
+    expect(any.urgent).toBe(false);
+    expect(alertMessage(q, { name: 'Home', distanceKm: 10 }, S, 'en', 'km').glanceTitle).toBeUndefined(); // already says where
+    expect(alertMessage(q, null, S, 'en', 'km', 'Japan').glanceTitle).toBeUndefined();
+    expect(alertMessage({ ...q, mag: 6.0 }, null, S, 'en', 'km').urgent).toBe(true);
+  });
   it('calls the account\'s own position "your location"', () => {
     expect(alertMessage(q, { name: DEVICE_PLACE, distanceKm: 40 }, S, 'en', 'km').title).toBe('M5.0 earthquake · 40 km from your location');
   });

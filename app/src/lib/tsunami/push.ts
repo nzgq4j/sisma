@@ -27,6 +27,7 @@ export function tsunamiMessage(m: TsunamiMessage, quakeId: string | null, place:
     body: fill(mag ? t.notif.tsunami_body : t.notif.tsunami_body_nomag, { mag, region: m.place, dist: formatDistance(place.km, units, locale), place: placeName(place.name, t.notif) }),
     url: quakeId ? `/app/map?focus=${encodeURIComponent(quakeId)}` : m.url,
     tag: `tsunami-${m.incident}`,
+    urgent: true, // official tsunami warnings, threats, watches and advisories only (pushable)
   };
 }
 

@@ -31,9 +31,15 @@ describe('providerToken', () => {
 
 describe('sendApns', () => {
   it('puts the alert under aps with the event link alongside', () => {
-    expect(apnsPayload({ title: 'M5.1 · Chile', body: '40 km from you', url: '/app/quake/x', tag: 'q:x' })).toEqual({
-      aps: { alert: { title: 'M5.1 · Chile', body: '40 km from you' }, sound: 'default', 'thread-id': 'alerts' }, url: '/app/quake/x',
+    expect(apnsPayload({ title: 'M5.1 · Chile', body: '40 km from you', url: '/app/quake/x', tag: 'quake-x' })).toEqual({
+      aps: { alert: { title: 'M5.1 · Chile', body: '40 km from you' }, sound: 'default', 'thread-id': 'alerts', 'interruption-level': 'active' }, url: '/app/quake/x',
     });
+  });
+  it('marks urgent alerts Time Sensitive, uses the glance title, and threads tsunamis apart', () => {
+    const p = apnsPayload({ title: 'M6.4 earthquake', glanceTitle: 'M6.4 earthquake · Near coast of Honshu', body: 'b', url: '/u', tag: 'quake-1', urgent: true });
+    expect(p.aps.alert.title).toBe('M6.4 earthquake · Near coast of Honshu');
+    expect(p.aps['interruption-level']).toBe('time-sensitive');
+    expect(apnsPayload({ title: 't', body: 'b', url: '/u', tag: 'tsunami-ptwc-1', urgent: true }).aps['thread-id']).toBe('tsunami');
   });
   it('sends nothing without settings, and drops a token that is not an APNs token', async () => {
     const msg = { title: 't', body: 'b', url: '/app', tag: 't' };

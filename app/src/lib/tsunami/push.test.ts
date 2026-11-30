@@ -11,7 +11,7 @@ describe('tsunami push', () => {
   it('writes the notification in the device language and links the earthquake', () => {
     expect(tsunamiMessage(m, 'usgs:us1', { name: 'Hagåtña', km: 42.4 }, en, 'en', 'km')).toEqual({
       title: 'Tsunami warning · PTWC', body: 'M7.8 · GUAM · 42 km from Hagåtña. Follow local authorities.',
-      url: '/app/map?focus=usgs%3Aus1', tag: 'tsunami-ptwc:1' });
+      url: '/app/map?focus=usgs%3Aus1', tag: 'tsunami-ptwc:1', urgent: true });
     const j = tsunamiMessage({ ...m, center: 'JMA', level: 'major_warning', mag: null }, null, { name: '東京', km: 300 }, ja, 'ja', 'km');
     expect(j.title).toBe('大津波警報 · JMA');
     expect(j.body).toBe('GUAM · 東京から300 km。地元当局の指示に従ってください。');
