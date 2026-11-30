@@ -13,7 +13,10 @@ service (`meta=1`), and the icon appears only when a recording is confirmed.
   then HHZ) near the epicentre that were operating at the time; dataselect returns their data as miniSEED.
 - **Which station:** the nearest one with data, one channel per station (BHZ before HHZ, blank or `00` location before
   others), up to four tried. The search radius grows with magnitude (1.5° below M4 up to 10° from M7,
-  `lib/seismo/fdsn.ts`).
+  `lib/seismo/fdsn.ts`). If none of those has data, up to four more stations are tried out to twice the radius (at
+  most 20°): where networks are sparse, or the nearest station is down, a farther recording is better than none.
+  Example: the M6.7 near Kamchatka on 28 November 2026 had one open station within 6° (IU.PET), which had sent
+  EarthScope no data since mid-November.
 - **Window:** from 30 s before the origin, long enough for surface waves to pass the station (about 3 km/s) plus a
   tail that grows with magnitude: 3 to 15 minutes. At least 80% of it must have data.
 - **Credit:** the network's name and code, "via EarthScope", and a link to the network's FDSN page, which gives its
@@ -32,8 +35,9 @@ service (`meta=1`), and the icon appears only when a recording is confirmed.
 
 `GET /api/quake/sound?lat=&lon=&time=<epoch ms>&mag=` returns `{ ok: true, station, network, origin, from, to,
 coverage, speedup, records, verified, sound }` or `{ ok: false, reason: 'none' | 'too_soon' }`. Recordings are cached
-for 30 days; "none" or "too soon" for an earthquake less than a day old is kept for 10 minutes, because stations can
-deliver data late. `meta=1` leaves out the samples and envelope (their counts instead), for checks.
+for 30 days. "None" and "too soon" are not kept in the data cache (stations can deliver data days late or come back
+after an outage), only by the CDN: 10 minutes for an earthquake less than a day old, 6 hours after that. The search
+stops trying further stations after 40 seconds. `meta=1` leaves out the samples and envelope (their counts instead), for checks.
 
 ## Verification
 
