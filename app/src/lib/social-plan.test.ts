@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canSetStatus, duePosts, expiredPosts, textProblem, windowMs } from './social-plan';
+import { canSetStatus, duePosts, expiredPosts, holds, textProblem, windowMs } from './social-plan';
 
 const H = 3_600_000;
 const now = Date.parse('2027-01-17T12:00:00Z');
@@ -46,5 +46,20 @@ describe('textProblem', () => {
     expect(textProblem('a'.repeat(301))).toBe('too_long');
     expect(textProblem('地'.repeat(300))).toBeNull();
     expect(textProblem('👨‍👩‍👧'.repeat(300))).toBeNull();
+  });
+});
+
+describe('holds', () => {
+  it('holds after an M7.5+ earthquake or a tsunami warning, threat or watch; not after advisories, information, forecasts or cancellations', () => {
+    expect(holds({ mag: '7.5', tsunami_key: null })).toBe(true);
+    expect(holds({ mag: 7.4, tsunami_key: null })).toBe(false);
+    expect(holds({ mag: '7.0', tsunami_key: null })).toBe(false);
+    expect(holds({ mag: '4.1', tsunami_key: 'ntwc:tp8wuz|information|a' })).toBe(false);
+    expect(holds({ mag: null, tsunami_key: 'jma:1|forecast|a' })).toBe(false);
+    expect(holds({ mag: null, tsunami_key: 'ptwc:1|threat|a' })).toBe(true);
+    expect(holds({ mag: null, tsunami_key: 'jma:1|advisory|a' })).toBe(false);
+    expect(holds({ mag: null, tsunami_key: 'ntwc:1|watch|a' })).toBe(true);
+    expect(holds({ mag: null, tsunami_key: 'jma:1|major_warning|a' })).toBe(true);
+    expect(holds({ mag: null, tsunami_key: 'jma:1|warning|c' })).toBe(false);
   });
 });
