@@ -120,7 +120,7 @@ each for one region and scheduled in that region's local time (`at` in UTC, `tz`
 - **Publishing** (`lib/social-plan.ts autoPlanPost`, run by the every-minute alert job, `social_plan_settings.enabled`,
   off by default): one approved post per run once its time has come, never within 10 minutes of any other post by the
   account. Remembrance posts may go out up to 3 hours late, others up to 24 hours; after that they are marked `missed`.
-  For 24 hours after the account posts an M7+ earthquake or a tsunami message, nothing is published. Posts carry
+  For 24 hours after the account posts an M7+ earthquake or a tsunami alert (warning, threat, watch or advisory; not an information statement, a JMA forecast or a cancellation), nothing is published. Posts carry
   Bluesky's `langs` tag for their language, link facets and hashtag facets, and posts linking an In Depth article carry
   its share card in that language (`image`, `alt`).
 - **Post now** publishes one post immediately (`POST /api/admin/social-plan { id }`); **Refresh engagement**

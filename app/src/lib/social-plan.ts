@@ -8,8 +8,9 @@
 //   date; others: 24 hours); after that it is marked missed and can be re-timed by hand;
 // - none within 10 minutes of another post by the account (earthquake, In Depth or Play Store posts), so posts never
 //   arrive in bursts;
-// - none for 24 hours after the account posted an M7+ earthquake or a tsunami message, so planned posts never appear
-//   in the middle of a disaster; posts held past their window become missed.
+// - none for 24 hours after the account posted an M7+ earthquake or a tsunami alert (warning, threat, watch or
+//   advisory; not information statements, forecasts or cancellations), so planned posts never appear in the middle of
+//   a disaster; posts held past their window become missed.
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { blueskySource, BLUESKY_MAX_GRAPHEMES, detectFacets, graphemes, LIBRARY_CARD_H, LIBRARY_CARD_W, publishPost, siteImage } from './bluesky';
 import { SITE } from './site';
@@ -64,11 +65,25 @@ async function lastAccountPost(db: SupabaseClient): Promise<number> {
   return Math.max(0, ...rs.flatMap(r => ((r.data ?? []) as Record<string, string>[]).map(row => Date.parse(row.created_at ?? row.posted_at))));
 }
 
-/** True while planned posts are on hold: the account posted an M7+ earthquake or a tsunami message in the last 24 hours. */
+/** Tsunami levels that hold planned posts: alerts people act on. Information statements, JMA forecasts ("slight
+ *  sea-level change") and "no tsunami risk" do not, nor do cancellations. */
+export const HOLD_TSUNAMI_LEVELS = ['major_warning', 'warning', 'threat', 'watch', 'advisory'];
+
+/** Whether one posted bulletin holds planned posts: an M7+ earthquake, or a tsunami alert in effect (key from
+ *  tsunamiKey in lib/bluesky.ts: incident|level|a for an alert, …|c for its cancellation). */
+export function holds(row: { mag: number | string | null; tsunami_key: string | null }): boolean {
+  if (row.tsunami_key) {
+    const [, level, state] = row.tsunami_key.split('|');
+    return state === 'a' && HOLD_TSUNAMI_LEVELS.includes(level);
+  }
+  return row.mag != null && Number(row.mag) >= HOLD_MAG;
+}
+
+/** True while planned posts are on hold: in the last 24 hours the account posted an M7+ earthquake or a tsunami alert. */
 export async function onHold(db: SupabaseClient, now: number): Promise<boolean> {
   const since = new Date(now - HOLD_MS).toISOString();
-  const { data } = await db.from('bluesky_posts').select('mag, tsunami_key').eq('status', 'posted').gte('created_at', since).or(`mag.gte.${HOLD_MAG},tsunami_key.not.is.null`).limit(1);
-  return !!data?.length;
+  const { data } = await db.from('bluesky_posts').select('mag, tsunami_key').eq('status', 'posted').gte('created_at', since).or(`mag.gte.${HOLD_MAG},tsunami_key.not.is.null`).limit(50);
+  return ((data ?? []) as { mag: number | null; tsunami_key: string | null }[]).some(holds);
 }
 
 export type PlanOutcome = { ok: true; url: string; image: boolean } | { ok: false; error: string };

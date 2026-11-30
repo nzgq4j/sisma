@@ -115,7 +115,7 @@ export function SocialCalendar() {
             </button>
           </div>
           {!data.configured && <p className={me.errLine} role="alert">No Bluesky account is signed in on the admin page.</p>}
-          {data.hold && <p className={cal.hold} role="status"><span className="ms" aria-hidden="true">pause_circle</span>On hold: sisma posted an M7+ earthquake or a tsunami message in the last 24 hours. Planned posts wait until 24 hours have passed.</p>}
+          {data.hold && <p className={cal.hold} role="status"><span className="ms" aria-hidden="true">pause_circle</span>On hold: sisma posted an M7+ earthquake or a tsunami alert (warning, threat, watch or advisory) in the last 24 hours. Planned posts wait until 24 hours have passed.</p>}
 
           <ul className={cal.stats}>
             <li><strong>{posts.length}</strong> planned</li>
