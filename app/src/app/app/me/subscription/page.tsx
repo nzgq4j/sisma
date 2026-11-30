@@ -11,6 +11,8 @@ import { useAccount } from '@/components/Account';
 import { useNow } from '@/components/FeltReport';
 import { PRICES } from '@/lib/entitlements';
 import { PLAY_MANAGE_URL } from '@/lib/play-config';
+import { APP_STORE_MANAGE_URL } from '@/lib/app-store-config';
+import { manageAppStore } from '@/lib/app-store-client';
 import styles from '../me.module.css';
 import sub from './subscription.module.css';
 
@@ -63,10 +65,11 @@ export default function SubscriptionPage() {
   // Which store the subscription is managed in (billing_source; older rows: a Stripe customer means Stripe).
   const stripe = profile.billing_source === 'stripe' || (!profile.billing_source && !!profile.stripe_customer_id);
   const play = profile.billing_source === 'play';
+  const apple = profile.billing_source === 'app_store';
 
   // sisma+ for life (set by an administrator): no subscription needed; a running one can be cancelled without losing it.
   const comp = !!profile.complimentary;
-  const running = ['trialing', 'active', 'past_due'].includes(status ?? '') && !profile.cancel_at_period_end && (stripe || play);
+  const running = ['trialing', 'active', 'past_due'].includes(status ?? '') && !profile.cancel_at_period_end && (stripe || play || apple);
   const statusText = comp ? s.st_comp : onTrial ? s.st_trial.replace('{n}', String(daysLeft))
     : status === 'past_due' ? s.st_past_due
     : profile.cancel_at_period_end ? s.st_canceling.replace('{date}', date(profile.current_period_end) ?? '—')
@@ -82,12 +85,12 @@ export default function SubscriptionPage() {
       <div className={styles.planPlus}>
         <div className={styles.planTop}><span>{t('current')}</span><span>{statusText}</span></div>
         <div className={styles.planH}>sisma+</div>
-        {comp ? <div className={styles.planSub}>{s.comp_line}</div> : (stripe || play) && <div className={styles.planSub}>{usd(PRICES.yearly.usd)} {t('per_year')}</div>}
+        {comp ? <div className={styles.planSub}>{s.comp_line}</div> : (stripe || play || apple) && <div className={styles.planSub}>{usd(PRICES.yearly.usd)} {t('per_year')}</div>}
       </div>
 
       <div className={styles.card}>
         <div className={styles.row}><span className="ms" aria-hidden="true">verified</span><span className={styles.grow}>{s.status}</span><span className={styles.meta}>{!comp && !onTrial && status !== 'past_due' && profile.cancel_at_period_end ? s.st_cancelled : statusText}</span></div>
-        {!comp && (stripe || play) && (
+        {!comp && (stripe || play || apple) && (
           <div className={styles.row}><span className="ms" aria-hidden="true">event_repeat</span><span className={styles.grow}>{s.plan}</span><span className={styles.meta}>{t('yearly')}</span></div>
         )}
         {!comp && dateValue && (
@@ -104,6 +107,15 @@ export default function SubscriptionPage() {
             <span className="ms" aria-hidden="true">credit_card</span>{s.billing}<span className="ms" aria-hidden="true">open_in_new</span>
           </button>
           <p className={styles.hint}>{s.billing_hint}</p>
+        </div>
+      ) : apple ? (
+        <div className={sub.action}>
+          {/* In the iOS app, Apple's own subscription sheet; elsewhere Apple's page (App Store or Settings on Apple devices). */}
+          <a className={sub.primary} href={APP_STORE_MANAGE_URL} target="_blank" rel="noopener noreferrer"
+            onClick={e => { e.preventDefault(); void manageAppStore().then(shown => { if (!shown) window.open(APP_STORE_MANAGE_URL, '_blank', 'noopener'); }); }}>
+            <span className="ms" aria-hidden="true">subscriptions</span>{s.app_store}<span className="ms" aria-hidden="true">open_in_new</span>
+          </a>
+          <p className={styles.hint}>{s.app_store_hint}</p>
         </div>
       ) : play ? (
         <div className={sub.action}>

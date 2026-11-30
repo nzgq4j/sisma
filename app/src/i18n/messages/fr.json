@@ -545,7 +545,9 @@
     "st_comp": "Offert",
     "comp_line": "Gratuit à vie, sans abonnement",
     "comp_hint": "sisma vous a offert sisma+. Vous n’avez pas besoin d’abonnement.",
-    "comp_cancel_hint": "sisma vous a offert sisma+ : vous pouvez résilier cet abonnement et tout garder."
+    "comp_cancel_hint": "sisma vous a offert sisma+ : vous pouvez résilier cet abonnement et tout garder.",
+    "app_store": "Gérer l’abonnement",
+    "app_store_hint": "Cet abonnement a été acheté dans l’app iPhone : il se gère dans votre compte Apple."
   },
   "ptr": {
     "pull": "Tirez pour actualiser",
@@ -645,7 +647,12 @@
     "slow_p": "Votre paiement a été accepté, mais votre formule n’est pas encore à jour. Elle devrait apparaître d’ici quelques minutes. Rouvrez sisma pour vérifier.",
     "ok": "Continuer",
     "play_not_ready": "Les abonnements dans l’app ne sont pas encore disponibles. Réessayez plus tard.",
-    "ios_soon": "L’abonnement n’est pas encore disponible dans l’app iPhone."
+    "ios_fine": "Facturé sur votre compte Apple. sisma+ se renouvelle chaque année sauf résiliation au moins 24 heures avant la fin de la période en cours. Gérez ou résiliez dans les réglages de votre compte Apple.",
+    "terms": "Conditions d’utilisation",
+    "privacy": "Politique de confidentialité",
+    "ios_unavailable": "Les achats intégrés ne sont pas disponibles sur cet appareil (vérifiez les restrictions de Temps d’écran).",
+    "restore_none_ios": "Aucun abonnement App Store n’a été trouvé pour ce compte Apple.",
+    "other_account_ios": "Cet abonnement App Store appartient à un autre compte sisma."
   },
   "admin": {
     "title": "Administration",

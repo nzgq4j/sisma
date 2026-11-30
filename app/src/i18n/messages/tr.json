@@ -545,7 +545,9 @@
     "st_comp": "Ücretsiz hediye",
     "comp_line": "Ömür boyu ücretsiz, abonelik gerekmez",
     "comp_hint": "sisma hesabına sisma+'yı ücretsiz verdi. Aboneliğe ihtiyacın yok.",
-    "comp_cancel_hint": "sisma hesabına sisma+'yı ücretsiz verdi; bu aboneliği iptal edip her şeyi koruyabilirsin."
+    "comp_cancel_hint": "sisma hesabına sisma+'yı ücretsiz verdi; bu aboneliği iptal edip her şeyi koruyabilirsin.",
+    "app_store": "Aboneliği yönet",
+    "app_store_hint": "Bu abonelik iPhone uygulamasında satın alındığı için Apple Hesabından yönetilir."
   },
   "ptr": {
     "pull": "Yenilemek için çekin",
@@ -645,7 +647,12 @@
     "slow_p": "Ödemeniz alındı ancak planınız henüz güncellenmedi. Birkaç dakika içinde görünmelidir. Kontrol etmek için sisma’yı yeniden açın.",
     "ok": "Devam",
     "play_not_ready": "Uygulama içi abonelikler henüz kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
-    "ios_soon": "iPhone uygulamasında abonelik henüz kullanılamıyor."
+    "ios_fine": "Apple Hesabına faturalandırılır. sisma+, mevcut dönemin bitiminden en az 24 saat önce iptal edilmedikçe her yıl yenilenir. Apple Hesabı ayarlarından yönetebilir veya iptal edebilirsin.",
+    "terms": "Kullanım Koşulları",
+    "privacy": "Gizlilik Politikası",
+    "ios_unavailable": "Bu cihazda uygulama içi satın alma kullanılamıyor (Ekran Süresi kısıtlamalarını kontrol et).",
+    "restore_none_ios": "Bu Apple Hesabı için App Store aboneliği bulunamadı.",
+    "other_account_ios": "Bu App Store aboneliği başka bir sisma hesabına ait."
   },
   "admin": {
     "title": "Yönetim",

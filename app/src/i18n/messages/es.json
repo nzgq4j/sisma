@@ -545,7 +545,9 @@
     "st_comp": "De cortesía",
     "comp_line": "Gratis para siempre, sin suscripción",
     "comp_hint": "sisma te ha dado sisma+ gratis. No necesitas una suscripción.",
-    "comp_cancel_hint": "sisma te ha dado sisma+ gratis, así que puedes cancelar esta suscripción y conservarlo todo."
+    "comp_cancel_hint": "sisma te ha dado sisma+ gratis, así que puedes cancelar esta suscripción y conservarlo todo.",
+    "app_store": "Gestionar suscripción",
+    "app_store_hint": "Esta suscripción se compró en la app para iPhone, así que se gestiona en tu cuenta de Apple."
   },
   "ptr": {
     "pull": "Desliza para actualizar",
@@ -645,7 +647,12 @@
     "slow_p": "Tu pago se ha completado, pero tu plan aún no se ha actualizado. Debería aparecer en unos minutos. Vuelve a abrir sisma para comprobarlo.",
     "ok": "Continuar",
     "play_not_ready": "Las suscripciones en la app aún no están disponibles. Inténtalo más tarde.",
-    "ios_soon": "Todavía no es posible suscribirse desde la app para iPhone."
+    "ios_fine": "Se cobra en tu cuenta de Apple. sisma+ se renueva cada año salvo que lo canceles al menos 24 horas antes del final del periodo actual. Gestiónalo o cancélalo en los ajustes de tu cuenta de Apple.",
+    "terms": "Condiciones de uso",
+    "privacy": "Política de privacidad",
+    "ios_unavailable": "Las compras dentro de la app no están disponibles en este dispositivo (revisa las restricciones de Tiempo de uso).",
+    "restore_none_ios": "No se encontró ninguna suscripción de App Store para esta cuenta de Apple.",
+    "other_account_ios": "Esta suscripción de App Store pertenece a otra cuenta de sisma."
   },
   "admin": {
     "title": "Administración",

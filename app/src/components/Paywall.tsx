@@ -3,8 +3,10 @@
 // - Starting needs an account: guests sign in first and the chosen plan carries on afterwards (lib/pending-upgrade.ts;
 //   also through the sign-up confirmation link, ?upgrade=<plan>, which the tab that opens the link continues).
 // - Website: Stripe Checkout (/api/stripe/checkout re-checks the session and the account's subscriptions; answers 501
-//   until Stripe is configured). Android app: Google Play Billing (lib/play-client.ts → /api/play/verify), with
-//   "Restore purchase"; an app version without the billing plugin asks for an update instead of selling on the web.
+//   until Stripe is configured). Android app: Google Play Billing (lib/play-client.ts → /api/play/verify); iOS app:
+//   App Store in-app purchase (lib/app-store-client.ts → /api/app-store/verify), both through lib/store-client.ts and
+//   with "Restore purchase"; an Android version without the billing plugin asks for an update instead of selling on
+//   the web. The iOS sheet carries Apple's required renewal terms and Terms / Privacy links.
 // - The free trial is offered to accounts that have never subscribed (lib/billing.ts); others see "Subscribe".
 // - Back from Stripe (/app/me?upgraded=1): the plan is written by the webhook, so we wait for it (ActivationSheet).
 import { useEffect, useRef, useState } from 'react';
@@ -12,8 +14,7 @@ import { useT } from '@/i18n/I18nProvider';
 import { PRICES, TRIAL_DAYS, type Billing } from '@/lib/entitlements';
 import { trialEligible } from '@/lib/billing';
 import { autoCheckoutUsed, clearPendingUpgrade, markAutoCheckout, setPendingUpgrade, takePendingUpgrade } from '@/lib/pending-upgrade';
-import { buyWithPlay, inApp, playBillingReady, playPrices, restorePlay, type PlayResult } from '@/lib/play-client';
-import { isIosApp } from '@/lib/native';
+import { appStore, buyInStore, restoreStore, storePrices, storeReady, type StoreResult } from '@/lib/store-client';
 import { useApp } from './AppState';
 import { useAccount } from './Account';
 import { Sheet } from './Sheet';
@@ -30,11 +31,10 @@ export function PaywallSheet() {
   const [billing, setBilling] = useState<Billing>('yearly');
   const [state, setState] = useState<State>('idle');
   const [done, setDone] = useState(false);
-  // Android app: null until checked; false when this app version or device cannot use Google Play billing.
-  const app = typeof window !== 'undefined' && inApp();
-  // iOS app: no purchase until App Store in-app purchases arrive (docs/ios-setup.md, step 3). Apple doesn't allow
-  // selling the subscription there any other way, so the button is replaced by a note.
-  const ios = typeof window !== 'undefined' && isIosApp();
+  // The app's store (Google Play or the App Store), or null on the website. `play`: null until checked; false when
+  // this app version or device cannot buy in the store.
+  const store = typeof window !== 'undefined' ? appStore() : null;
+  const app = !!store, ios = store === 'app_store';
   const [play, setPlay] = useState<boolean | null>(null);
   const [localPrices, setLocalPrices] = useState<Partial<Record<Billing, string>>>({});
   const close = () => { setSheet(null); setState('idle'); };
@@ -42,13 +42,14 @@ export function PaywallSheet() {
   const trial = !user || trialEligible(profile);
 
   useEffect(() => {
-    if (!app || sheet !== 'paywall' || play !== null) return;
-    void playBillingReady().then(async ok => { setPlay(ok); if (ok) setLocalPrices(await playPrices()); });
-  }, [app, sheet, play]);
+    if (!store || sheet !== 'paywall' || play !== null) return;
+    void storeReady(store).then(async ok => { setPlay(ok); if (ok) setLocalPrices(await storePrices(store)); });
+  }, [store, sheet, play]);
 
-  const afterPlay = async (r: PlayResult) => {
+  const afterPlay = async (r: StoreResult) => {
     if (r === 'ok') { await refreshProfile(); setState('idle'); setSheet(null); setDone(true); return; }
-    // Google's own notification (POST /api/play/rtdn) may have recorded the purchase already: check the account first.
+    // The store's own notification (/api/play/rtdn, /api/app-store/notifications) may have recorded the purchase
+    // already: check the account first.
     if (r === 'error' || r === 'unavailable') {
       const p = await refreshProfile();
       if (p && (p.complimentary || (p.plan === 'plus' && ['trialing', 'active', 'past_due'].includes(p.subscription_status ?? '')))) { setState('idle'); setSheet(null); setDone(true); return; }
@@ -61,7 +62,7 @@ export function PaywallSheet() {
     try {
       const token = await accessToken();
       if (!token || !user) return setState('error');
-      if (app) return afterPlay(await buyWithPlay(choice, user.id, token));
+      if (store) return afterPlay(await buyInStore(store, choice, user.id, token));
       const r = await fetch('/api/stripe/checkout', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify({ billing: choice }) });
       if (r.status === 501) return setState('soon');
       if (r.status === 409) { await refreshProfile(); return setState('already'); }
@@ -78,8 +79,8 @@ export function PaywallSheet() {
   const restore = async () => {
     setState('busy');
     const token = await accessToken();
-    if (!token || !user) return setState('error');
-    await afterPlay(await restorePlay(user.id, token));
+    if (!token || !user || !store) return setState('error');
+    await afterPlay(await restoreStore(store, user.id, token));
   };
 
   // The plan chosen before signing up arrives in the confirmation link (?upgrade=<plan>). The tab that opened the link
@@ -107,14 +108,14 @@ export function PaywallSheet() {
     const go = () => {
       const pending = linkPlan.current ?? takePendingUpgrade();
       linkPlan.current = null;
-      if (!pending || plan === 'plus' || autoCheckoutUsed(user.id) || profile.play_purchase_token) return;
+      if (!pending || plan === 'plus' || autoCheckoutUsed(user.id) || profile.play_purchase_token || profile.billing_source === 'app_store') return;
       markAutoCheckout(user.id);
       void Promise.resolve().then(async () => {
         setBilling(pending); setSheet('paywall');
-        if (app) {
+        if (store === 'play') {
           setState('busy');
           const token = await accessToken();
-          if (token && (await restorePlay(user.id, token)) === 'ok') return afterPlay('ok');
+          if (token && (await restoreStore(store, user.id, token)) === 'ok') return afterPlay('ok');
           setState('idle');
         }
         return checkout(pending);
@@ -130,7 +131,8 @@ export function PaywallSheet() {
   const blocked = app && play === false;
   const label = !user ? `${t('sign_in')} · ${t('trial', { n: TRIAL_DAYS })}` : trial ? t('trial', { n: TRIAL_DAYS }) : b.subscribe;
   const msg: Partial<Record<State, string>> = {
-    soon: m.acct.billing_soon, error: m.acct.error, unavailable: b.play_not_ready, already: b.already, restore_none: b.restore_none, other_account: b.other_account,
+    soon: m.acct.billing_soon, error: m.acct.error, unavailable: b.play_not_ready, already: b.already,
+    restore_none: ios ? b.restore_none_ios : b.restore_none, other_account: ios ? b.other_account_ios : b.other_account,
   };
 
   return (
@@ -155,15 +157,18 @@ export function PaywallSheet() {
               </button>
             ))}
           </div>
-          {ios ? <p className={styles.msg} role="status">{b.ios_soon}</p>
-            : blocked
-            ? <p className={styles.msg} role="status">{play === false && !hasPlugin() ? b.app_update : b.play_unavailable}</p>
+          {blocked
+            ? <p className={styles.msg} role="status">{ios ? b.ios_unavailable : play === false && !hasPlugin() ? b.app_update : b.play_unavailable}</p>
             : <button type="button" className={styles.cta} onClick={start} disabled={state === 'busy' || (app && play === null)}>{label}</button>}
           {msg[state] && <p className={styles.msg} role={state === 'error' ? 'alert' : 'status'}>{msg[state]}</p>}
           {app && play && user && (
             <button type="button" className={styles.link} onClick={() => void restore()} disabled={state === 'busy'}>{b.restore}</button>
           )}
-          {!ios && <p className={styles.fine}>{app ? b.play_fine : trial ? t('cancel_any') : b.cancel_any_paid}</p>}
+          {ios ? (
+            <p className={styles.fine}>
+              {b.ios_fine} <a href="/terms" target="_blank" rel="noopener noreferrer">{b.terms}</a> · <a href="/privacy" target="_blank" rel="noopener noreferrer">{b.privacy}</a>
+            </p>
+          ) : <p className={styles.fine}>{app ? b.play_fine : trial ? t('cancel_any') : b.cancel_any_paid}</p>}
         </div>
       </Sheet>
       <ActivationSheet done={done} onDone={() => setDone(false)} />

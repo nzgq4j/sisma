@@ -545,7 +545,9 @@
     "st_comp": "Omaggio",
     "comp_line": "Gratis per sempre, senza abbonamento",
     "comp_hint": "sisma ti ha regalato sisma+. Non ti serve un abbonamento.",
-    "comp_cancel_hint": "sisma ti ha regalato sisma+: puoi annullare questo abbonamento e mantenere tutto."
+    "comp_cancel_hint": "sisma ti ha regalato sisma+: puoi annullare questo abbonamento e mantenere tutto.",
+    "app_store": "Gestisci abbonamento",
+    "app_store_hint": "Questo abbonamento è stato acquistato nell’app per iPhone, quindi si gestisce nel tuo Account Apple."
   },
   "ptr": {
     "pull": "Trascina per aggiornare",
@@ -645,7 +647,12 @@
     "slow_p": "Il pagamento è andato a buon fine, ma il piano non è ancora aggiornato. Dovrebbe comparire entro pochi minuti. Riapri sisma per controllare.",
     "ok": "Continua",
     "play_not_ready": "Gli abbonamenti nell’app non sono ancora disponibili. Riprova più tardi.",
-    "ios_soon": "L’abbonamento nell’app per iPhone non è ancora disponibile."
+    "ios_fine": "Addebitato sul tuo Account Apple. sisma+ si rinnova ogni anno salvo disdetta almeno 24 ore prima della fine del periodo in corso. Gestisci o disdici nelle impostazioni del tuo Account Apple.",
+    "terms": "Condizioni d’uso",
+    "privacy": "Informativa sulla privacy",
+    "ios_unavailable": "Gli acquisti in-app non sono disponibili su questo dispositivo (controlla le limitazioni di Tempo di utilizzo).",
+    "restore_none_ios": "Nessun abbonamento App Store trovato per questo Account Apple.",
+    "other_account_ios": "Questo abbonamento App Store appartiene a un altro account sisma."
   },
   "admin": {
     "title": "Amministrazione",

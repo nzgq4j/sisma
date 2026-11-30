@@ -2,11 +2,13 @@ export type Plan = 'free' | 'plus';
 /** sisma+ is sold as one plan: yearly. */
 export type Billing = 'yearly';
 
-/** Free trial for new subscribers (the Google Play offer and the Stripe checkout use the same length). */
+/** Free trial for new subscribers (the Google Play and App Store offers and the Stripe checkout use the same length). */
 export const TRIAL_DAYS = 3;
 
-export const PRICES: Record<Billing, { usd: number; stripePriceEnv: string; playProductId: string }> = {
-  yearly: { usd: 6.99, stripePriceEnv: 'STRIPE_PRICE_YEARLY', playProductId: 'sisma_yearly' },
+/** playProductId: Google Play subscription; appStoreProductId: App Store auto-renewable subscription (App Store
+ *  Connect, docs/ios-setup.md step 3). */
+export const PRICES: Record<Billing, { usd: number; stripePriceEnv: string; playProductId: string; appStoreProductId: string }> = {
+  yearly: { usd: 6.99, stripePriceEnv: 'STRIPE_PRICE_YEARLY', playProductId: 'sisma_yearly', appStoreProductId: 'sisma_yearly' },
 };
 
 export const ENTITLEMENTS = {

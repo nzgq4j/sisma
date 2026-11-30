@@ -20,7 +20,7 @@ export interface Profile {
   display_name: string | null; locale: string; theme: 'system' | 'light' | 'dark'; plan: Plan;
   billing_interval: Billing | null; subscription_status: string | null; trial_ends_at: string | null; current_period_end: string | null;
   cancel_at_period_end: boolean; stripe_customer_id: string | null; stripe_subscription_id: string | null;
-  play_purchase_token: string | null; billing_source: 'stripe' | 'play' | null;
+  play_purchase_token: string | null; billing_source: 'stripe' | 'play' | 'app_store' | null;
   /** sisma+ for life, set by an administrator (billing never changes it). */
   complimentary?: boolean;
   /** Tsunami alerts switch in Me (missing before the migration: treated as on). */

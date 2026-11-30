@@ -154,9 +154,10 @@ export async function syncPlayPurchase(db: SupabaseClient, token: string, userId
   if (sub.acknowledgementState === 'ACKNOWLEDGEMENT_STATE_PENDING' && LIVE.includes(patch.subscription_status) && li?.productId) {
     await acknowledge(li.productId, token);
   }
-  // A Play subscription that has ended does not switch off a Stripe subscription that is still running.
-  const stripeRunning = profile.billing_source === 'stripe' && !!profile.stripe_subscription_id && LIVE.includes(profile.subscription_status ?? '');
-  if (patch.plan === 'free' && stripeRunning) {
+  // A Play subscription that has ended does not switch off a Stripe or App Store subscription that is still running.
+  const otherRunning = ((profile.billing_source === 'stripe' && !!profile.stripe_subscription_id) || profile.billing_source === 'app_store')
+    && LIVE.includes(profile.subscription_status ?? '');
+  if (patch.plan === 'free' && otherRunning) {
     await db.from('profiles').update({ play_purchase_token: token }).eq('id', profile.id);
     return { ok: true, userId: profile.id, plan: 'plus', status: profile.subscription_status ?? 'active' };
   }

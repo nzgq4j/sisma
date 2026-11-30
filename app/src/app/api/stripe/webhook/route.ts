@@ -22,9 +22,9 @@ export async function POST(req: NextRequest) {
     // effective_plan() decides access from the status; plan follows it so a cancelled subscription reads as free.
     const live = ['trialing', 'active', 'past_due'].includes(sub.status);
     const periodEnd = sub.items.data[0]?.current_period_end;
-    // A Stripe subscription that has ended does not switch off a Google Play subscription that is still running.
+    // A Stripe subscription that has ended does not switch off a Google Play or App Store subscription still running.
     const { data: cur } = await db.from('profiles').select('billing_source, subscription_status').eq('id', userId).maybeSingle();
-    if (!live && cur?.billing_source === 'play' && ['trialing', 'active', 'past_due'].includes(cur.subscription_status ?? '')) {
+    if (!live && (cur?.billing_source === 'play' || cur?.billing_source === 'app_store') && ['trialing', 'active', 'past_due'].includes(cur.subscription_status ?? '')) {
       await db.from('profiles').update({ stripe_customer_id: String(sub.customer), stripe_subscription_id: sub.id }).eq('id', userId);
       return NextResponse.json({ received: true });
     }
