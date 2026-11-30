@@ -3,8 +3,10 @@
 // Browsers: Web Push through /sw.js with the VAPID public key. The token is kept in localStorage so this device can be
 // tested, refreshed (language, units) and removed on sign-out; the server keeps the list per account.
 
-export type PushState = 'checking' | 'on' | 'off' | 'blocked' | 'unsupported' | 'ios' | 'app_update' | 'error';
+export type PushState = 'checking' | 'on' | 'off' | 'blocked' | 'unsupported' | 'ios' | 'ios_app' | 'app_update' | 'error';
 type Perm = 'granted' | 'denied' | 'prompt';
+
+import { isIosApp } from './native';
 
 const TOKEN_KEY = 'sisma.pushToken';
 const VAPID = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ?? '';
@@ -26,8 +28,9 @@ const cap = (): Cap | null => {
 export const storedToken = () => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } };
 const storeToken = (t: string | null) => { try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch { /* storage unavailable */ } };
 
-async function nativeReady(): Promise<NativePush | 'app_update' | null> {
+async function nativeReady(): Promise<NativePush | 'app_update' | 'ios_app' | null> {
   const c = cap(); if (!c) return null;
+  if (isIosApp()) return 'ios_app'; // APNs push for the iOS app comes in a later step (docs/ios-setup.md)
   const push = c.Plugins?.PushNotifications;
   const build = Number((await c.Plugins?.App?.getInfo().catch(() => null))?.build ?? 0);
   if (!push || !FCM_MIN_BUILD || build < FCM_MIN_BUILD) return 'app_update';
@@ -41,7 +44,7 @@ const webSupported = () => !!VAPID && 'serviceWorker' in navigator && 'PushManag
 /** What this device can do right now, without prompting. */
 export async function pushState(): Promise<PushState> {
   const native = await nativeReady();
-  if (native === 'app_update') return 'app_update';
+  if (native === 'app_update' || native === 'ios_app') return native;
   if (native) {
     const p = (await native.checkPermissions()).receive as Perm;
     return p === 'denied' ? 'blocked' : p === 'granted' && storedToken() ? 'on' : 'off';
@@ -82,7 +85,7 @@ async function save(accessToken: string, kind: 'fcm' | 'webpush', token: string,
 export async function enablePush(accessToken: string, locale: string, units: string): Promise<PushState> {
   try {
     const native = await nativeReady();
-    if (native === 'app_update') return 'app_update';
+    if (native === 'app_update' || native === 'ios_app') return native;
     if (native) {
       const p = (await native.requestPermissions()).receive as Perm;
       if (p !== 'granted') return 'blocked';

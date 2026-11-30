@@ -13,6 +13,7 @@
 //   the app (App Links: AndroidManifest intent filter + /.well-known/assetlinks.json) and we load it in the WebView,
 //   where supabase-js picks up the session. Until App Links are verified, the browser simply stays signed in on the web.
 import type { Provider, SupabaseClient } from '@supabase/supabase-js';
+import { isAndroidApp } from './native';
 
 interface CapPlugins {
   Browser?: { open: (o: { url: string; presentationStyle?: string }) => Promise<void>; close: () => Promise<void> };
@@ -77,7 +78,7 @@ export async function startOAuth(sb: SupabaseClient, provider: Provider): Promis
   const redirectTo = `${location.origin}${OAUTH_RETURN_PATH}`;
   const native = capacitor();
   const queryParams = provider === 'google' ? { prompt: 'select_account' } : undefined;
-  if (provider === 'google' && native?.SocialLogin && !(native.Browser && pickerFailed())) {
+  if (provider === 'google' && native?.SocialLogin && isAndroidApp() && !(native.Browser && pickerFailed())) {
     const social = native.SocialLogin;
     socialReady ??= social.initialize({ google: { webClientId: GOOGLE_WEB_CLIENT_ID } }).catch(e => { socialReady = null; throw e; });
     await socialReady;

@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {dist} from {place}. Follow local authorities.",
     "tsunami_body_nomag": "{region} · {dist} from {place}. Follow local authorities.",
-    "your_location": "your location"
+    "your_location": "your location",
+    "device_ios_app": "Alerts on iPhone and iPad arrive in a later version of the app."
   },
   "region_chip": "Region",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Almost there",
     "slow_p": "Your payment went through, but your plan hasn’t updated yet. It should appear within a few minutes. Reopen sisma to check.",
     "ok": "Continue",
-    "play_not_ready": "Subscriptions in the app aren’t available yet. Please try again later."
+    "play_not_ready": "Subscriptions in the app aren’t available yet. Please try again later.",
+    "ios_soon": "Subscribing in the iPhone app isn’t available yet."
   },
   "admin": {
     "title": "Administration",

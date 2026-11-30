@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {place}から{dist}。地元当局の指示に従ってください。",
     "tsunami_body_nomag": "{region} · {place}から{dist}。地元当局の指示に従ってください。",
-    "your_location": "現在地"
+    "your_location": "現在地",
+    "device_ios_app": "iPhone と iPad でのアラートは、今後のアプリのバージョンで対応します。"
   },
   "region_chip": "地域",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "もう少しです",
     "slow_p": "お支払いは完了しましたが、プランがまだ更新されていません。数分以内に反映されます。sisma を開き直して確認してください。",
     "ok": "続ける",
-    "play_not_ready": "アプリ内の定期購入はまだご利用いただけません。後でもう一度お試しください。"
+    "play_not_ready": "アプリ内の定期購入はまだご利用いただけません。後でもう一度お試しください。",
+    "ios_soon": "iPhone アプリではまだ登録できません。"
   },
   "admin": {
     "title": "管理",

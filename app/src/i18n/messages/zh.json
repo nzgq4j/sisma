@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · 距{place} {dist}。请听从当地有关部门的指示。",
     "tsunami_body_nomag": "{region} · 距{place} {dist}。请听从当地有关部门的指示。",
-    "your_location": "你的位置"
+    "your_location": "你的位置",
+    "device_ios_app": "iPhone 和 iPad 上的提醒将在之后的应用版本中推出。"
   },
   "region_chip": "地区",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "即将完成",
     "slow_p": "付款已完成，但你的方案尚未更新，应会在几分钟内显示。请重新打开 sisma 查看。",
     "ok": "继续",
-    "play_not_ready": "应用内订阅暂不可用，请稍后再试。"
+    "play_not_ready": "应用内订阅暂不可用，请稍后再试。",
+    "ios_soon": "iPhone 应用暂不支持订阅。"
   },
   "admin": {
     "title": "管理",

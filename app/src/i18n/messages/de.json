@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {dist} von {place}. Folge den örtlichen Behörden.",
     "tsunami_body_nomag": "{region} · {dist} von {place}. Folge den örtlichen Behörden.",
-    "your_location": "deinem Standort"
+    "your_location": "deinem Standort",
+    "device_ios_app": "Warnungen auf iPhone und iPad kommen mit einer späteren Version der App."
   },
   "region_chip": "Region",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Fast geschafft",
     "slow_p": "Deine Zahlung ist eingegangen, aber dein Tarif ist noch nicht aktualisiert. Er sollte in wenigen Minuten erscheinen. Öffne sisma erneut, um nachzusehen.",
     "ok": "Weiter",
-    "play_not_ready": "Abos in der App sind noch nicht verfügbar. Versuche es später erneut."
+    "play_not_ready": "Abos in der App sind noch nicht verfügbar. Versuche es später erneut.",
+    "ios_soon": "Ein Abo in der iPhone-App ist noch nicht möglich."
   },
   "admin": {
     "title": "Verwaltung",

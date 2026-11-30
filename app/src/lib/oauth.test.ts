@@ -19,7 +19,7 @@ describe('startOAuth in the Android app', () => {
     g.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } };
     g.location = { origin: 'https://sisma.io' };
     g.fetch = async () => new Response(null, { status: 204 });
-    g.Capacitor = { isNativePlatform: () => true, Plugins: {
+    g.Capacitor = { isNativePlatform: () => true, getPlatform: () => 'android', Plugins: {
       SocialLogin: { initialize: async () => {}, login },
       Browser: { open: async (o: { url: string }) => { opened.push(o.url); }, close: async () => {} },
     } };

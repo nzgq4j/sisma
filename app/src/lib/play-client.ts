@@ -4,6 +4,7 @@
 // reported to POST /api/play/verify, which checks them with Google and records the plan.
 import type { Billing } from './entitlements';
 import { PLAY, playBilling } from './play-config';
+import { isAndroidApp } from './native';
 
 interface PlayTransaction { purchaseToken?: string; productIdentifier?: string }
 interface PlayProduct { identifier: string; planIdentifier?: string; priceString: string; offerId?: string | null }
@@ -19,8 +20,8 @@ const cap = (): Cap | null => {
   const c = typeof window !== 'undefined' ? (window as { Capacitor?: Cap }).Capacitor : undefined;
   return c?.isNativePlatform?.() ? c : null;
 };
-/** Running inside the Android app (whatever its version). */
-export const inApp = () => !!cap();
+/** Running inside the Android app (whatever its version). The iOS app is not Google Play: see lib/native.ts. */
+export const inApp = () => !!cap() && isAndroidApp();
 const plugin = () => cap()?.Plugins?.NativePurchases ?? null;
 
 /** The app has the billing plugin and Google Play billing works on this device. */

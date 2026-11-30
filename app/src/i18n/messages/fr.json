@@ -495,7 +495,8 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · à {dist} de {place}. Suivez les consignes des autorités locales.",
     "tsunami_body_nomag": "{region} · à {dist} de {place}. Suivez les consignes des autorités locales.",
-    "your_location": "votre position"
+    "your_location": "votre position",
+    "device_ios_app": "Les alertes sur iPhone et iPad arriveront dans une prochaine version de l’app."
   },
   "region_chip": "Région",
   "wr": {
@@ -642,7 +643,8 @@
     "slow_h": "Presque terminé",
     "slow_p": "Votre paiement a été accepté, mais votre formule n’est pas encore à jour. Elle devrait apparaître d’ici quelques minutes. Rouvrez sisma pour vérifier.",
     "ok": "Continuer",
-    "play_not_ready": "Les abonnements dans l’app ne sont pas encore disponibles. Réessayez plus tard."
+    "play_not_ready": "Les abonnements dans l’app ne sont pas encore disponibles. Réessayez plus tard.",
+    "ios_soon": "L’abonnement n’est pas encore disponible dans l’app iPhone."
   },
   "admin": {
     "title": "Administration",

@@ -7,8 +7,9 @@ import { disablePush } from '@/lib/push-client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { enabledProviders, supabaseBrowser } from '@/lib/supabase-browser';
-import { errorCode, isNativeApp, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
+import { errorCode, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
 import { justCreatedByGoogle, markKept, wasKept } from '@/lib/new-account';
+import { isAndroidApp, isIosApp } from '@/lib/native';
 import { clearPendingUpgrade, peekPendingUpgrade } from '@/lib/pending-upgrade';
 import { effectivePlan, type Billing, type Plan } from '@/lib/entitlements';
 import { useT } from '@/i18n/I18nProvider';
@@ -176,8 +177,10 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
   // never flashes before the Google-only sheet; it appears only if Supabase reports Google switched off.
   const [providers, setProviders] = useState<string[] | null>(null);
   useEffect(() => { if (open) void enabledProviders().then(setProviders); }, [open]);
-  const googleOnly = isNativeApp() && (providers === null || providers.includes('google'));
-  const showGoogle = googleOnly || !!providers?.includes('google');
+  const googleOnly = isAndroidApp() && (providers === null || providers.includes('google'));
+  // iOS app: email and password until native Sign in with Apple and Google arrive (docs/ios-setup.md, step 2); the
+  // browser sign-in can't hand its result back to the iOS app.
+  const showGoogle = !isIosApp() && (googleOnly || !!providers?.includes('google'));
   // Closed from outside while waiting on an email (signed in from another tab): start afresh next time, as close() does.
   useEffect(() => { if (!open && (status === 'signup_sent' || status === 'reset_sent')) void Promise.resolve().then(() => { setStatus('idle'); setPassword(''); }); }, [open, status]);
   // Read on click (`location` doesn't exist while prerendering). A plan chosen before signing up travels in the
