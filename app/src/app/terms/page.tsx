@@ -28,7 +28,7 @@ export default function TermsPage() {
 
       <h2 id="agreement">1. Agreement</h2>
       <p>
-        These terms apply to the website sisma.io, the web app at sisma.io/app and the sisma Android app (together, “sisma”), operated by {L.operator},
+        These terms apply to the website sisma.io, the web app at sisma.io/app and the sisma apps for Android and for iPhone and iPad (together, “sisma”), operated by {L.operator},
         {' '}{L.entity} (“we”, “us”). By using sisma you agree to these terms. If you don’t agree, please don’t use sisma.
       </p>
 
@@ -55,10 +55,10 @@ export default function TermsPage() {
         <li><strong>Price.</strong> {usd(PRICES.yearly.usd)} per year, or the local price shown by Google Play, plus any applicable taxes. The price that applies is the one shown when you subscribe.</li>
         <li><strong>Free trial.</strong> New subscribers may get a {TRIAL_DAYS}-day free trial, once per person. Unless you cancel before the trial ends, the subscription starts and you are charged.</li>
         <li><strong>Renewal.</strong> Subscriptions renew automatically at the end of each yearly period until you cancel.</li>
-        <li><strong>Cancelling.</strong> You can cancel at any time: for subscriptions bought on the website, in Me → Subscription → Manage billing (Stripe); for subscriptions bought in the Android app, in Google Play → Payments &amp; subscriptions. Cancelling stops the next renewal; you keep sisma+ until the end of the period you have paid for.</li>
+        <li><strong>Cancelling.</strong> You can cancel at any time: for subscriptions bought on the website, in Me → Subscription → Manage billing (Stripe); for subscriptions bought in the Android app, in Google Play → Payments &amp; subscriptions; for subscriptions bought in the iPhone or iPad app, in Settings → your name → Subscriptions (App Store). Cancelling stops the next renewal; you keep sisma+ until the end of the period you have paid for.</li>
         <li><strong>Refunds.</strong> Except where the law requires otherwise, payments are not refundable and we don’t refund partial periods. Purchases made through Google Play are also subject to Google Play’s refund policies. If you have a legal right to cancel or to a refund where you live, these terms don’t limit it.</li>
         <li><strong>Price changes.</strong> If we change the price, we’ll tell you in advance, and the new price applies only from your next renewal. You can cancel before then.</li>
-        <li><strong>Payment providers.</strong> Payments are processed by Stripe (website) or Google Play (Android app) under their own terms.</li>
+        <li><strong>Payment providers.</strong> Payments are processed by Stripe (website), Google Play (Android app) or Apple (App Store, iPhone and iPad app) under their own terms.</li>
       </ul>
 
       <h2 id="use">5. Acceptable use</h2>
@@ -89,7 +89,7 @@ export default function TermsPage() {
       <p>
         We work to keep sisma running, but we can’t promise that it will always be available, uninterrupted or free of errors, or that data sources will
         remain available. We may change, suspend or stop parts of sisma. If we stop sisma+ entirely, we’ll refund the unused part of any prepaid period for
-        subscriptions bought on the website; for Google Play subscriptions we’ll cancel renewal and refunds follow Google Play’s policies.
+        subscriptions bought on the website; for Google Play and App Store subscriptions we’ll cancel renewal and refunds follow Google Play’s or Apple’s policies.
       </p>
 
       <h2 id="disclaimer">9. Disclaimer</h2>
