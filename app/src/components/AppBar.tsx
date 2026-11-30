@@ -1,5 +1,6 @@
 'use client';
-// Phone top app bar (design: 56px bar under the status bar): logo on Feed, back arrow on an article,
+// Phone top app bar (design: 56px bar under the status bar; it carries the status-bar inset as top padding, so the
+// bar and its background stay below the clock and cover what scrolls under it): logo on Feed, back arrow on an article,
 // tab title, and the language pill. Hidden on desktop, where the side navigation takes over.
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -17,7 +18,7 @@ export function AppBar() {
   const title = path === '/app' ? 'sisma' : path.startsWith('/app/map') ? t('tab_map') : path.startsWith('/app/globe') ? t('tab_globe')
     : inDepth ? m.library.title : path.startsWith('/app/science') ? t('sci_title') : path.startsWith('/app/me') ? t('tab_me') : 'sisma';
   return (
-    <header style={{ position: 'sticky', top: 0, zIndex: 10, height: 56, display: 'flex', alignItems: 'center', gap: 4, padding: '0 8px 0 12px', background: 'var(--bg)' }}>
+    <header style={{ position: 'sticky', top: 0, zIndex: 10, boxSizing: 'content-box', height: 56, paddingTop: 'env(safe-area-inset-top)', paddingRight: 8, paddingLeft: 12, display: 'flex', alignItems: 'center', gap: 4, background: 'var(--bg)' }}>
       {article && (
         <Link href={back} aria-label={back === '/app/science' ? t('sci_title') : m.library.title} style={{ width: 44, height: 44, borderRadius: 22, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)' }}>
           <span className="ms">arrow_back</span>
