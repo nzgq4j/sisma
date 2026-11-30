@@ -68,6 +68,14 @@ export function iosSignIns(): ('apple' | 'google')[] {
   return GOOGLE_IOS_CLIENT_ID ? ['apple', 'google'] : ['apple'];
 }
 
+/**
+ * Android app: use Google's in-app account picker (Credential Manager) only when NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE is
+ * "1". Off by default: the picker fails with "[16] Account reauth failed" on the Play Store build (most likely the
+ * Android OAuth client's SHA-1 doesn't match the Play app-signing key), so Android signs in through Google's page in
+ * the browser (Custom Tab), which works and returns to the app. Turn it on after fixing the SHA-1 (docs/android-setup.md).
+ */
+export const androidNativeGoogle = () => process.env.NEXT_PUBLIC_ANDROID_NATIVE_GOOGLE === '1';
+
 /** The Google OAuth client of type "Web application" (project io-sisma-app). Not secret. */
 export const GOOGLE_WEB_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID
   || '512767380789-psjt0a0ek4i4jp2btqkjqlas6vb3pgq8.apps.googleusercontent.com';
@@ -138,7 +146,7 @@ export async function startOAuth(sb: SupabaseClient, provider: Provider): Promis
   if (native?.SocialLogin && (provider === 'apple' || provider === 'google') && iosSignIns().includes(provider)) {
     return iosSignIn(sb, native.SocialLogin, provider);
   }
-  if (provider === 'google' && native?.SocialLogin && isAndroidApp() && !(native.Browser && pickerFailed())) {
+  if (provider === 'google' && native?.SocialLogin && isAndroidApp() && (androidNativeGoogle() || !native.Browser) && !(native.Browser && pickerFailed())) {
     const social = native.SocialLogin;
     socialReady ??= social.initialize({ google: { webClientId: GOOGLE_WEB_CLIENT_ID } }).catch(e => { socialReady = null; throw e; });
     await socialReady;
