@@ -130,6 +130,11 @@ convenient. Skip this step if you don't want it.
      code and message (no account details) to the server log: Vercel → Logs, search `google sign-in error`. Code 10
      ("Developer console is not set up correctly") means the installed app's signing key has no Android OAuth client:
      add one with the SHA-1 above (for an install from Google Play, the Play app-signing key).
+   - If the account picker fails for any reason other than a cancel (for example "[16] Account reauth failed"), the
+     error is still logged and sign-in continues automatically with Google's page in the phone's browser (Custom Tab).
+     The return link comes back to the app only if `/.well-known/assetlinks.json` lists the SHA-256 of the key that
+     signed the installed app (`ANDROID_CERT_SHA256`; for a Play install, the Play app-signing key); otherwise the
+     browser is signed in instead of the app.
 
 ## 5. Payments — Google Play, Stripe and Google Pay
 
