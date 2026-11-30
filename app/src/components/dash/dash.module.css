@@ -2,7 +2,9 @@
    so light, dark and system themes all work. Phone layout is untouched below the breakpoint. */
 
 /* ---------- Shell ---------- */
-.shell { min-height: 100dvh; padding-top: env(safe-area-inset-top); padding-bottom: calc(80px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
+/* The status-bar inset is the app bar's own top padding (AppBar.tsx), so it stays pinned below the clock when the page
+   scrolls; the shell itself starts at the top of the screen. */
+.shell { min-height: 100dvh; padding-bottom: calc(80px + env(safe-area-inset-bottom)); max-width: 520px; margin: 0 auto; }
 .shellBleed { max-width: none; }
 .mobileOnly { display: contents; }
 .side { display: none; }
