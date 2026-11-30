@@ -16,6 +16,11 @@ export interface Channel { net: string; sta: string; loc: string; cha: string; l
 
 /** Search radius around the epicentre in degrees: larger earthquakes are recorded well farther away. */
 export const radiusDeg = (mag: number) => (mag >= 7 ? 10 : mag >= 6 ? 6 : mag >= 5 ? 4 : mag >= 4 ? 2.5 : 1.5);
+/**
+ * The second, wider search when no station within radiusDeg has data (sparse networks, or a station that is down):
+ * twice the radius, at most 20°. An M6.7 near Kamchatka, for example, has one open station within 6° (IU.PET).
+ */
+export const widerRadiusDeg = (mag: number) => Math.min(20, 2 * radiusDeg(mag));
 
 /**
  * The window to fetch, from 30 s before the origin: long enough for the surface waves to pass the station
@@ -29,9 +34,9 @@ export function windowFor(origin: number, distKm: number, mag: number): { from: 
 const iso = (ms: number) => new Date(ms).toISOString().slice(0, 19);
 
 /** Station-service query for open vertical channels operating at the time of the earthquake. */
-export function channelQuery(lat: number, lon: number, mag: number, origin: number): string {
+export function channelQuery(lat: number, lon: number, mag: number, origin: number, maxradius = radiusDeg(mag)): string {
   const p = new URLSearchParams({
-    latitude: lat.toFixed(4), longitude: lon.toFixed(4), maxradius: String(radiusDeg(mag)), channel: CHANNELS.join(','),
+    latitude: lat.toFixed(4), longitude: lon.toFixed(4), maxradius: String(maxradius), channel: CHANNELS.join(','),
     level: 'channel', format: 'text', starttime: iso(origin), endtime: iso(origin + 60_000), includerestricted: 'false',
   });
   return `${FDSN}/station/1/query?${p}`;

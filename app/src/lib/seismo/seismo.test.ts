@@ -146,12 +146,16 @@ AK|SII||BHZ|56.5593|-154.1842|492.0|0.0|0.0|-90.0|Trillium|4.8876E8|0.2|m/s|50.0
   });
 
   it('sizes the window by distance and magnitude, 3 to 15 minutes from 30 s before the origin', async () => {
-    const { windowFor, radiusDeg } = await import('./fdsn');
+    const { windowFor, radiusDeg, widerRadiusDeg } = await import('./fdsn');
     expect(windowFor(0, 10, 3)).toEqual({ from: -30_000, to: 180_000 });
     expect(windowFor(0, 3000, 8).to).toBe(900_000);
     expect(windowFor(0, 529, 7.8).to).toBe(Math.round(120 + 529 / 3 + 45 * 3.8) * 1000);
     expect(radiusDeg(7.8)).toBe(10);
     expect(radiusDeg(3)).toBe(1.5);
+    // The wider second search: twice the radius, at most 20° (M6.7: 12°, reaching Magadan and Sakhalin from Kamchatka).
+    expect(widerRadiusDeg(6.7)).toBe(12);
+    expect(widerRadiusDeg(7.8)).toBe(20);
+    expect(widerRadiusDeg(3)).toBe(3);
   });
 
   it('reads a field from an FDSN text response', async () => {
