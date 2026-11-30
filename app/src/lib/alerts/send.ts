@@ -1,9 +1,11 @@
 // Server-only push senders. Android: Firebase Cloud Messaging HTTP v1, authorised with the service account in
-// FCM_SERVICE_ACCOUNT (JSON). Browsers: Web Push with VAPID keys (NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY,
-// VAPID_SUBJECT). A channel whose settings are missing is skipped ('unconfigured').
+// FCM_SERVICE_ACCOUNT (JSON). iOS app: APNs (./apns.ts, APNS_* settings). Browsers: Web Push with VAPID keys
+// (NEXT_PUBLIC_VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT). A channel whose settings are missing is skipped
+// ('unconfigured').
 import { createSign } from 'node:crypto';
 import webpush from 'web-push';
 import type { AlertDevice } from './match';
+import { apnsConfig, sendApns } from './apns';
 import type { PushMessage } from './message';
 
 export type SendResult = 'ok' | 'gone' | 'error' | 'unconfigured';
@@ -69,8 +71,8 @@ async function sendWebPush(token: string, msg: PushMessage): Promise<SendResult>
 }
 
 export function sendPush(device: AlertDevice, msg: PushMessage): Promise<SendResult> {
-  return device.kind === 'fcm' ? sendFcm(device.token, msg) : sendWebPush(device.token, msg);
+  return device.kind === 'fcm' ? sendFcm(device.token, msg) : device.kind === 'apns' ? sendApns(device.token, msg) : sendWebPush(device.token, msg);
 }
 
 /** Which channels the server can send on (shown in Me so a device isn't registered for nothing). */
-export const pushChannels = () => ({ fcm: !!serviceAccount(), webpush: !!(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) });
+export const pushChannels = () => ({ fcm: !!serviceAccount(), apns: !!apnsConfig(), webpush: !!(process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) });

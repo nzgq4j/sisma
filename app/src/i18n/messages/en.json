@@ -496,8 +496,7 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {dist} from {place}. Follow local authorities.",
     "tsunami_body_nomag": "{region} · {dist} from {place}. Follow local authorities.",
-    "your_location": "your location",
-    "device_ios_app": "Alerts on iPhone and iPad arrive in a later version of the app."
+    "your_location": "your location"
   },
   "region_chip": "Region",
   "wr": {

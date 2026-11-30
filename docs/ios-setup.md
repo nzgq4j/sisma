@@ -14,10 +14,10 @@ Google Play billing and Google's Android account picker run only in the Android 
 | 1 | Xcode project, icon and launch screen, permissions text, entitlements, universal links file, website split by platform | Done (this step) |
 | 2 | Sign-in: native **Sign in with Apple**, email and password, and native **Google** | Code done; needs the setup below |
 | 3 | Purchases: sisma+ through **App Store in-app purchase** | Code done; needs the setup below |
-| 4 | Earthquake and tsunami **push alerts** (APNs) | To do |
+| 4 | Earthquake and tsunami **push alerts** (APNs) | Code done; needs the setup below |
 | 5 | App Store listing, screenshots, privacy details, review | To do |
 
-Until step 4, the iOS app says alerts arrive in a later version. Everything else works as on the web.
+With the setup in each step done, the iOS app works as on the web, plus native sign-in, purchases and push alerts.
 
 ### Step 2 — sign-in
 
@@ -93,12 +93,32 @@ How it works (same shape as Google Play):
 6. App Review: submit the subscription with the first app version (it needs the review screenshot), and put the Terms
    of Use (`https://sisma.io/terms`) in the app description or as the EULA.
 
-### Step 4 — push
+### Step 4 — push alerts
 
-The server sends alerts through Firebase Cloud Messaging. For iOS, FCM forwards to APNs once an APNs key is uploaded to
-Firebase and the iOS app is registered in the Firebase project; the app then needs the Firebase messaging SDK to get an
-FCM token (the current plugin returns a raw APNs token on iOS). The alternative is sending to APNs directly from the
-server. To decide in step 4.
+The iOS app gets the same earthquake and tsunami alerts as Android, sent by the server straight to Apple (APNs), not
+through Firebase:
+
+- The app registers with `@capacitor/push-notifications`, which on iOS returns the APNs device token (`AppDelegate.swift`
+  hands it to the plugin). It is saved as kind `apns` (`/api/push/register`; `push_tokens.kind` allows `apns`).
+- `lib/alerts/apns.ts` sends over HTTP/2 with token-based authentication (an ES256 JWT from the APNs key, renewed every
+  50 minutes), topic `io.sisma.app`. Each token goes to production APNs first; a development build's token (run from
+  Xcode) is retried on the development service. Tokens APNs reports as gone are removed, as for Android.
+- Tapping an alert opens the event, as on Android. Me → Alerts → **Send a test alert** works the same way.
+
+**Setup (after the Apple Developer membership is approved):**
+
+1. Apple Developer → Certificates, Identifiers & Profiles → **Keys → +**: name it (e.g. "sisma push"), tick **Apple
+   Push Notifications service (APNs)**, Continue, Register, **Download** the `.p8` file (it can be downloaded only once;
+   keep it safe). Note the **Key ID**.
+2. Vercel → sisma → Settings → Environment Variables (Production), then redeploy:
+   - `APNS_KEY_ID` = the Key ID;
+   - `APNS_PRIVATE_KEY` = the whole contents of the `.p8` file (including the BEGIN/END lines), as a **Sensitive**
+     variable;
+   - the Team ID: `APPLE_TEAM_ID` (also used for universal links), or `APNS_TEAM_ID`.
+3. Xcode: the Push Notifications capability is already in `App.entitlements`; with the paid team selected, automatic
+   signing turns it on for `io.sisma.app`.
+4. On the iPhone (not the Simulator for a first test): Me → Alerts → turn alerts on, allow notifications, then **Send a
+   test alert**. The Vercel log shows `apns refused the provider token` if the key, Key ID or Team ID is wrong.
 
 ## What you need
 

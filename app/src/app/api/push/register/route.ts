@@ -1,4 +1,4 @@
-// POST /api/push/register { kind: 'fcm' | 'webpush', token, locale, units } — saves this device for the signed-in user.
+// POST /api/push/register { kind: 'fcm' | 'apns' | 'webpush', token, locale, units } — saves this device for the signed-in user.
 // DELETE /api/push/register { token } — removes it (signing out, turning notifications off).
 // A token moves to whoever registers it last (a shared device belongs to the account signed in on it).
 import { NextResponse, type NextRequest } from 'next/server';
@@ -8,6 +8,7 @@ import { asLocale } from '@/i18n/server';
 function validToken(kind: unknown, token: unknown): token is string {
   if (typeof token !== 'string' || token.length < 20 || token.length > 4096) return false;
   if (kind === 'fcm') return /^[\w:.-]+$/.test(token);
+  if (kind === 'apns') return /^[0-9a-f]{64,200}$/i.test(token); // the iOS app's APNs device token (hex)
   if (kind !== 'webpush') return false;
   try {
     const s = JSON.parse(token) as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };

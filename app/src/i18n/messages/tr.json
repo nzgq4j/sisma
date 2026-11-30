@@ -496,8 +496,7 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {place} konumuna {dist}. Yerel yetkililerin talimatlarına uyun.",
     "tsunami_body_nomag": "{region} · {place} konumuna {dist}. Yerel yetkililerin talimatlarına uyun.",
-    "your_location": "senin",
-    "device_ios_app": "iPhone ve iPad'de uyarılar uygulamanın sonraki bir sürümünde gelecek."
+    "your_location": "senin"
   },
   "region_chip": "Bölge",
   "wr": {

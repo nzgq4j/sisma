@@ -496,8 +496,7 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {place}から{dist}。地元当局の指示に従ってください。",
     "tsunami_body_nomag": "{region} · {place}から{dist}。地元当局の指示に従ってください。",
-    "your_location": "現在地",
-    "device_ios_app": "iPhone と iPad でのアラートは、今後のアプリのバージョンで対応します。"
+    "your_location": "現在地"
   },
   "region_chip": "地域",
   "wr": {

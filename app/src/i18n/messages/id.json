@@ -496,8 +496,7 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · {dist} dari {place}. Ikuti arahan pihak berwenang setempat.",
     "tsunami_body_nomag": "{region} · {dist} dari {place}. Ikuti arahan pihak berwenang setempat.",
-    "your_location": "lokasi Anda",
-    "device_ios_app": "Peringatan di iPhone dan iPad akan hadir di versi aplikasi berikutnya."
+    "your_location": "lokasi Anda"
   },
   "region_chip": "Wilayah",
   "wr": {

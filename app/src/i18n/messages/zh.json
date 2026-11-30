@@ -496,8 +496,7 @@
     "tsunami_title": "{level} · {center}",
     "tsunami_body": "M{mag} · {region} · 距{place} {dist}。请听从当地有关部门的指示。",
     "tsunami_body_nomag": "{region} · 距{place} {dist}。请听从当地有关部门的指示。",
-    "your_location": "你的位置",
-    "device_ios_app": "iPhone 和 iPad 上的提醒将在之后的应用版本中推出。"
+    "your_location": "你的位置"
   },
   "region_chip": "地区",
   "wr": {
