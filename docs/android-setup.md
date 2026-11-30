@@ -132,6 +132,8 @@ convenient. Skip this step if you don't want it.
      add one with the SHA-1 above (for an install from Google Play, the Play app-signing key).
    - If the account picker fails for any reason other than a cancel (for example "[16] Account reauth failed"), the
      error is still logged and sign-in continues automatically with Google's page in the phone's browser (Custom Tab).
+     After one failure the phone remembers it and later sign-ins open the browser directly. On return, the app sets
+     the session from the link itself (`finishOAuthReturn`), as the app is usually already on `/app/me`.
      The return link comes back to the app only if `/.well-known/assetlinks.json` lists the SHA-256 of the key that
      signed the installed app (`ANDROID_CERT_SHA256`; for a Play install, the Play app-signing key); otherwise the
      browser is signed in instead of the app.

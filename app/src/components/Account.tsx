@@ -80,7 +80,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [sb]);
 
   // Android app: finish a Google sign-in that returned from the phone's browser.
-  useEffect(() => listenForOAuthReturn(), []);
+  useEffect(() => listenForOAuthReturn(sb), [sb]);
 
   // Signed in elsewhere (e.g. the confirmation link opened in another tab): the sign-in sheet left open here, waiting
   // on the email, has nothing left to do.
