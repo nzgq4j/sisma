@@ -39,8 +39,16 @@ export function reportOAuthError(e: unknown) {
   const body = JSON.stringify({ code: String(err?.code ?? ''), message: String(err?.message ?? e ?? ''), native: isNativeApp() });
   void fetch('/api/auth/client-error', { method: 'POST', headers: { 'content-type': 'application/json' }, body }).catch(() => {});
 }
-/** A short code to show with the error ("10", "NO_CREDENTIAL"…), or ''. */
-export const errorCode = (e: unknown) => String((e as { code?: unknown })?.code ?? '').slice(0, 40);
+/**
+ * A short code to show with the error, or '': the plugin's code, else the number Google puts in brackets at the start
+ * of its message ("Google Sign-In failed: [16] Account reauth failed…" → "16").
+ */
+export function errorCode(e: unknown): string {
+  const err = e as { code?: unknown; message?: unknown };
+  const code = String(err?.code ?? '').trim();
+  if (code) return code.slice(0, 40);
+  return /\[(\d{1,5})\]/.exec(String(err?.message ?? ''))?.[1] ?? '';
+}
 
 /** The Google OAuth client of type "Web application" (project io-sisma-app). Not secret. */
 export const GOOGLE_WEB_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_WEB_CLIENT_ID
