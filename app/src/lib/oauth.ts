@@ -195,10 +195,14 @@ async function browserOAuth(sb: SupabaseClient, browser: NonNullable<CapPlugins[
   return 'redirected';
 }
 
-/** The email link that confirms a new account: https://sisma.io/app/me?token_hash=…&type=email (supabase/templates). */
-export function emailLinkToken(u: URL): { token_hash: string; type: 'email' | 'signup' } | null {
+/**
+ * The email links that sign in: confirming a new account (https://sisma.io/app/me?token_hash=…&type=email) and resetting
+ * a password (…&type=recovery), from supabase/templates. Verifying a recovery link signs in and fires PASSWORD_RECOVERY,
+ * which opens "Set a new password" (components/Account.tsx).
+ */
+export function emailLinkToken(u: URL): { token_hash: string; type: 'email' | 'signup' | 'recovery' } | null {
   const th = u.searchParams.get('token_hash'), type = u.searchParams.get('type');
-  return th && (type === 'email' || type === 'signup') ? { token_hash: th, type } : null;
+  return th && (type === 'email' || type === 'signup' || type === 'recovery') ? { token_hash: th, type } : null;
 }
 // The last email link finished on this device: a link is single use, and the app can be handed the same one again
 // (App.getLaunchUrl keeps the link that started the app; a page can be reloaded with it still in the address).
@@ -258,7 +262,7 @@ export function listenForOAuthReturn(sb: SupabaseClient | null): () => void {
   })).then(h => { handle = h; });
   // The app was closed and the confirmation email's link started it: the app opens on its usual page and the link is
   // only kept as the launch URL. Only that link is handled here (finishOAuthReturn would load any other link, and the
-  // launch URL stays the same for as long as the app runs).
+  // launch URL stays the same for as long as the app runs). The same goes for a password reset link.
   void native.App.getLaunchUrl?.().then(r => {
     const u = r?.url ? parse(r.url) : null;
     if (u && emailLinkToken(u)) void finishOAuthReturn(sb, u).catch(e => reportOAuthError(e));
