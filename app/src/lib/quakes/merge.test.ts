@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mergeQuakes } from './merge';
+import { hasId, mergeQuakes } from './merge';
 import type { Quake } from './types';
 
 const q = (o: Partial<Quake>): Quake => ({ id: 'x', source: 'usgs', mag: 5, title: '', region: 'Japan', time: 0, lat: 35, lon: 140, depthKm: 10, tsunami: false, ...o });
@@ -18,8 +18,9 @@ describe('mergeQuakes', () => {
 
 describe('merged ids', () => {
   const base = { mag: 4.6, magType: 'mb', title: 'x', region: 'Indonesia', lat: 2.55, lon: 128.67, depthKm: 200, tsunami: false, url: '' };
-  it('keeps the id of the report that lost, so an earlier id still finds the event', async () => {
-    const { hasId } = await import('./find');
+  // hasId comes straight from merge.ts (find.ts only re-exports it): importing find.ts also loads the place-name
+  // data for nearest places, which made this test slow enough to time out when the whole suite runs.
+  it('keeps the id of the report that lost, so an earlier id still finds the event', () => {
     const emsc = { ...base, id: 'emsc:20261108_0001', source: 'emsc' as const, time: 1_000_000 };
     const usgs = { ...base, id: 'usgs:us7000twyd', source: 'usgs' as const, time: 1_030_000 };
     const [m] = mergeQuakes([[emsc], [usgs]]);
