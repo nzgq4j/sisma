@@ -6,7 +6,8 @@
 // Weekly Volcanic Activity Report) are triangles above the surface line.
 // The plot is a canvas the width of the screen inside a sideways-scrolling strip (zoom widens the strip), so the page
 // still scrolls normally on phones and only the visible part is drawn.
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useT } from '@/i18n/I18nProvider';
 import { useApp } from '@/components/AppState';
 import { useAccount } from '@/components/Account';
@@ -40,7 +41,9 @@ import styles from './ribbon.module.css';
 const Ribbon3D = dynamic(() => import('./Ribbon3D'), { ssr: false });
 /** The linked map (world outlines and d3-geo), loaded with the data. */
 const RibbonMap = dynamic(() => import('./RibbonMap'), { ssr: false });
-const SPANS = [800, 1600, 3200];
+/** 3D window widths, km: from 100 km (close up; the terrain grid is 10 km) to 3,200 km. */
+const SPANS = [100, 200, 400, 800, 1600, 3200];
+const SPAN_DEFAULT = 1600;
 
 /** The time, to the minute, for ages and fading (re-renders once a minute). */
 function useMinute() {
@@ -180,7 +183,7 @@ export function FireRibbonPage() {
   /** Moves both views to a stretch of the route: the profile zooms to it, the 3D window centres on it. */
   const goTo = (x0: number, x1: number) => {
     setJump({ x0, x1, n: Date.now() });
-    const span = SPANS.reduce((a, b) => (Math.abs(b - (x1 - x0) * 1.2) < Math.abs(a - (x1 - x0) * 1.2) ? b : a), SPANS[1]);
+    const span = SPANS.reduce((a, b) => (Math.abs(b - (x1 - x0) * 1.2) < Math.abs(a - (x1 - x0) * 1.2) ? b : a), SPAN_DEFAULT);
     setWin({ centre: (x0 + x1) / 2, span: Math.min(span, SPANS[SPANS.length - 1]) });
   };
   // History mode (step 5): a past range from the USGS catalogue, played back with a moving play head.
@@ -217,7 +220,7 @@ export function FireRibbonPage() {
     .sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || a.x - b.x), [volcanoes]);
   const largest = useMemo(() => [...quakes].filter(q => q.mag !== null).sort((a, b) => (b.mag ?? 0) - (a.mag ?? 0)).slice(0, 8), [quakes]);
   /** The 3D window: chosen by the person, else around the largest earthquake (else Japan). */
-  const win3 = win ?? { centre: largest[0]?.x ?? ((st.s === 'ready' ? st.d.regions.find(r => r.group === 'japan')?.x0 : undefined) ?? 23000) + 400, span: SPANS[1] };
+  const win3 = win ?? { centre: largest[0]?.x ?? ((st.s === 'ready' ? st.d.regions.find(r => r.group === 'japan')?.x0 : undefined) ?? 23000) + 400, span: SPAN_DEFAULT };
   const now = useMinute();
   /** Selects an earthquake from the map or search: shows the layer, moves both views to it, and in history mode makes
    * sure it is on screen (play head at or after its time, no depth or region filter hiding it). */
@@ -268,7 +271,8 @@ export function FireRibbonPage() {
         <RibbonMap view={view === '2d' ? view2d : { x0: win3.centre - win3.span / 2, x1: win3.centre + win3.span / 2 }}
           corridor={{ leftKm: st.d.corridor.leftKm, rightKm: st.d.corridor.rightKm }}
           quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []} selected={sel} selectedV={selV}
-          onPickQuake={showQuake} onPickVolcano={showVolcano} label={k.map_label} />
+          onPickQuake={showQuake} onPickVolcano={showVolcano} label={k.map_label}
+          labels={{ zoomIn: k.zoom_in, zoomOut: k.zoom_out, reset: k.whole }} />
         <p className={styles.hint3d}>{k.map_hint}</p>
       </div>
       {analysis !== 'off' && (
@@ -572,6 +576,22 @@ function Key({ volcanoes, terrain, relief }: { volcanoes: boolean; terrain: Terr
   );
 }
 
+/**
+ * The selected earthquake or volcano, in a window over the page (at the end of <body>, so the page layout, the
+ * full-screen view and the Controls panel can't hide it): bottom right on wide screens, across the bottom on phones.
+ * It doesn't block the page: the ribbon and the map stay usable, and picking another dot updates it. Escape or ✕ closes.
+ */
+function DetailWindow({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const close = useRef(onClose);
+  useEffect(() => { close.current = onClose; });
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current(); };
+    document.addEventListener('keydown', esc);
+    return () => document.removeEventListener('keydown', esc);
+  }, []);
+  return createPortal(<div className={`${styles.detail} ${styles.detailWindow}`} role="dialog" aria-modal="false" aria-label={title}>{children}</div>, document.body);
+}
+
 function Detail({ q, onClose, when }: { q: RibbonQuake; onClose: () => void; when: Intl.DateTimeFormat }) {
   const { m, nf, locale } = useT();
   const k = m.ribbon;
@@ -601,7 +621,7 @@ function Detail({ q, onClose, when }: { q: RibbonQuake; onClose: () => void; whe
     [k.d_rms, q.rms === null ? na : `${f2.format(q.rms)} s`],
   ];
   return (
-    <div className={styles.detail}>
+    <DetailWindow title={q.place ?? region} onClose={onClose}>
       <div className={styles.detailHead}>
         <i style={{ background: depthColour(q.depth) }} aria-hidden="true" />
         <h2>{q.place ?? region}</h2>
@@ -611,7 +631,7 @@ function Detail({ q, onClose, when }: { q: RibbonQuake; onClose: () => void; whe
         {rows.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
       </dl>
       <a href={q.url} target="_blank" rel="noopener noreferrer" className={styles.usgs}>{k.d_usgs}<span className="ms" aria-hidden="true">open_in_new</span></a>
-    </div>
+    </DetailWindow>
   );
 }
 
@@ -640,7 +660,7 @@ function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }
     [k.v_number, String(v.n)],
   ];
   return (
-    <div className={styles.detail}>
+    <DetailWindow title={v.name} onClose={onClose}>
       <div className={styles.detailHead}>
         <Tri colour={VOLCANO_COLOURS[v.status]} size={14} />
         <h2>{v.name}</h2>
@@ -657,7 +677,7 @@ function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }
         {rows.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
       </dl>
       <a href={`https://volcano.si.edu/volcano.cfm?vn=${v.n}`} target="_blank" rel="noopener noreferrer" className={styles.usgs}>{k.v_gvp}<span className="ms" aria-hidden="true">open_in_new</span></a>
-    </div>
+    </DetailWindow>
   );
 }
 
@@ -710,7 +730,8 @@ const LAND = '#7A5C43', LAND_EDGE = '#C29A6B', SHOAL = '#2B5277', SEA = 'rgba(38
 /** Volcano triangles sit above the surface line: height by status (reported ones larger). */
 const triH = (v: RibbonVolcano) => (reported(v) ? 11 : 7);
 const BG = '#0B1220', GRID = 'rgba(190, 205, 230, .13)', TEXT = 'rgba(214, 224, 240, .82)', MUTED = 'rgba(190, 205, 230, .55)';
-const ZOOMS = [1, 2, 4, 8, 16, 32, 64];
+/** Profile zoom: ×1 shows the whole ribbon; ×1024 a stretch of a few tens of kilometres on a wide screen. */
+const ZOOMS = [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024];
 
 function Plot({ d, quakes, volcanoes, terrain, relief, period, fresh, selected, selectedV, onSelect, onSelectV, jump, now, onView }: {
   d: RibbonResponse; quakes: RibbonQuake[]; volcanoes: RibbonVolcano[]; terrain: TerrainResponse | null; relief: number;
