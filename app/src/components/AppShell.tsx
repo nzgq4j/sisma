@@ -19,7 +19,7 @@ import styles from '@/components/dash/dash.module.css';
 // Desktop (>= 1024px): side navigation; the dashboard, Map, Globe and Me (account dashboard) use the full width,
 // Science a centred column. Onboarding (first run) sits under the splash; the paywall sheet is shared by every tab.
 // On iPhone / iPad in the browser, InstallPrompt explains Add to Home Screen once (needed for web push on iOS).
-const FULL_WIDTH = ['/app', '/app/map', '/app/globe', '/app/me'];
+const FULL_WIDTH = ['/app', '/app/map', '/app/globe', '/app/me', '/app/science/ribbon']; // the ribbon page sets its own width (dashboard)
 const BLEED = ['/app/map', '/app/globe']; // edge to edge on phones and tablets too
 
 export function AppShell({ children }: { children: React.ReactNode }) {
