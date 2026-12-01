@@ -155,6 +155,8 @@ export function FireRibbonPage() {
   const [aPicker, setAPicker] = useState(false);
   const [choice, setChoice] = useState<null | 'time' | 'mag' | 'info'>(null);
   const [full, setFull] = useState(false);
+  // "About this view" (the notes and sources), in a sheet opened by the ⓘ button beside the title.
+  const [about, setAbout] = useState(false);
   // The stretch the profile shows (reported by it), for the linked map.
   const [view2d, setView2d] = useState<{ x0: number; x1: number } | null>(null);
   const onView = useCallback((x0: number, x1: number) => setView2d(v => (v && Math.abs(v.x0 - x0) < 1 && Math.abs(v.x1 - x1) < 1 ? v : { x0, x1 })), []);
@@ -258,17 +260,49 @@ export function FireRibbonPage() {
     </div>
   );
 
+  // The linked map and the analysis: below the ribbon view on the page (on wide screens, in their own cards), and
+  // inside the full-screen view when it is open.
+  const mapAndAnalysis = st.s === 'ready' ? (
+    <>
+      <div className={`${styles.mapCell} ${styles.tile}`}>
+        <RibbonMap view={view === '2d' ? view2d : { x0: win3.centre - win3.span / 2, x1: win3.centre + win3.span / 2 }}
+          corridor={{ leftKm: st.d.corridor.leftKm, rightKm: st.d.corridor.rightKm }}
+          quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []} selected={sel} selectedV={selV}
+          onPickQuake={showQuake} onPickVolcano={showVolcano} label={k.map_label} />
+        <p className={styles.hint3d}>{k.map_hint}</p>
+      </div>
+      {analysis !== 'off' && (
+        <div className={styles.tile}>
+          <RibbonAnalysis mode={analysis} d={st.d} quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={volcanoes} days={shownDays}
+            view={view === '2d' ? view2d : { x0: win3.centre - win3.span / 2, x1: win3.centre + win3.span / 2 }} onGoTo={goTo} history={history} />
+        </div>
+      )}
+    </>
+  ) : null;
+
   return (
-    <div className={data.page} style={plus ? { paddingBottom: PANEL_PEEK + 24 } : undefined}>
-      <h1 className={data.h1}>{k.h1} <span className={data.badge}>{k.plus}</span></h1>
+    <div className={`${data.page} ${styles.page}`} style={plus ? { paddingBottom: PANEL_PEEK + 24 } : undefined}>
+      <div className={styles.titleRow}>
+        <h1 className={data.h1}>{k.h1} <span className={data.badge}>{k.plus}</span></h1>
+        <button type="button" className={styles.iconBtn} onClick={() => setAbout(true)} aria-label={k.notes_h} aria-haspopup="dialog">
+          <span className="ms" aria-hidden="true">info</span>
+        </button>
+      </div>
+      <Sheet open={about} onClose={() => setAbout(false)} title={k.notes_h}>
+        <ul className={data.notes}>{[k.note_1, k.note_2, k.note_6, k.note_7, k.note_8, k.note_9, k.note_3, k.note_4, k.note_5].map(n => <li key={n}>{n}</li>)}</ul>
+        <p className={styles.source}>{k.source}</p>
+      </Sheet>
       <p className={data.lead}>{k.lead}</p>
       {!plus && locked}
       {plus && (
-        <section className={`${data.card} ${styles.card}`}>
+        <section className={`${data.card} ${styles.card} ${styles.dashSection}`}>
           {st.s === 'loading' && <p className={data.status}>{k.loading}</p>}
           {st.s === 'error' && <p className={data.status} role="alert">{k.error}</p>}
           {st.s === 'ready' && (
-            <>
+            <div className={styles.dash}>
+              {/* Wide screens (styles.dash): the ribbon view across the top, the map and analysis below on the left, the
+                  key, the selection and the lists on the right. Narrower screens: one column, as before. */}
+              <div className={`${styles.dashTop} ${styles.tile}`}>
               {history && hst.s === 'ready' && (
                 <Player from={hst.d.from} to={hst.d.to} head={pb.head} setHead={pb.setHead} playing={pb.playing} play={pb.play} pause={pb.pause}
                   speed={pb.speed} setSpeed={pb.setSpeed} trail={trail} setTrail={setTrail} shown={hShown.length} when={when} onInfo={() => setChoice('info')} />
@@ -295,24 +329,21 @@ export function FireRibbonPage() {
                   onSelect={pickQuake} onSelectV={pickVolcano} />
               )}
               </div>
-              <RibbonMap view={view === '2d' ? view2d : { x0: win3.centre - win3.span / 2, x1: win3.centre + win3.span / 2 }}
-                corridor={{ leftKm: st.d.corridor.leftKm, rightKm: st.d.corridor.rightKm }}
-                quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []} selected={sel} selectedV={selV}
-                onPickQuake={showQuake} onPickVolcano={showVolcano} label={k.map_label} />
-              <p className={styles.hint3d}>{k.map_hint}</p>
-              {analysis !== 'off' && (
-                <RibbonAnalysis mode={analysis} d={st.d} quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={volcanoes} days={shownDays}
-                  view={view === '2d' ? view2d : { x0: win3.centre - win3.span / 2, x1: win3.centre + win3.span / 2 }} onGoTo={goTo} history={history} />
-              )}
+              {full && mapAndAnalysis}
               </div>
+              </div>
+              <div className={styles.dashMain}>
+                {!full && mapAndAnalysis}
+              </div>
+              <div className={styles.dashSide}>
               <RibbonSearch open={searching} onClose={() => setSearching(false)} quakes={history ? hAll : liveQuakes} volcanoes={volcanoes}
                 onPickQuake={showQuake} onPickVolcano={showVolcano} when={when} />
-              <Key volcanoes={vst.s === 'ready'} terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]} />
+              <div className={styles.tile}><Key volcanoes={vst.s === 'ready'} terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]} /></div>
               {quakes.length === 0 && <p className={data.status}>{k.none}</p>}
               {selected && <Detail q={selected} onClose={() => setSel(null)} when={when} />}
               {selectedV && <VolcanoDetail v={selectedV} onClose={() => setSelV(null)} />}
               {active.length > 0 && (
-                <div className={styles.largest}>
+                <div className={`${styles.largest} ${styles.tile}`}>
                   <h2>{k.active_h}</h2>
                   <ul>
                     {active.map(v => (
@@ -328,7 +359,7 @@ export function FireRibbonPage() {
                 </div>
               )}
               {largest.length > 0 && (
-                <div className={styles.largest}>
+                <div className={`${styles.largest} ${styles.tile}`}>
                   <h2>{k.largest}</h2>
                   <ul>
                     {largest.map(q => (
@@ -343,7 +374,8 @@ export function FireRibbonPage() {
                   </ul>
                 </div>
               )}
-            </>
+              </div>
+            </div>
           )}
         </section>
       )}
@@ -461,11 +493,6 @@ export function FireRibbonPage() {
           </div>
         </PullPanel>
       )}
-      <section className={data.card}>
-        <h2>{k.notes_h}</h2>
-        <ul className={data.notes}>{[k.note_1, k.note_2, k.note_6, k.note_7, k.note_8, k.note_9, k.note_3, k.note_4, k.note_5].map(n => <li key={n}>{n}</li>)}</ul>
-        <p className={styles.source}>{k.source}</p>
-      </section>
     </div>
   );
 }
