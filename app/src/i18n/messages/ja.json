@@ -333,6 +333,7 @@
     "save": "保存",
     "continue_google": "Google で続行",
     "or_email": "またはメールアドレスで",
+    "use_email": "メールアドレスを使う",
     "oauth_error": "Google でサインインできませんでした。もう一度お試しください。",
     "password": "パスワード",
     "password_p": "メールアドレスとパスワードでサインインします。",

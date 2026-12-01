@@ -226,7 +226,7 @@ export const TOPICS: Topic[] = [
       <>
       <div className={s.pair}>
         <div>
-          <p>Go to <Ui>Me</Ui> and tap <Ui>Sign in</Ui>. You can use Google or your email and a password.</p>
+          <p>Go to <Ui>Me</Ui> and tap <Ui>Sign in</Ui>. You can use Google or your email and a password. In the Android app, tap <Ui>Use email instead</Ui> under the Google button to sign in or create an account with your email.</p>
           <h3>Create an account with email</h3>
           <ol className={s.steps}>
             <li>Tap <Ui>Create an account</Ui> at the bottom of the sign-in sheet.</li>
@@ -491,7 +491,7 @@ export const TOPICS: Topic[] = [
           <p>Wait a few minutes and check your spam or promotions folder. Make sure you typed the address you signed up with. For your privacy, sisma says it sent a reset link even when no account uses that address.</p>
         </Faq>
         <Faq q="Google sign-in doesn’t work">
-          <p>In the Android app, make sure you’re signed in to a Google account on the phone (Settings → Passwords &amp; accounts) and that Google Play services are up to date. On the web, allow pop-ups and third-party sign-in for sisma.io. You can always sign in with email instead.</p>
+          <p>In the Android app, make sure you’re signed in to a Google account on the phone (Settings → Passwords &amp; accounts) and that Google Play services are up to date. On the web, allow pop-ups and third-party sign-in for sisma.io. You can always sign in with email instead (in the Android app, tap <Ui>Use email instead</Ui>).</p>
         </Faq>
         <Faq q="“For your security, sign out and sign in again”">
           <p>Changing a password needs a recent sign-in. Tap <Ui>Sign out</Ui>, sign back in, then change it.</p>

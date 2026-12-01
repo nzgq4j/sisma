@@ -333,6 +333,7 @@
     "save": "Enregistrer",
     "continue_google": "Continuer avec Google",
     "or_email": "ou utilisez votre e-mail",
+    "use_email": "Utiliser plutôt l’e-mail",
     "oauth_error": "Impossible de se connecter avec Google. Veuillez réessayer.",
     "password": "Mot de passe",
     "password_p": "Connectez-vous avec votre e-mail et votre mot de passe.",

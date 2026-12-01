@@ -333,6 +333,7 @@
     "save": "Simpan",
     "continue_google": "Lanjutkan dengan Google",
     "or_email": "atau gunakan email Anda",
+    "use_email": "Gunakan email",
     "oauth_error": "Tidak dapat masuk dengan Google. Silakan coba lagi.",
     "password": "Kata sandi",
     "password_p": "Masuk dengan email dan kata sandi Anda.",

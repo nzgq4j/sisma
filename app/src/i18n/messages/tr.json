@@ -333,6 +333,7 @@
     "save": "Kaydet",
     "continue_google": "Google ile devam et",
     "or_email": "veya e-postanı kullan",
+    "use_email": "Bunun yerine e-posta kullan",
     "oauth_error": "Google ile giriş yapılamadı. Lütfen tekrar dene.",
     "password": "Şifre",
     "password_p": "E-postan ve şifrenle giriş yap.",
