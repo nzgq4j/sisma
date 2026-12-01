@@ -333,12 +333,18 @@ def build():
     per = lambda key: {l: text[l][key] for l in LANGS}
     shared = lambda key: {l: SHARED[l][key] for l in LANGS}
     notice = kind == 'notice'
+    # Confirm sign up links straight to sisma.io/app/me with the token hash (not Supabase's verify URL), so Android
+    # opens it in the app (App Links match sisma.io/app; the first hop of {{ .ConfirmationURL }} is supabase.co). The
+    # page, in the app or a browser, finishes it with verifyOtp (lib/oauth.ts finishOAuthReturn). A plan chosen before
+    # signing up rides along as ?upgrade= (user metadata `upgrade`, set at sign-up).
+    link = (f'{SITE}/app/me?token_hash={{{{ .TokenHash }}}}&type=email{{{{ if .Data.upgrade }}}}&upgrade={{{{ .Data.upgrade }}}}{{{{ end }}}}'
+            if name == 'confirmation' else '{{ .ConfirmationURL }}')
     after = (f"""              <tr><td style="padding:0 32px 32px;font-family:{FONT};font-size:13px;line-height:20px;color:{INK2};">
                 <strong style="color:#EE4266;">{choose(shared('wasnt'))}</strong> {choose(shared('secure'))}
               </td></tr>
 """ if notice else f"""              <tr><td style="padding:0 32px 32px;font-family:{FONT};font-size:13px;line-height:20px;color:{INK2};">
                 {choose(shared('fallback'))}<br>
-                <a href="{{{{ .ConfirmationURL }}}}" target="_blank" style="color:{VIOLET};word-break:break-all;">{{{{ .ConfirmationURL }}}}</a>
+                <a href="{link}" target="_blank" style="color:{VIOLET};word-break:break-all;">{link}</a>
               </td></tr>
 """)
     html = LAYOUT.format(
@@ -348,7 +354,7 @@ def build():
       kicker=choose(shared('notice') if notice else per('kicker')),
       heading=choose({l: hl(v) for l, v in per('heading').items()}),
       body=choose({l: strong(v) for l, v in per('body').items()}),
-      href=f'{SITE}/app/me' if notice else '{{ .ConfirmationURL }}',
+      href=f'{SITE}/app/me' if notice else link,
       button=choose(shared('dash') if notice else per('button')),
       button_pad=24, after=after,
       footer=choose(shared('notice_footer') if notice else per('footer')),
