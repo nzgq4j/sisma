@@ -164,9 +164,10 @@ describe('pickerSkipActive', () => {
 });
 
 describe('emailLinkToken', () => {
-  it('reads only sign-up confirmation links', () => {
+  it('reads sign-up confirmation and password reset links, nothing else', () => {
     expect(emailLinkToken(new URL('https://sisma.io/app/me?token_hash=X&type=email'))).toEqual({ token_hash: 'X', type: 'email' });
-    expect(emailLinkToken(new URL('https://sisma.io/app/me?token_hash=X&type=recovery'))).toBeNull();
+    expect(emailLinkToken(new URL('https://sisma.io/app/me?token_hash=X&type=recovery'))).toEqual({ token_hash: 'X', type: 'recovery' });
+    expect(emailLinkToken(new URL('https://sisma.io/app/me?token_hash=X&type=invite'))).toBeNull();
     expect(emailLinkToken(new URL('https://sisma.io/app/me?type=email'))).toBeNull();
   });
 });

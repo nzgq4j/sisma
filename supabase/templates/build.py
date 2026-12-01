@@ -337,8 +337,10 @@ def build():
     # opens it in the app (App Links match sisma.io/app; the first hop of {{ .ConfirmationURL }} is supabase.co). The
     # page, in the app or a browser, finishes it with verifyOtp (lib/oauth.ts finishOAuthReturn). A plan chosen before
     # signing up rides along as ?upgrade= (user metadata `upgrade`, set at sign-up).
+    # Reset password likewise links to sisma.io with type=recovery: verifying it signs in and opens "Set a new password".
     link = (f'{SITE}/app/me?token_hash={{{{ .TokenHash }}}}&type=email{{{{ if .Data.upgrade }}}}&upgrade={{{{ .Data.upgrade }}}}{{{{ end }}}}'
-            if name == 'confirmation' else '{{ .ConfirmationURL }}')
+            if name == 'confirmation' else f'{SITE}/app/me?token_hash={{{{ .TokenHash }}}}&type=recovery'
+            if name == 'recovery' else '{{ .ConfirmationURL }}')
     after = (f"""              <tr><td style="padding:0 32px 32px;font-family:{FONT};font-size:13px;line-height:20px;color:{INK2};">
                 <strong style="color:#EE4266;">{choose(shared('wasnt'))}</strong> {choose(shared('secure'))}
               </td></tr>

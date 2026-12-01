@@ -26,6 +26,9 @@ Authentication → Emails → Security.
 Variables used: `{{ .ConfirmationURL }}` (one-time links), `{{ .TokenHash }}` and `{{ .Data.upgrade }}` (Confirm sign
 up), `{{ .Email }}`, `{{ .NewEmail }}` (change email), `{{ .OldEmail }}` (email changed), `{{ .Data.locale }}`.
 
+**Reset password** works the same way: `https://sisma.io/app/me?token_hash={{ .TokenHash }}&type=recovery`; the page
+verifies it and opens Set a new password.
+
 **Confirm sign up links to sisma.io, not Supabase:** `https://sisma.io/app/me?token_hash={{ .TokenHash }}&type=email`
 (plus `&upgrade=…` when a plan was chosen before signing up). Supabase's `{{ .ConfirmationURL }}` starts at
 supabase.co, so Android opened it in the browser; a sisma.io/app link is an App Link, so the phone opens it in the app
