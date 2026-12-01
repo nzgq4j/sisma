@@ -174,15 +174,21 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
   const [status, setStatus] = useState<Status>('idle');
   const [err, setErr] = useState<string | null>(null);
   // null until the enabled providers are known. The Android app assumes Google from the start, so the email form
-  // never flashes before the Google-only sheet; it appears only if Supabase reports Google switched off.
+  // never flashes before the Google-first sheet; it shows straight away only if Supabase reports Google switched off.
   const [providers, setProviders] = useState<string[] | null>(null);
   useEffect(() => { if (open) void enabledProviders().then(setProviders); }, [open]);
-  const googleOnly = isAndroidApp() && (providers === null || providers.includes('google'));
+  const androidGoogle = isAndroidApp() && (providers === null || providers.includes('google'));
+  // Android app: Google first, with email and password one tap away ("Use email instead"), for accounts made with an
+  // email on the web and for people who'd rather not use their Google account.
+  const [emailOpen, setEmailOpen] = useState(false);
+  const googleOnly = androidGoogle && !emailOpen;
+  const emailRef = useRef<HTMLInputElement>(null);
+  const openEmail = () => { setEmailOpen(true); setErr(null); requestAnimationFrame(() => emailRef.current?.focus()); };
   // iOS app: Sign in with Apple, Google once its iOS client exists (lib/oauth.ts iosSignIns), and email and password.
   // The browser sign-in can't hand its result back to the iOS app, so Google is shown there only natively.
   const ios = isIosApp() ? iosSignIns() : [];
   const showApple = ios.includes('apple') && (providers === null || providers.includes('apple'));
-  const showGoogle = isIosApp() ? ios.includes('google') && !!providers?.includes('google') : googleOnly || !!providers?.includes('google');
+  const showGoogle = isIosApp() ? ios.includes('google') && !!providers?.includes('google') : androidGoogle || !!providers?.includes('google');
   // Closed from outside while waiting on an email (signed in from another tab): start afresh next time, as close() does.
   useEffect(() => { if (!open && (status === 'signup_sent' || status === 'reset_sent')) void Promise.resolve().then(() => { setStatus('idle'); setPassword(''); }); }, [open, status]);
   // Read on click (`location` doesn't exist while prerendering). A plan chosen before signing up travels in the
@@ -248,7 +254,8 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
           ) : (
             <form onSubmit={submit} className={styles.form}>
               {/* Google first, also when creating an account (it creates one on first use); email and password below.
-                  In the Android app, Google only (when Google is switched on in Supabase; otherwise email and password). */}
+                  In the Android app, Google with a "Use email instead" link that opens the email form (when Google is
+                  switched on in Supabase; otherwise email and password straight away). */}
               {showApple && (
                 <button type="button" className={styles.apple} onClick={() => void social('apple')} disabled={status === 'oauth'}>
                   <AppleMark />{a.continue_apple}
@@ -260,14 +267,16 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
                   <button type="button" className={styles.google} onClick={() => void social('google')} disabled={status === 'oauth'}>
                     <GoogleMark />{a.continue_google}
                   </button>
-                  {googleOnly ? (err && <p className={styles.err} role="alert">{err}</p>)
-                    : <div className={styles.or} aria-hidden="true"><span>{a.or_email}</span></div>}
+                  {googleOnly ? (<>
+                    {err && <p className={styles.err} role="alert">{err}</p>}
+                    <button type="button" className={`${styles.linkBtn} ${styles.useEmail}`} onClick={openEmail}>{a.use_email}</button>
+                  </>) : <div className={styles.or} aria-hidden="true"><span>{a.or_email}</span></div>}
                 </>
               )}
               {!googleOnly && <>
               <p className={styles.p}>{mode === 'password' ? a.password_p : a.signup_p}</p>
               <label className={styles.label} htmlFor="sisma-email">{a.email}</label>
-              <input id="sisma-email" className={styles.input} type="email" inputMode="email" autoComplete="email" required
+              <input ref={emailRef} id="sisma-email" className={styles.input} type="email" inputMode="email" autoComplete="email" required
                 placeholder={a.email_ph} value={email} onChange={e => setEmail(e.target.value)} />
               <label className={styles.label} htmlFor="sisma-password">{a.password}</label>
               <div className={styles.pwWrap}>

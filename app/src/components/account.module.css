@@ -32,4 +32,5 @@
 .eye { position: absolute; right: 4px; top: 4px; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--ink2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .eye :global(.ms) { font-size: 22px; }
 .hint { margin: -4px 0 0; font-size: 13px; color: var(--ink2); }
+.useEmail { align-self: center; }
 .links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
