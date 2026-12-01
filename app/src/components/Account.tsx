@@ -7,7 +7,7 @@ import { disablePush } from '@/lib/push-client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { User } from '@supabase/supabase-js';
 import { enabledProviders, supabaseBrowser } from '@/lib/supabase-browser';
-import { errorCode, iosSignIns, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
+import { errorCode, finishEmailLinkOnLoad, iosSignIns, listenForOAuthReturn, reportOAuthError, startOAuth } from '@/lib/oauth';
 import { justCreatedBySocial, markKept, wasKept } from '@/lib/new-account';
 import { isAndroidApp, isIosApp } from '@/lib/native';
 import { clearPendingUpgrade, peekPendingUpgrade } from '@/lib/pending-upgrade';
@@ -88,8 +88,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     void Promise.resolve().then(() => setNewAcct(ask ? user : null));
   }, [user]);
 
-  // Android app: finish a Google sign-in that returned from the phone's browser.
+  // Android app: finish a Google sign-in that returned from the phone's browser, or the confirmation email's link.
   useEffect(() => listenForOAuthReturn(sb), [sb]);
+  // The confirmation email's link opened this page (?token_hash=…): sign in with it.
+  useEffect(() => finishEmailLinkOnLoad(sb), [sb]);
 
   // Signed in elsewhere (e.g. the confirmation link opened in another tab): the sign-in sheet left open here, waiting
   // on the email, has nothing left to do.
@@ -214,7 +216,10 @@ function SignInSheet({ open, onClose, onCancel }: { open: boolean; onClose: () =
     const mail = email.trim();
     if (mode === 'password') void run(() => sb.auth.signInWithPassword({ email: mail, password }), 'close');
     else void run(async () => {
-      const r = await sb.auth.signUp({ email: mail, password, options: { emailRedirectTo: redirect(), data: { locale } } });
+      // `upgrade` puts a plan chosen before signing up into the confirmation link (supabase/templates, ?upgrade=), so
+      // checkout continues even when the link is opened on another device.
+      const up = peekPendingUpgrade();
+      const r = await sb.auth.signUp({ email: mail, password, options: { emailRedirectTo: redirect(), data: { locale, ...(up ? { upgrade: up } : {}) } } });
       if (!r.error && r.data.session) { setPassword(''); onClose(); return { error: null }; } // email confirmation is off
       return r;
     }, 'signup_sent');

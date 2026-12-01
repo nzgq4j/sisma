@@ -25,7 +25,10 @@ interface CapPlugins {
       result: { idToken?: string | null; authorizationCode?: string; profile?: { givenName?: string | null; familyName?: string | null } };
     }>;
   };
-  App?: { addListener: (e: 'appUrlOpen', cb: (d: { url: string }) => void) => Promise<{ remove: () => void }> | { remove: () => void } };
+  App?: {
+    addListener: (e: 'appUrlOpen', cb: (d: { url: string }) => void) => Promise<{ remove: () => void }> | { remove: () => void };
+    getLaunchUrl?: () => Promise<{ url?: string } | undefined>;
+  };
 }
 function capacitor(): CapPlugins | null {
   const cap = (window as { Capacitor?: { isNativePlatform?: () => boolean; Plugins?: CapPlugins } }).Capacitor;
@@ -192,22 +195,53 @@ async function browserOAuth(sb: SupabaseClient, browser: NonNullable<CapPlugins[
   return 'redirected';
 }
 
+/** The email link that confirms a new account: https://sisma.io/app/me?token_hash=…&type=email (supabase/templates). */
+export function emailLinkToken(u: URL): { token_hash: string; type: 'email' | 'signup' } | null {
+  const th = u.searchParams.get('token_hash'), type = u.searchParams.get('type');
+  return th && (type === 'email' || type === 'signup') ? { token_hash: th, type } : null;
+}
+// The last email link finished on this device: a link is single use, and the app can be handed the same one again
+// (App.getLaunchUrl keeps the link that started the app; a page can be reloaded with it still in the address).
+const LINK_KEY = 'sisma.emailLink';
+const linkSeen = (th: string) => { try { return localStorage.getItem(LINK_KEY) === th; } catch { return false; } };
+const markLink = (th: string) => { try { localStorage.setItem(LINK_KEY, th); } catch { /* storage unavailable */ } };
+
 /**
- * Android app: finishes a sign-in whose return link (https://sisma.io/app/me…) Android handed to the app. Supabase puts
- * the session in the fragment (#access_token=…&refresh_token=…) or, for PKCE, a ?code; the app is usually already on
- * /app/me, so loading the link would only change the fragment and never reach supabase-js. The session is set here
- * instead. Errors go to the server log (no tokens). Other links on that path are simply loaded.
+ * Finishes a sign-in link: Google's return in the Android app, or the confirmation email's link (in the app or a
+ * browser). Supabase puts a Google session in the fragment (#access_token=…&refresh_token=…) or, for PKCE, a ?code;
+ * the confirmation email carries ?token_hash=…&type=email, verified here with verifyOtp (the link opens sisma.io
+ * directly, so Android hands it to the app). The app is usually already on /app/me, so loading the link would never
+ * reach supabase-js: the session is set here instead. Errors go to the server log (no tokens). Other links on that path
+ * are simply loaded.
  */
 export async function finishOAuthReturn(sb: SupabaseClient, u: URL): Promise<'signed_in' | 'error' | 'loaded'> {
   const h = new URLSearchParams(u.hash.replace(/^#/, '')), q = u.searchParams;
   const problem = h.get('error_description') ?? q.get('error_description') ?? h.get('error') ?? q.get('error');
-  const at = h.get('access_token'), rt = h.get('refresh_token'), code = q.get('code');
-  if (!problem && !(at && rt) && !code) { location.href = u.toString(); return 'loaded'; }
+  const at = h.get('access_token'), rt = h.get('refresh_token'), code = q.get('code'), otp = emailLinkToken(u);
+  if (!problem && !(at && rt) && !code && !otp) { location.href = u.toString(); return 'loaded'; }
+  // What stays in the address: on the page the link opened (a browser), anything else it carries, such as ?upgrade=
+  // for checkout; in the app, which was already open elsewhere, just /app/me.
+  const rest = new URL(u.toString());
+  for (const k of ['token_hash', 'type', 'code', 'error', 'error_code', 'error_description']) rest.searchParams.delete(k);
+  const clean = OAUTH_RETURN_PATH + (u.toString() === location.href ? rest.search : '');
+  if (otp && linkSeen(otp.token_hash)) { history.replaceState(null, '', clean); return 'loaded'; }
   let error: { message: string } | null = problem ? { message: problem } : null;
-  if (!error) ({ error } = at && rt ? await sb.auth.setSession({ access_token: at, refresh_token: rt }) : await sb.auth.exchangeCodeForSession(code!));
-  if (error) { reportOAuthError({ code: 'return', message: error.message }); return 'error'; }
-  history.replaceState(null, '', OAUTH_RETURN_PATH); // the tokens leave the address
+  if (!error && otp) { markLink(otp.token_hash); ({ error } = await sb.auth.verifyOtp(otp)); }
+  else if (!error) ({ error } = at && rt ? await sb.auth.setSession({ access_token: at, refresh_token: rt }) : await sb.auth.exchangeCodeForSession(code!));
+  if (error) {
+    reportOAuthError({ code: otp ? 'email_link' : 'return', message: error.message });
+    if (otp) history.replaceState(null, '', clean); // a used or expired link: off the address, so a reload doesn't retry
+    return 'error';
+  }
+  history.replaceState(null, '', clean); // the tokens leave the address
   return 'signed_in';
+}
+
+/** A page opened from the confirmation email (a browser, or the app's own page): finish it. */
+export function finishEmailLinkOnLoad(sb: SupabaseClient | null) {
+  if (!sb || typeof window === 'undefined') return;
+  const u = new URL(location.href);
+  if (u.pathname.startsWith(OAUTH_RETURN_PATH) && emailLinkToken(u)) void finishOAuthReturn(sb, u).catch(e => reportOAuthError(e));
 }
 
 /** Android app: when sign-in finishes in the browser and Android opens our return link in the app, finish it here. */
@@ -215,12 +249,19 @@ export function listenForOAuthReturn(sb: SupabaseClient | null): () => void {
   const native = capacitor();
   if (!native?.App || !sb) return () => {};
   let handle: { remove: () => void } | undefined;
+  const parse = (url: string) => { try { const u = new URL(url); return u.origin === location.origin && u.pathname.startsWith(OAUTH_RETURN_PATH) ? u : null; } catch { return null; } };
   void Promise.resolve(native.App.addListener('appUrlOpen', ({ url }) => {
-    let u: URL;
-    try { u = new URL(url); } catch { return; } // not a URL we handle
-    if (u.origin !== location.origin || !u.pathname.startsWith(OAUTH_RETURN_PATH)) return;
+    const u = parse(url);
+    if (!u) return; // not a URL we handle
     void native.Browser?.close().catch(() => {});
     void finishOAuthReturn(sb, u).catch(e => reportOAuthError(e));
   })).then(h => { handle = h; });
+  // The app was closed and the confirmation email's link started it: the app opens on its usual page and the link is
+  // only kept as the launch URL. Only that link is handled here (finishOAuthReturn would load any other link, and the
+  // launch URL stays the same for as long as the app runs).
+  void native.App.getLaunchUrl?.().then(r => {
+    const u = r?.url ? parse(r.url) : null;
+    if (u && emailLinkToken(u)) void finishOAuthReturn(sb, u).catch(e => reportOAuthError(e));
+  }).catch(() => {});
   return () => handle?.remove();
 }

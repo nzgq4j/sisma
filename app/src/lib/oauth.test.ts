@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { errorCode, finishOAuthReturn, pickerSkipActive, PICKER_SKIP_MS, startOAuth } from './oauth';
+import { emailLinkToken, errorCode, finishOAuthReturn, pickerSkipActive, PICKER_SKIP_MS, startOAuth } from './oauth';
 
 describe('errorCode', () => {
   it('uses the plugin code, else the bracketed number in Google\'s message', () => {
@@ -70,9 +70,12 @@ describe('finishOAuthReturn', () => {
     g.location = { origin: 'https://sisma.io', href: '' };
     g.history = { replaceState: (_: unknown, __: string, url: string) => calls.push(`replace ${url}`) };
     g.fetch = async () => { calls.push('report'); return new Response(null, { status: 204 }); };
+    const store = new Map<string, string>();
+    g.localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => { store.set(k, v); } };
     const sb = { auth: {
       setSession: async (s: { access_token: string; refresh_token: string }) => { calls.push(`set ${s.access_token} ${s.refresh_token}`); return { error: null }; },
       exchangeCodeForSession: async (c: string) => { calls.push(`code ${c}`); return { error: null }; },
+      verifyOtp: async (o: { token_hash: string; type: string }) => { calls.push(`otp ${o.token_hash} ${o.type}`); return { error: o.token_hash === 'BAD' ? { message: 'expired' } : null }; },
     } } as unknown as Parameters<typeof finishOAuthReturn>[0];
     return { calls, sb };
   };
@@ -93,6 +96,27 @@ describe('finishOAuthReturn', () => {
     expect(calls).toEqual(['report']);
     expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me?upgrade=year'))).toBe('loaded');
     expect((globalThis as unknown as { location: { href: string } }).location.href).toBe('https://sisma.io/app/me?upgrade=year');
+  });
+  it('verifies the confirmation email link once, keeping ?upgrade on the page the link opened', async () => {
+    const { calls, sb } = setup();
+    const link = 'https://sisma.io/app/me?token_hash=TH1&type=email&upgrade=yearly';
+    (globalThis as unknown as { location: { href: string } }).location.href = link;
+    expect(await finishOAuthReturn(sb, new URL(link))).toBe('signed_in');
+    expect(calls).toEqual(['otp TH1 email', 'replace /app/me?upgrade=yearly']);
+    // The same link again (the app's launch URL, a reload): not sent to Supabase a second time.
+    expect(await finishOAuthReturn(sb, new URL(link))).toBe('loaded');
+    expect(calls.filter(c => c.startsWith('otp'))).toHaveLength(1);
+  });
+  it('in the app (open on another page), signs in from the link and leaves just /app/me', async () => {
+    const { calls, sb } = setup();
+    (globalThis as unknown as { location: { href: string } }).location.href = 'https://sisma.io/app/map';
+    expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me?token_hash=TH2&type=email&upgrade=yearly'))).toBe('signed_in');
+    expect(calls).toEqual(['otp TH2 email', 'replace /app/me']);
+  });
+  it('reports a used or expired email link and takes it off the address', async () => {
+    const { calls, sb } = setup();
+    expect(await finishOAuthReturn(sb, new URL('https://sisma.io/app/me?token_hash=BAD&type=email'))).toBe('error');
+    expect(calls).toEqual(['otp BAD email', 'report', 'replace /app/me']);
   });
 });
 
@@ -135,5 +159,14 @@ describe('pickerSkipActive', () => {
     expect(pickerSkipActive(null, now)).toBe(false);
     expect(pickerSkipActive('garbage', now)).toBe(false);
     expect(pickerSkipActive(String(now + 3600_000), now)).toBe(false); // a clock that went back: try the picker
+  });
+
+});
+
+describe('emailLinkToken', () => {
+  it('reads only sign-up confirmation links', () => {
+    expect(emailLinkToken(new URL('https://sisma.io/app/me?token_hash=X&type=email'))).toEqual({ token_hash: 'X', type: 'email' });
+    expect(emailLinkToken(new URL('https://sisma.io/app/me?token_hash=X&type=recovery'))).toBeNull();
+    expect(emailLinkToken(new URL('https://sisma.io/app/me?type=email'))).toBeNull();
   });
 });

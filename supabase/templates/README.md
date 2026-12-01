@@ -23,8 +23,14 @@ Authentication → Emails → Security.
 | Password changed (security) | `password_changed.html` | `subjects/password_changed.txt` | Your sisma password was changed |
 | Email address changed (security) | `email_changed.html` | `subjects/email_changed.txt` | Your sisma email address was changed |
 
-Variables used: `{{ .ConfirmationURL }}` (one-time links), `{{ .Email }}`, `{{ .NewEmail }}` (change email),
-`{{ .OldEmail }}` (email changed), `{{ .Data.locale }}`. Security notices link to https://sisma.io/app/me and end
+Variables used: `{{ .ConfirmationURL }}` (one-time links), `{{ .TokenHash }}` and `{{ .Data.upgrade }}` (Confirm sign
+up), `{{ .Email }}`, `{{ .NewEmail }}` (change email), `{{ .OldEmail }}` (email changed), `{{ .Data.locale }}`.
+
+**Confirm sign up links to sisma.io, not Supabase:** `https://sisma.io/app/me?token_hash={{ .TokenHash }}&type=email`
+(plus `&upgrade=…` when a plan was chosen before signing up). Supabase's `{{ .ConfirmationURL }}` starts at
+supabase.co, so Android opened it in the browser; a sisma.io/app link is an App Link, so the phone opens it in the app
+(and a computer in the browser). The page finishes it with `verifyOtp` (`lib/oauth.ts`, `finishOAuthReturn`). Deploy the
+app code before pasting this template: until then the link would land on a page that doesn't read it. Security notices link to https://sisma.io/app/me and end
 with what to do if the change wasn't the account owner.
 
 The non-English text was translated without native-speaker review; have it checked before launch.
