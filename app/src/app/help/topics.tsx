@@ -386,7 +386,7 @@ export const TOPICS: Topic[] = [
           <ol className={s.steps}>
             <li>Sign in and make sure you have sisma+.</li>
             <li>In <Ui>Me</Ui>, turn on <Ui>Push alerts</Ui>, or open <Ui>Alert rules</Ui> and turn on <em>Earthquake alerts</em>.</li>
-            <li>Under <em>Deliver via</em>, turn on <Ui>Notifications on this device</Ui> and allow notifications when asked. Turn the same switch off to stop alerts on this device.</li>
+            <li>Allow notifications when asked: turning alerts on also turns on notifications on this device. If they couldn’t be turned on, tap <Ui>Turn on notifications on this device</Ui> under <em>Deliver via</em>.</li>
             <li>Tap <Ui>Add an alert</Ui> and set it up (below). You can have up to 5.</li>
             <li>Tap <Ui>Send a test alert</Ui> to check this device receives them.</li>
           </ol>
@@ -405,7 +405,7 @@ export const TOPICS: Topic[] = [
       <p><strong>Watching</strong> also includes <strong>My location</strong> when your device shares its position: see <Link href="/help/locations">Saved locations</Link>.</p>
       <p>Alerts you received in the last 30 days are listed under <em>Alert history</em>.</p>
       <h3>Tsunami alerts</h3>
-      <p>Tsunami alerts are free for everyone who is signed in. In <Ui>Me</Ui>, turn on <Ui>Tsunami alerts</Ui> and tap <Ui>Turn on notifications on this device</Ui>. You get a notification when an official tsunami warning, threat, watch or advisory is issued for an earthquake within 1,000 km of one of your saved places. Quiet hours don’t apply, and each level is sent once per earthquake. My location counts too, as for other alerts.</p>
+      <p>Tsunami alerts are free for everyone who is signed in. In <Ui>Me</Ui>, turn on <Ui>Tsunami alerts</Ui> and allow notifications when asked. You get a notification when an official tsunami warning, threat, watch or advisory is issued for an earthquake within 1,000 km of one of your saved places. Quiet hours don’t apply, and each level is sent once per earthquake. My location counts too, as for other alerts.</p>
       <Callout kind="note"><p><strong>iPhone and iPad:</strong> web notifications only work after you add sisma to the Home Screen (Share → Add to Home Screen) and open it from there. The first time you open sisma in the browser on an iPhone or iPad, a pop-up shows these steps; tap <Ui>Not now</Ui> to see it again in two weeks or <Ui>Got it</Ui> to hide it.</p></Callout>
       </>
     ),
@@ -524,7 +524,7 @@ export const TOPICS: Topic[] = [
           <ol>
             <li>Check you have sisma+ and are signed in.</li>
             <li>In <Ui>Me</Ui> → <Ui>Alert rules</Ui>, check that alerts are on and that at least one alert is on and has places or areas.</li>
-            <li>Under <em>Deliver via</em>, check <Ui>Notifications on this device</Ui> is on, then tap <Ui>Send a test alert</Ui>.</li>
+            <li>Under <em>Deliver via</em>, check it says <em>This device will receive alerts</em>, then tap <Ui>Send a test alert</Ui>. If it doesn’t, tap <Ui>Turn on notifications on this device</Ui>.</li>
             <li>Android: Settings → Apps → sisma → Notifications must be allowed. Battery-saving settings can delay notifications; set sisma’s battery use to <em>Unrestricted</em>.</li>
             <li>Browser: notifications must be allowed for sisma.io. On iPhone and iPad, open sisma from the Home Screen.</li>
             <li>Quiet hours hold back alerts at night unless you let strong earthquakes through.</li>
