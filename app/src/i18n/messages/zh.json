@@ -488,6 +488,7 @@
     "need_location": "请在下方添加已保存地点，或选择国家或地区：提醒针对已保存地点附近或你所选区域内的地震。",
     "device_on": "此设备将接收提醒。",
     "device_enable": "在此设备上开启通知",
+    "device_label": "此设备上的通知",
     "device_blocked": "此浏览器的设置已阻止 sisma 的通知。",
     "device_unsupported": "此浏览器无法接收通知。",
     "device_ios": "在 iPhone 和 iPad 上，请先将 sisma 添加到主屏幕（分享 → 添加到主屏幕），再从主屏幕打开。",

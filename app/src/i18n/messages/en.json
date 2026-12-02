@@ -488,6 +488,7 @@
     "need_location": "Add a saved location below, or choose countries or regions: alerts are for quakes near your saved places or in the areas you pick.",
     "device_on": "This device will receive alerts.",
     "device_enable": "Turn on notifications on this device",
+    "device_label": "Notifications on this device",
     "device_blocked": "Notifications for sisma are blocked in this browser’s settings.",
     "device_unsupported": "This browser can’t receive notifications.",
     "device_ios": "On iPhone and iPad, add sisma to the Home Screen first (Share → Add to Home Screen), then open it from there.",

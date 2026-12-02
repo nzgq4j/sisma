@@ -83,7 +83,6 @@ export default function AlertsPage() {
 
       <div className={styles.sectionHead}><span>{k.deliver}</span></div>
       <div className={me.card}>
-        <div className={me.row}><span className="ms" aria-hidden="true">notifications</span><span className={me.grow}>{t('push')}</span></div>
         <AlertDevice />
       </div>
 

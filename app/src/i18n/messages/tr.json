@@ -488,6 +488,7 @@
     "need_location": "Aşağıdan bir konum kaydedin veya ülke ya da bölge seçin: uyarılar kayıtlı yerlerinize yakın veya seçtiğiniz bölgelerdeki depremler içindir.",
     "device_on": "Bu cihaz uyarı alacak.",
     "device_enable": "Bu cihazda bildirimleri aç",
+    "device_label": "Bu cihazda bildirimler",
     "device_blocked": "sisma bildirimleri bu tarayıcının ayarlarında engellenmiş.",
     "device_unsupported": "Bu tarayıcı bildirim alamıyor.",
     "device_ios": "iPhone ve iPad’de önce sisma’yı Ana Ekran’a ekleyin (Paylaş → Ana Ekrana Ekle), sonra oradan açın.",

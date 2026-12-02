@@ -488,6 +488,7 @@
     "need_location": "Tambahkan lokasi tersimpan di bawah, atau pilih negara atau wilayah: peringatan untuk gempa di dekat tempat tersimpan atau di area yang Anda pilih.",
     "device_on": "Perangkat ini akan menerima peringatan.",
     "device_enable": "Aktifkan notifikasi di perangkat ini",
+    "device_label": "Notifikasi di perangkat ini",
     "device_blocked": "Notifikasi sisma diblokir di pengaturan browser ini.",
     "device_unsupported": "Browser ini tidak dapat menerima notifikasi.",
     "device_ios": "Di iPhone dan iPad, tambahkan sisma ke Layar Utama terlebih dahulu (Bagikan → Tambah ke Layar Utama), lalu buka dari sana.",

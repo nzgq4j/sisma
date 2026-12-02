@@ -488,6 +488,7 @@
     "need_location": "Añade una ubicación guardada abajo o elige países o regiones: las alertas son para sismos cerca de tus lugares guardados o en las zonas que elijas.",
     "device_on": "Este dispositivo recibirá alertas.",
     "device_enable": "Activar notificaciones en este dispositivo",
+    "device_label": "Notificaciones en este dispositivo",
     "device_blocked": "Las notificaciones de sisma están bloqueadas en la configuración de este navegador.",
     "device_unsupported": "Este navegador no puede recibir notificaciones.",
     "device_ios": "En iPhone y iPad, primero añade sisma a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrelo desde allí.",
