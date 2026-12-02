@@ -42,8 +42,11 @@ const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.p
 const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 const webSupported = () => !!VAPID && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
-/** What this device can do right now, without prompting. */
-export async function pushState(): Promise<PushState> {
+/** What this device can do right now, without prompting. Gives up after 8 s (the switch then offers to try). */
+export function pushState(): Promise<PushState> {
+  return Promise.race([readPushState(), new Promise<PushState>(r => setTimeout(() => r('error'), 8000))]);
+}
+async function readPushState(): Promise<PushState> {
   const native = await nativeReady();
   if (native === 'app_update') return native;
   if (native) {
@@ -62,15 +65,31 @@ function b64ToBytes(b64: string) {
   return Uint8Array.from(s, c => c.charCodeAt(0));
 }
 
+/** How long Firebase (Android) or APNs (iOS) gets to hand over this device's token. */
+const REGISTER_TIMEOUT_MS = 20_000;
+
+/** A failure with the stage it happened in, for the server log (reportPushError). */
+class PushError extends Error { constructor(public stage: string, message: string) { super(message); } }
+
 async function nativeToken(push: NativePush): Promise<string> {
   await push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }).catch(() => {});
   return new Promise((resolve, reject) => {
     const subs: Promise<{ remove(): void }>[] = [];
-    const done = (f: () => void) => { subs.forEach(s => s.then(h => h.remove())); f(); };
+    let settled = false;
+    const done = (f: () => void) => { if (settled) return; settled = true; clearTimeout(timer); subs.forEach(s => s.then(h => h.remove()).catch(() => {})); f(); };
+    // Without an answer the switch would wait for ever (Firebase can fail without calling registrationError).
+    const timer = setTimeout(() => done(() => reject(new PushError('timeout', `no token after ${REGISTER_TIMEOUT_MS / 1000} s`))), REGISTER_TIMEOUT_MS);
     subs.push(push.addListener('registration', v => done(() => resolve(String(v.value)))));
-    subs.push(push.addListener('registrationError', () => done(() => reject(new Error('registration')))));
-    void push.register();
+    subs.push(push.addListener('registrationError', e => done(() => reject(new PushError('registration_error', String((e as { error?: unknown })?.error ?? JSON.stringify(e)))))));
+    Promise.resolve(push.register()).catch(e => done(() => reject(new PushError('register', String((e as Error)?.message ?? e)))));
   });
+}
+
+/** Sends why turning on notifications failed (stage and message only) to the server log. */
+function reportPushError(e: unknown) {
+  const stage = e instanceof PushError ? e.stage : 'enable';
+  const body = JSON.stringify({ stage, message: String((e as Error)?.message ?? e), platform: isIosApp() ? 'ios' : cap() ? 'android' : 'web' });
+  void fetch('/api/push/client-error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {});
 }
 
 async function save(accessToken: string, kind: 'fcm' | 'apns' | 'webpush', token: string, locale: string, units: string) {
@@ -101,7 +120,7 @@ export async function enablePush(accessToken: string, locale: string, units: str
     const sub = (await reg.pushManager.getSubscription()) ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64ToBytes(VAPID) }));
     await save(accessToken, 'webpush', JSON.stringify(sub.toJSON()), locale, units);
     return 'on';
-  } catch { return 'error'; }
+  } catch (e) { reportPushError(e); return 'error'; }
 }
 
 /** Re-sends this device's token with the current language and units (no prompt). */

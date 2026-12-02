@@ -494,6 +494,7 @@
     "device_ios": "iPhone ve iPad’de önce sisma’yı Ana Ekran’a ekleyin (Paylaş → Ana Ekrana Ekle), sonra oradan açın.",
     "device_app_update": "Bu telefonda uyarı almak için sisma uygulamasını güncelleyin.",
     "device_error": "Bu cihazda bildirimler açılamadı. Lütfen tekrar deneyin.",
+    "device_busy": "Bildirimler açılıyor…",
     "test": "Test uyarısı gönder",
     "test_sent": "Test uyarısı gönderildi",
     "test_failed": "Test uyarısı gönderilemedi.",

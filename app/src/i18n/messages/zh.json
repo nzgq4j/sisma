@@ -494,6 +494,7 @@
     "device_ios": "在 iPhone 和 iPad 上，请先将 sisma 添加到主屏幕（分享 → 添加到主屏幕），再从主屏幕打开。",
     "device_app_update": "请更新 sisma 应用以在此手机上接收提醒。",
     "device_error": "无法在此设备上开启通知，请重试。",
+    "device_busy": "正在开启通知…",
     "test": "发送测试提醒",
     "test_sent": "测试提醒已发送",
     "test_failed": "无法发送测试提醒。",

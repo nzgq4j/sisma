@@ -494,6 +494,7 @@
     "device_ios": "Su iPhone e iPad, aggiungi prima sisma alla schermata Home (Condividi → Aggiungi alla schermata Home), poi aprilo da lì.",
     "device_app_update": "Aggiorna l’app sisma per ricevere gli avvisi su questo telefono.",
     "device_error": "Impossibile attivare le notifiche su questo dispositivo. Riprova.",
+    "device_busy": "Attivazione delle notifiche…",
     "test": "Invia un avviso di prova",
     "test_sent": "Avviso di prova inviato",
     "test_failed": "Impossibile inviare l’avviso di prova.",

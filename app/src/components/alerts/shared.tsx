@@ -30,7 +30,8 @@ export function AlertDevice() {
         <span className={styles.switch} aria-hidden="true"><span /></span>
       </button>
       <div className={styles.deviceRow} aria-live="polite">
-        {msg[push.state] && <p className={on ? styles.okLine : push.state === 'error' ? styles.errLine : styles.hint}>{on && <span className="ms" aria-hidden="true">check_circle</span>}{msg[push.state]}</p>}
+        {push.busy && !on && <p className={styles.hint}>{n.device_busy}</p>}
+        {!push.busy && msg[push.state] && <p className={on ? styles.okLine : push.state === 'error' ? styles.errLine : styles.hint}>{on && <span className="ms" aria-hidden="true">check_circle</span>}{msg[push.state]}</p>}
         {on && (
           <button type="button" className={styles.smallBtn} onClick={() => void push.test()} disabled={push.busy || push.tested === 'sent'}>
             <span className="ms" aria-hidden="true">{push.tested === 'sent' ? 'check' : 'send'}</span>

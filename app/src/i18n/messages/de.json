@@ -494,6 +494,7 @@
     "device_ios": "Auf iPhone und iPad füge sisma zuerst zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm) und öffne es von dort.",
     "device_app_update": "Aktualisiere die sisma-App, um auf diesem Handy Alarme zu erhalten.",
     "device_error": "Mitteilungen konnten auf diesem Gerät nicht eingeschaltet werden. Bitte versuche es erneut.",
+    "device_busy": "Mitteilungen werden eingeschaltet …",
     "test": "Testalarm senden",
     "test_sent": "Testalarm gesendet",
     "test_failed": "Testalarm konnte nicht gesendet werden.",
