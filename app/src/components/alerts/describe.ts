@@ -6,14 +6,18 @@ const hhmm = (min: number) => `${String(Math.floor(min / 60)).padStart(2, '0')}:
 export const minutesToTime = hhmm;
 export const timeToMinutes = (v: string) => { const [h, m] = v.split(':').map(Number); return Number.isFinite(h) && Number.isFinite(m) ? h * 60 + m : null; };
 
-/** "Your saved places within 300 mi · Japan · Europe +2"; areas are named by the caller (countries / regions). */
-export function watchingLine(r: Rule, k: Msgs, dist: (km: number) => string, areaNames: string[], max = 2) {
-  const parts: string[] = [];
-  if (r.nearPlaces) parts.push(r.radiusKm ? k.near.replace('{d}', dist(r.radiusKm)) : k.near_any);
-  parts.push(...areaNames.slice(0, max));
-  if (!parts.length) return k.nothing;
-  const extra = areaNames.length - max;
-  return parts.join(' · ') + (extra > 0 ? ' ' + k.more.replace('{n}', String(extra)) : '');
+/** What a rule card shows under its name: one labelled line each for locations (the watched places, by name, and
+ *  the distance), countries and regions, only those that apply; "Nothing yet" when none does. */
+export function watchingRows(r: Rule, k: Msgs, dist: (km: number) => string, placeNames: string[], countries: string[], regions: string[], max = 3) {
+  const list = (names: string[]) => names.slice(0, max).join(', ') + (names.length > max ? ' ' + k.more.replace('{n}', String(names.length - max)) : '');
+  const rows: { label: string; value: string }[] = [];
+  if (r.nearPlaces) {
+    rows.push({ label: k.card_locations, value: !r.radiusKm ? k.near_any : placeNames.length ? k.near_names.replace('{places}', list(placeNames)).replace('{d}', dist(r.radiusKm)) : k.card_no_places });
+  }
+  if (countries.length) rows.push({ label: k.card_countries, value: list(countries) });
+  if (regions.length) rows.push({ label: k.card_regions, value: list(regions) });
+  if (!rows.length) rows.push({ label: k.watching, value: k.nothing });
+  return rows;
 }
 
 export function quietLine(r: Rule, k: Msgs) {

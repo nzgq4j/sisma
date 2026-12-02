@@ -3,6 +3,7 @@
 // rules as cards (each with its own on/off; tap to edit in ./rule), push delivery for this device, and the alerts
 // sent in the last 30 days. Free accounts see what sisma+ adds and the upgrade sheet; guests are asked to sign in.
 import Link from 'next/link';
+import { Fragment } from 'react';
 import { useRouter } from 'next/navigation';
 import { useT } from '@/i18n/I18nProvider';
 import { useApp } from '@/components/AppState';
@@ -14,7 +15,8 @@ import { timeAgo } from '@/components/QuakeRow';
 import { regionHref } from '@/components/QuakeDetail';
 import { AlertDevice, countryName } from '@/components/alerts/shared';
 import { useAlertHistory, useAlertRules, type Rule } from '@/components/alerts/useAlerts';
-import { quietLine, watchingLine } from '@/components/alerts/describe';
+import { quietLine, watchingRows } from '@/components/alerts/describe';
+import { rulePlaces } from '@/lib/alerts/match';
 import { TRIAL_DAYS, limits } from '@/lib/entitlements';
 import { snapRadius } from '@/lib/alert-radius';
 import type { WorldRegion } from '@/lib/world-regions';
@@ -95,7 +97,12 @@ function RuleCard({ rule, index, dim, onToggle }: { rule: Rule; index: number; d
   const { m, locale, nf } = useT();
   const k = m.rules;
   const u = useDistance();
-  const areas = [...rule.regions.map(r => m.wr[r as WorldRegion] ?? r), ...rule.countries.map(c => countryName(locale, c))];
+  const { places, locations } = useApp();
+  // The places this rule watches, by name (My location first), as in the rule editor.
+  const here = locations.find(l => l.fromDevice);
+  const all = [...(here ? [{ id: '@device', name: m.acct.my_location }] : []), ...places.map(p => ({ id: p.id, name: p.name }))];
+  const watching = watchingRows({ ...rule, radiusKm: snapRadius(rule.radiusKm, u.units) }, k, u.dist, rulePlaces(rule, all).map(p => p.name),
+    rule.countries.map(c => countryName(locale, c)), rule.regions.map(r => m.wr[r as WorldRegion] ?? r));
   return (
     <div className={styles.rule} data-off={!rule.enabled || dim ? '' : undefined}>
       <div className={styles.ruleHead}>
@@ -107,8 +114,9 @@ function RuleCard({ rule, index, dim, onToggle }: { rule: Rule; index: number; d
         </button>
       </div>
       <Link href={`/app/me/alerts/rule?id=${rule.id}`} className={styles.ruleBody}>
-        <span className={styles.label}>{k.watching}</span>
-        <span className={styles.value}>{watchingLine({ ...rule, radiusKm: snapRadius(rule.radiusKm, u.units) }, k, u.dist, areas)}</span>
+        {watching.map(w => (
+          <Fragment key={w.label}><span className={styles.label}>{w.label}</span><span className={styles.value}>{w.value}</span></Fragment>
+        ))}
         <span className={styles.label}>{k.minimum}</span>
         <span className={styles.value}>M{nf.format(rule.minMagnitude)}+</span>
         <span className={styles.label}>{k.quiet}</span>
