@@ -16,7 +16,13 @@
     </style>
 
 
+    <!-- Launch screen (Android splash screen API through androidx core-splashscreen, used by @capacitor/splash-screen):
+         brand violet with the white sisma mark; Android 12+ also shows the wordmark and tagline at the bottom
+         (values-v31). Held until the web splash, which looks the same, is painted. mobile/store/make-splash.mjs -->
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/sisma_violet</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_icon</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
         <item name="android:background">@drawable/splash</item>
     </style>
 </resources>
