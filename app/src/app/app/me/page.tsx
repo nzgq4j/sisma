@@ -25,6 +25,7 @@ import { setQuakeSounds, useQuakeSounds } from '@/components/QuakeSound';
 import { PRICES, TRIAL_DAYS, limits } from '@/lib/entitlements';
 import type { PlaceHit } from '@/lib/places';
 import { AlertDevice } from '@/components/alerts/shared';
+import { usePlaceName } from '@/components/usePlaceName';
 import styles from './me.module.css';
 
 // Earthquake data, then GeoNames for the place names ("27 km SSE of …", lib/quakes/nearest-place.ts; CC BY 4.0).
@@ -214,13 +215,28 @@ function TsunamiAlerts() {
 }
 
 function Locations({ onLocked }: { onLocked: () => void }) {
-  const { t, m } = useT();
+  const { t, m, locale } = useT();
   const a = m.acct;
-  const { plan, locations, active, setActive, locateMe, removePlace, canAddPlace } = useApp();
+  const { plan, locations, active, setActive, locateHere, chooseDevice, places, removePlace, canAddPlace } = useApp();
   const { user } = useAccount();
   const [loc, setLoc] = useState<LocateResult | 'busy' | null>(null);
   const [addOpen, setAddOpen] = useState(false);
-  const hasDevice = locations.some(l => l.fromDevice);
+  // "Use my current location": find the position, then ask whether it is home (HomeSheet). A saved place within about
+  // 2 km is simply chosen: that place is already the home. When the position is already known (location allowed
+  // earlier), "Save as my home location" under My location asks the same.
+  const [home, setHome] = useState<{ lat: number; lon: number } | null>(null);
+  const findHome = async () => {
+    setLoc('busy');
+    const r = await locateHere();
+    if (typeof r === 'string') { setLoc(r); return; }
+    setLoc('ok');
+    const at = { lat: Math.round(r.lat * 100) / 100, lon: Math.round(r.lon * 100) / 100 };
+    const i = locations.findIndex(l => !l.fromDevice && !l.fallback && Math.abs(l.lat - at.lat) < 0.02 && Math.abs(l.lon - at.lon) < 0.02);
+    if (i >= 0) setActive(i); else setHome(at);
+  };
+  const device = locations.find(l => l.fromDevice);
+  const deviceName = usePlaceName(device ? { lat: device.lat, lon: device.lon } : null, locale);
+  const hasDevice = !!device;
   const shown = locations.filter(l => !l.fallback);
   const atPlusLimit = !canAddPlace && plan === 'plus';
   return (
@@ -236,6 +252,7 @@ function Locations({ onLocked }: { onLocked: () => void }) {
                 <span className="ms" aria-hidden="true" style={{ color: l.fromDevice ? 'var(--mint-text)' : undefined }}>{l.fromDevice ? 'my_location' : 'location_on'}</span>
                 <span className={styles.grow}>
                   <span className={styles.placeName}>{l.fromDevice ? a.my_location : l.name}</span>
+                  {l.fromDevice && deviceName && <span className={styles.placeDetail}>{a.home_near.replace('{place}', [deviceName.name, deviceName.detail].filter(Boolean).join(', '))}</span>}
                   {l.detail && <span className={styles.placeDetail}>{l.detail}</span>}
                   {l.fromDevice && user && <span className={`${styles.placeDetail} ${styles.placeNote}`}>{a.my_location_alerts}</span>}
                 </span>
@@ -249,8 +266,13 @@ function Locations({ onLocked }: { onLocked: () => void }) {
             </div>
           );
         })}
+        {device && !places.some(pl => Math.abs(pl.lat - device.lat) < 0.02 && Math.abs(pl.lon - device.lon) < 0.02) && (
+          <button type="button" className={`${styles.row} ${styles.accent}`} onClick={() => setHome({ lat: Math.round(device.lat * 100) / 100, lon: Math.round(device.lon * 100) / 100 })}>
+            <span className="ms" aria-hidden="true">home</span><span className={styles.grow}>{a.home_save}</span>
+          </button>
+        )}
         {!hasDevice && (
-          <button type="button" className={`${styles.row} ${styles.accent}`} disabled={loc === 'busy'} onClick={async () => { setLoc('busy'); setLoc(await locateMe()); }}>
+          <button type="button" className={`${styles.row} ${styles.accent}`} disabled={loc === 'busy'} onClick={() => void findHome()}>
             <span className="ms" aria-hidden="true">near_me</span><span className={styles.grow}>{loc === 'busy' ? m.onboard.loc_finding : a.use_location}</span>
           </button>
         )}
@@ -263,7 +285,49 @@ function Locations({ onLocked }: { onLocked: () => void }) {
         {atPlusLimit && <p className={styles.hint}>{a.limit_reached.replace('{n}', String(limits(plan).maxLocations))}</p>}
       </div>
       <AddPlaceSheet open={addOpen} onClose={() => setAddOpen(false)} onLimit={() => { setAddOpen(false); if (plan === 'free') onLocked(); }} />
+      <HomeSheet at={home} replace={plan === 'free' && places.length >= limits(plan).maxLocations ? places[0] : undefined}
+        onDone={saved => { if (!saved) chooseDevice(); setHome(null); }} />
     </>
+  );
+}
+
+/**
+ * After "Use my current location": is this home? Yes saves it as a saved place named after its town (at the position
+ * rounded to about 1 km), the chosen location and the account's default, so it stays after the app closes and alerts
+ * use it. No (or closing the sheet) uses the device position for now, as before. On the free plan, which keeps one
+ * saved place, saving replaces it (the sheet says which).
+ */
+function HomeSheet({ at, replace, onDone }: { at: { lat: number; lon: number } | null; replace?: { id: string; name: string }; onDone: (saved: boolean) => void }) {
+  const { m, locale } = useT();
+  const a = m.acct;
+  const { saveHome } = useApp();
+  const name = usePlaceName(at, locale);
+  const [state, setState] = useState<'idle' | 'saving' | 'limit' | 'error'>('idle');
+  const finish = (saved: boolean) => { setState('idle'); onDone(saved); };
+  const save = async () => {
+    if (!at) return;
+    setState('saving');
+    const r = await saveHome({ name: name?.name ?? a.home_name, detail: name?.detail ?? '', lat: at.lat, lon: at.lon }, replace?.id);
+    if (r === 'ok') finish(true); else setState(r === 'limit' ? 'limit' : 'error');
+  };
+  return (
+    <Sheet open={!!at} onClose={() => finish(false)} title={a.home_h}>
+      <div className={styles.sheetBody}>
+        <div className={styles.homePlace} aria-live="polite">
+          <span className="ms" aria-hidden="true">home</span>
+          <span className={styles.grow}>
+            <span className={styles.placeName}>{name === undefined ? a.home_finding : name ? a.home_near.replace('{place}', name.name) : a.my_location}</span>
+            {name?.detail && <span className={styles.placeDetail}>{name.detail}</span>}
+          </span>
+        </div>
+        <p className={styles.sheetP}>{a.home_p}</p>
+        {replace && <p className={styles.sheetP}>{a.home_replace.replace('{name}', replace.name)}</p>}
+        {state === 'limit' && <p className={styles.errLine} role="alert">{a.limit_reached.replace('{n}', String(limits('plus').maxLocations))}</p>}
+        {state === 'error' && <p className={styles.errLine} role="alert">{a.error}</p>}
+        <button type="button" className={styles.primaryBtn} disabled={state === 'saving' || name === undefined} onClick={() => void save()}>{a.home_yes}</button>
+        <button type="button" className={styles.secondaryBtn} onClick={() => finish(false)}>{a.home_no}</button>
+      </div>
+    </Sheet>
   );
 }
 

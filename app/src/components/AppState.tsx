@@ -31,6 +31,14 @@ interface AppState {
   /** The device position for the map and globe "My location" button: asks as locateMe does and refreshes My location,
    *  but leaves the chosen location as it is. */
   locateHere: () => Promise<{ lat: number; lon: number } | Exclude<LocateResult, 'ok'>>;
+  /** Makes My location (the device position) the chosen location. */
+  chooseDevice: () => void;
+  /**
+   * Saves a home location: a saved place (named after its town, at the device position rounded to about 1 km) that
+   * becomes the chosen location and the account's default, so it persists and alerts use it like any saved place.
+   * `replaceId` removes that place first (the free plan keeps one). A saved place within about 2 km is chosen instead.
+   */
+  saveHome: (hit: PlaceHit, replaceId?: string) => Promise<AddResult>;
   sheet: null | 'detail' | 'report' | 'filter' | 'paywall' | 'lang'; setSheet: (s: AppState['sheet']) => void;
 }
 const Ctx = createContext<AppState | null>(null);
@@ -198,6 +206,39 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     writeActive(data.id); return 'ok';
   }, [places, max, user, sb]);
 
+  const chooseDevice = useCallback(() => writeActive('device'), []);
+
+  const saveHome = useCallback(async (hit: PlaceHit, replaceId?: string): Promise<AddResult> => {
+    const keep = places.filter(p => p.id !== replaceId);
+    const makePrimary = async (id: string) => {
+      writeActive(id);
+      if (!sb || !user) return;
+      setRemote(r => r?.map(p => ({ ...p, primary: p.id === id })) ?? r);
+      await sb.from('saved_locations').update({ is_primary: false }).eq('user_id', user.id).eq('is_primary', true).neq('id', id);
+      await sb.from('saved_locations').update({ is_primary: true }).eq('id', id);
+    };
+    const near = keep.find(p => Math.abs(p.lat - hit.lat) < 0.02 && Math.abs(p.lon - hit.lon) < 0.02);
+    if (near) { await makePrimary(near.id); return 'ok'; }
+    if (keep.length >= max) return 'limit';
+    if (!user || !sb) {
+      const id = `local-${Date.now().toString(36)}`;
+      guestPlaces.set([...guestPlaces.get().filter(p => p.id !== replaceId), { id, ...hit }]);
+      writeActive(id); return 'ok';
+    }
+    if (replaceId) {
+      const { error } = await sb.from('saved_locations').delete().eq('id', replaceId);
+      if (error) return 'error';
+      setRemote(r => r?.filter(p => p.id !== replaceId) ?? r);
+    }
+    await sb.from('saved_locations').update({ is_primary: false }).eq('user_id', user.id).eq('is_primary', true);
+    const { data, error } = await sb.from('saved_locations')
+      .insert({ user_id: user.id, name: hit.name, detail: hit.detail || null, lat: hit.lat, lon: hit.lon, is_primary: true })
+      .select('id, name, detail, lat, lon, is_primary').single();
+    if (error) return error.code === 'P0001' ? 'limit' : 'error';
+    setRemote(r => [...(r ?? []).map(p => ({ ...p, primary: false })), { id: data.id, name: data.name, detail: data.detail ?? undefined, lat: data.lat, lon: data.lon, primary: true }]);
+    writeActive(data.id); return 'ok';
+  }, [places, max, user, sb]);
+
   const removePlace = useCallback(async (id: string) => {
     if (activeStore.get() === id) writeActive(null);
     if (!user || !sb) { guestPlaces.set(guestPlaces.get().filter(p => p.id !== id)); return; }
@@ -208,7 +249,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={{
       plan, locations, active, setActive, places, canAddPlace: ready && places.length < max,
-      addPlace, removePlace, locateMe, locateHere, sheet, setSheet,
+      addPlace, removePlace, locateMe, locateHere, chooseDevice, saveHome, sheet, setSheet,
     }}>{children}</Ctx.Provider>
   );
 }

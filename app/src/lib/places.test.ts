@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseNominatim } from './places';
+import { parseNominatim, parseReverse } from './places';
 
 describe('parseNominatim', () => {
   it('uses the place name with region and country as the detail line', () => {
@@ -23,5 +23,21 @@ describe('parseNominatim', () => {
       { lat: '10.1', lon: '10.1', name: 'Dup', address: { country: 'A' } },
     ])).toEqual([{ name: 'Dup', detail: 'A', lat: 10, lon: 10 }]);
     expect(parseNominatim({ error: 'nope' })).toEqual([]);
+  });
+});
+
+describe('parseReverse', () => {
+  it('names the town and its region and country, without the town centre position', () => {
+    const r = parseReverse({ name: 'Christchurch', lat: '-43.53', lon: '172.63', address: { city: 'Christchurch', state: 'Canterbury', country: 'New Zealand' } });
+    expect(r).toEqual({ name: 'Christchurch', detail: 'Canterbury, New Zealand' });
+  });
+  it('falls back to the village, then the area name', () => {
+    expect(parseReverse({ address: { village: 'Akaroa', country: 'New Zealand' } })).toEqual({ name: 'Akaroa', detail: 'New Zealand' });
+    expect(parseReverse({ name: 'Banks Peninsula', address: {} })).toEqual({ name: 'Banks Peninsula', detail: '' });
+  });
+  it('returns null for open sea or an error', () => {
+    expect(parseReverse({ error: 'Unable to geocode' })).toBeNull();
+    expect(parseReverse(null)).toBeNull();
+    expect(parseReverse({ address: {} })).toBeNull();
   });
 });

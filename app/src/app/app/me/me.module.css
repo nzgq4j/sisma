@@ -129,3 +129,7 @@ div.row { cursor: default; }
 .markerLegend li { display: flex; align-items: center; gap: 14px; min-height: 48px; font-size: 15px; font-weight: 500; }
 .markerLegend li + li { border-top: 1px solid var(--line); }
 .swatchBox { flex: none; width: 34px; display: grid; place-items: center; }
+/* Home location question (HomeSheet): the place found, with a house icon. */
+.homePlace { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; background: var(--surface2); }
+.homePlace > :global(.ms) { color: var(--mint-text); font-size: 26px; }
+.homePlace .placeDetail { white-space: normal; }
