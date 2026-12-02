@@ -1185,7 +1185,6 @@
     "center_JMA": "Agence météorologique du Japon",
     "legend_short": "Alerte tsunami",
     "me_title": "Alertes tsunami",
-    "me_hint": "Gratuit pour toute personne connectée : une notification quand une alerte, une menace, une veille ou un avis officiel de tsunami est émis pour un séisme à moins de 1 000 km de Ma position ou de l’un de vos lieux enregistrés.",
     "me_signin": "Connectez-vous, c’est gratuit, pour recevoir les alertes officielles de tsunami pour vos lieux enregistrés.",
     "me_no_place": "Utilisez Ma position ou ajoutez un lieu enregistré ci-dessous : les alertes tsunami concernent les séismes à moins de 1 000 km de ces lieux."
   },

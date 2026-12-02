@@ -1185,7 +1185,6 @@
     "center_JMA": "Badan Meteorologi Jepang",
     "legend_short": "Peringatan tsunami",
     "me_title": "Peringatan tsunami",
-    "me_hint": "Gratis untuk semua yang masuk: notifikasi saat peringatan, ancaman, pemantauan, atau imbauan tsunami resmi dikeluarkan untuk gempa dalam radius 1.000 km dari Lokasi saya atau salah satu tempat tersimpan Anda.",
     "me_signin": "Masuk, gratis, untuk menerima peringatan tsunami resmi untuk tempat tersimpan Anda.",
     "me_no_place": "Gunakan Lokasi saya atau tambahkan tempat tersimpan di bawah: peringatan tsunami berlaku untuk gempa dalam radius 1.000 km dari tempat-tempat itu."
   },

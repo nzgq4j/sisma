@@ -1185,7 +1185,6 @@
     "center_JMA": "Japonya Meteoroloji Ajansı",
     "legend_short": "Tsunami uyarısı",
     "me_title": "Tsunami bildirimleri",
-    "me_hint": "Oturum açan herkes için ücretsiz: Konumum’a veya kayıtlı yerlerinizden birine 1.000 km mesafedeki bir deprem için resmî tsunami uyarısı, tehdidi, izlemesi veya bildirimi yayımlandığında bildirim alırsınız.",
     "me_signin": "Kayıtlı yerleriniz için resmî tsunami bildirimleri almak üzere ücretsiz oturum açın.",
     "me_no_place": "Konumum’u kullanın veya aşağıya kayıtlı bir yer ekleyin: tsunami bildirimleri, bu yerlere 1.000 km mesafedeki depremler içindir."
   },

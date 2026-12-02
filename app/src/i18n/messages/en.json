@@ -1185,7 +1185,6 @@
     "center_JMA": "Japan Meteorological Agency",
     "legend_short": "Tsunami alert",
     "me_title": "Tsunami alerts",
-    "me_hint": "Free for everyone signed in: a notification when an official tsunami warning, threat, watch or advisory is issued for an earthquake within 1,000 km of My location or one of your saved places.",
     "me_signin": "Sign in, free, to get official tsunami alerts for your saved places.",
     "me_no_place": "Use My location or add a saved place below: tsunami alerts are for earthquakes within 1,000 km of them."
   },
