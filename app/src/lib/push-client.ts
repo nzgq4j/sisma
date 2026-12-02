@@ -42,6 +42,16 @@ const isIos = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.p
 const standalone = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 const webSupported = () => !!VAPID && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 
+/** Android/iOS app: notifications are allowed in the phone's settings but this device isn't registered yet, so it can
+ *  be registered without asking (no prompt is shown when permission is already granted). */
+export async function nativeAllowedNotRegistered(): Promise<boolean> {
+  try {
+    const native = await step('ready', nativeReady(), 8000);
+    if (!native || native === 'app_update' || storedToken()) return false;
+    return (await step('check', native.checkPermissions(), 8000)).receive === 'granted';
+  } catch { return false; }
+}
+
 /** What this device can do right now, without prompting. Gives up after 8 s (the switch then offers to try). */
 export function pushState(): Promise<PushState> {
   return Promise.race([readPushState(), new Promise<PushState>(r => setTimeout(() => r('error'), 8000))]);

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAccount } from './Account';
 import { useT } from '@/i18n/I18nProvider';
 import { useUnits } from './Units';
-import { disablePush, enablePush, listenForPushTaps, pushState, refreshPush, sendTestPush, type PushState } from '@/lib/push-client';
+import { disablePush, enablePush, listenForPushTaps, nativeAllowedNotRegistered, pushState, refreshPush, sendTestPush, type PushState } from '@/lib/push-client';
 
 type Snap = { state: PushState; busy: boolean; tested: 'sent' | 'failed' | null };
 let snap: Snap = { state: 'checking', busy: false, tested: null };
@@ -14,6 +14,16 @@ const subs = new Set<() => void>();
 const set = (p: Partial<Snap>) => { snap = { ...snap, ...p }; subs.forEach(f => f()); };
 let checked = false;
 const check = () => { if (checked) return; checked = true; void pushState().then(state => set({ state })).catch(() => set({ state: 'unsupported' })); };
+
+/** Turns on notifications for this device, showing progress in every switch. */
+async function runEnable(token: string, locale: string, units: string) {
+  if (snap.busy) return;
+  set({ busy: true, tested: null });
+  // An overall limit as well as each step's own, so the switch is always freed.
+  const limit = new Promise<PushState>(r => setTimeout(() => r('error'), 90_000));
+  set({ state: await Promise.race([enablePush(token, locale, units), limit]), busy: false });
+}
+let autoTried = false;
 
 export function usePushDevice() {
   const s = useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f); }, () => snap, () => snap);
@@ -25,10 +35,7 @@ export function usePushDevice() {
     ...s,
     enable: async () => {
       const token = await accessToken(); if (!token) return;
-      set({ busy: true, tested: null });
-      // An overall limit as well as each step's own, so the switch is always freed.
-      const limit = new Promise<PushState>(r => setTimeout(() => r('error'), 90_000));
-      set({ state: await Promise.race([enablePush(token, locale, units), limit]), busy: false });
+      await runEnable(token, locale, units);
     },
     /** Stops alerts to this device: forgets its registration here and on the server. */
     disable: async () => {
@@ -60,5 +67,16 @@ export function PushSync() {
     if (!userId) return;
     void tokenRef.current().then(t => { if (t) void refreshPush(t, locale, units); });
   }, [userId, locale, units]);
+  // Phone app: when notifications are already allowed in the phone's settings but this device isn't registered,
+  // register it without asking (once per app start), so it shows as on.
+  useEffect(() => {
+    if (!userId || autoTried) return;
+    autoTried = true;
+    void nativeAllowedNotRegistered().then(async ok => {
+      if (!ok) return;
+      const t = await tokenRef.current();
+      if (t) await runEnable(t, locale, units);
+    });
+  }, [userId]); // eslint-disable-line react-hooks/exhaustive-deps
   return null;
 }
