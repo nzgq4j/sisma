@@ -89,20 +89,38 @@ function step<T>(stage: string, p: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-async function nativeToken(push: NativePush): Promise<string> {
+/** After the time limit, how long a late answer from Firebase/APNs is still listened for (and then saved or reported). */
+const LATE_MS = 5 * 60_000;
+type Late = { token: string } | { error: string };
+
+/** Told when registration finishes after the switch gave up (see onLateRegistration). */
+let lateListener: ((s: PushState) => void) | null = null;
+/** The switch's state store listens here, so a registration that completes late still shows as on. */
+export function onLateRegistration(f: ((s: PushState) => void) | null) { lateListener = f; }
+
+async function nativeToken(push: NativePush, onLate: (l: Late) => void): Promise<string> {
   // The alerts channel (Android) is best effort: a failure or no answer doesn't stop registration.
   await step('channel', push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }), 5000)
     .then(() => trace('channel_ok'), e => trace('channel_failed', String((e as Error)?.message ?? e)));
   trace('register_called');
   return new Promise((resolve, reject) => {
     const subs: Promise<{ remove(): void }>[] = [];
-    let settled = false;
-    const done = (f: () => void) => { if (settled) return; settled = true; clearTimeout(timer); subs.forEach(s => s.then(h => h.remove()).catch(() => {})); f(); };
-    // Without an answer the switch would wait for ever (Firebase can fail without calling registrationError).
-    const timer = setTimeout(() => done(() => reject(new PushError('timeout', `no token after ${REGISTER_TIMEOUT_MS / 1000} s`))), REGISTER_TIMEOUT_MS);
-    subs.push(push.addListener('registration', v => done(() => resolve(String(v.value)))));
-    subs.push(push.addListener('registrationError', e => done(() => reject(new PushError('registration_error', String((e as { error?: unknown })?.error ?? JSON.stringify(e)))))));
-    Promise.resolve(push.register()).catch(e => done(() => reject(new PushError('register', String((e as Error)?.message ?? e)))));
+    let settled = false, late = false, lateTimer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => { clearTimeout(lateTimer); subs.forEach(s => s.then(h => h.remove()).catch(() => {})); };
+    const done = (f: () => void) => { if (settled) return; settled = true; clearTimeout(timer); stop(); f(); };
+    const errText = (e: unknown) => String((e as { error?: unknown })?.error ?? (e as Error)?.message ?? JSON.stringify(e));
+    // Without an answer the switch would wait for ever (Firebase can fail without calling registrationError). After the
+    // limit the switch is freed, but the answer is still listened for a while: a late token is saved, a late error logged.
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true; late = true;
+      lateTimer = setTimeout(() => { if (late) { late = false; stop(); onLate({ error: `no answer after ${(REGISTER_TIMEOUT_MS + LATE_MS) / 1000} s` }); } }, LATE_MS);
+      reject(new PushError('timeout', `no token after ${REGISTER_TIMEOUT_MS / 1000} s`));
+    }, REGISTER_TIMEOUT_MS);
+    const lateAnswer = (l: Late) => { if (!late) return; late = false; stop(); onLate(l); };
+    subs.push(push.addListener('registration', v => { lateAnswer({ token: String(v.value) }); done(() => resolve(String(v.value))); }));
+    subs.push(push.addListener('registrationError', e => { lateAnswer({ error: errText(e) }); done(() => reject(new PushError('registration_error', errText(e)))); }));
+    Promise.resolve(push.register()).catch(e => { lateAnswer({ error: errText(e) }); done(() => reject(new PushError('register', errText(e)))); });
   });
 }
 
@@ -141,9 +159,15 @@ export async function enablePush(accessToken: string, locale: string, units: str
       const p = (await step('permission', native.requestPermissions(), 30_000)).receive as Perm;
       trace('permission_answer', p);
       if (p !== 'granted') return 'blocked';
-      const token = await nativeToken(native);
+      const kind = isIosApp() ? 'apns' : 'fcm';
+      const token = await nativeToken(native, l => {
+        if ('error' in l) { trace('late_error', l.error); return; }
+        trace('late_token');
+        save(accessToken, kind, l.token, locale, units)
+          .then(() => { trace('late_saved'); lateListener?.('on'); }, e => trace('late_save_failed', String((e as Error)?.message ?? e)));
+      });
       trace('token_received');
-      await step('save', save(accessToken, isIosApp() ? 'apns' : 'fcm', token, locale, units), 15_000);
+      await step('save', save(accessToken, kind, token, locale, units), 15_000);
       trace('saved');
       return 'on';
     }

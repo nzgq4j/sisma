@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAccount } from './Account';
 import { useT } from '@/i18n/I18nProvider';
 import { useUnits } from './Units';
-import { disablePush, enablePush, listenForPushTaps, nativeAllowedNotRegistered, pushState, refreshPush, sendTestPush, type PushState } from '@/lib/push-client';
+import { disablePush, enablePush, listenForPushTaps, nativeAllowedNotRegistered, onLateRegistration, pushState, refreshPush, sendTestPush, type PushState } from '@/lib/push-client';
 
 type Snap = { state: PushState; busy: boolean; tested: 'sent' | 'failed' | null };
 let snap: Snap = { state: 'checking', busy: false, tested: null };
@@ -24,6 +24,7 @@ async function runEnable(token: string, locale: string, units: string) {
   set({ state: await Promise.race([enablePush(token, locale, units), limit]), busy: false });
 }
 let autoTried = false;
+onLateRegistration(state => set({ state }));
 
 export function usePushDevice() {
   const s = useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f); }, () => snap, () => snap);
