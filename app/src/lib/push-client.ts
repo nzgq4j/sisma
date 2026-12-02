@@ -71,8 +71,17 @@ const REGISTER_TIMEOUT_MS = 20_000;
 /** A failure with the stage it happened in, for the server log (reportPushError). */
 class PushError extends Error { constructor(public stage: string, message: string) { super(message); } }
 
+/** Waits for one step of turning on, failing with the step's name if it gives no answer in time. */
+function step<T>(stage: string, p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new PushError(stage, `no answer after ${ms / 1000} s`)), ms);
+    p.then(v => { clearTimeout(t); resolve(v); }, e => { clearTimeout(t); reject(e instanceof PushError ? e : new PushError(stage, String((e as Error)?.message ?? e))); });
+  });
+}
+
 async function nativeToken(push: NativePush): Promise<string> {
-  await push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }).catch(() => {});
+  // The alerts channel (Android) is best effort: a failure or no answer doesn't stop registration.
+  await step('channel', push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }), 5000).catch(() => {});
   return new Promise((resolve, reject) => {
     const subs: Promise<{ remove(): void }>[] = [];
     let settled = false;
@@ -104,12 +113,14 @@ async function save(accessToken: string, kind: 'fcm' | 'apns' | 'webpush', token
 /** Asks for permission (call from a tap) and registers this device for the signed-in user. */
 export async function enablePush(accessToken: string, locale: string, units: string): Promise<PushState> {
   try {
-    const native = await nativeReady();
+    const native = await step('ready', nativeReady(), 8000);
     if (native === 'app_update') return native;
     if (native) {
-      const p = (await native.requestPermissions()).receive as Perm;
+      // Every step has a time limit, so the switch never waits for ever; the permission prompt waits for the person.
+      const p = (await step('permission', native.requestPermissions(), 30_000)).receive as Perm;
       if (p !== 'granted') return 'blocked';
-      await save(accessToken, isIosApp() ? 'apns' : 'fcm', await nativeToken(native), locale, units);
+      const token = await nativeToken(native);
+      await step('save', save(accessToken, isIosApp() ? 'apns' : 'fcm', token, locale, units), 15_000);
       return 'on';
     }
     if (!webSupported()) return isIos() && !standalone() ? 'ios' : 'unsupported';
