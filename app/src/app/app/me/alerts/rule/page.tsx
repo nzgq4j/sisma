@@ -14,7 +14,7 @@ import { AreaPicker, countryName } from '@/components/alerts/shared';
 import { deviceTimeZone, useAlertRules, type Rule } from '@/components/alerts/useAlerts';
 import { minutesToTime, timeToMinutes } from '@/components/alerts/describe';
 import { ALERT_RADII, snapRadius } from '@/lib/alert-radius';
-import { ruleMatch } from '@/lib/alerts/match';
+import { ruleMatch, rulePlaces } from '@/lib/alerts/match';
 import { countryAt } from '@/lib/country';
 import { worldRegion, type WorldRegion } from '@/lib/world-regions';
 import type { Quake } from '@/lib/quakes/types';
@@ -37,11 +37,14 @@ function RuleEditor() {
   const { plan, places, locations } = useApp();
   // My location counts as a place for alerts (public.device_locations), when this device has a position.
   const here = locations.find(l => l.fromDevice);
-  const placeNames = [...(here ? [m.acct.my_location] : []), ...places.map(p => p.name)];
+  // Every place this rule can watch (My location first), and the ones it watches (all of them when none are chosen).
+  // Only saved places can be picked: choosing some of them leaves My location out.
+  const saved = places.map(p => ({ id: p.id, name: p.name }));
+  const allPlaces = [...(here ? [{ id: '@device', name: m.acct.my_location }] : []), ...saved];
   const u = useDistance();
   const a = useAlertRules();
   const rule = a.rules.find(r => r.id === id) ?? null;
-  const [open, setOpen] = useState<null | 'radius' | 'areas' | 'delete'>(null);
+  const [open, setOpen] = useState<null | 'radius' | 'areas' | 'places' | 'delete'>(null);
   const [name, setName] = useState<string | null>(null);
   const back = <Link href="/app/me/alerts" className={sub.back}><span className="ms" aria-hidden="true">arrow_back</span>{m.sub.back}</Link>;
 
@@ -54,6 +57,16 @@ function RuleEditor() {
   const radius = snapRadius(rule.radiusKm, u.units);
   const areas = [...rule.regions.map(r => m.wr[r as WorldRegion] ?? r), ...rule.countries.map(c => countryName(locale, c))];
   const nf1 = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const watched = rulePlaces(rule, allPlaces);
+  const allWatched = !rule.places.length || watched.length === allPlaces.length;
+  const ticked = allWatched ? saved.map(p => p.id) : watched.map(p => p.id).filter(x => x !== '@device');
+  // Tick or untick a saved place; at least one stays ticked, and ticking every saved place is stored as "all" (empty
+  // list, My location included), so a place added later is watched too.
+  const togglePlace = (pid: string) => {
+    const next = ticked.includes(pid) ? ticked.filter(x => x !== pid) : [...ticked, pid];
+    if (!next.length) return;
+    save({ places: next.length === saved.length ? [] : next });
+  };
 
   return (
     <div className={me.page}>
@@ -92,9 +105,16 @@ function RuleEditor() {
       <div className={me.card}>
         <button type="button" className={me.row} role="switch" aria-checked={rule.nearPlaces} onClick={() => save({ nearPlaces: !rule.nearPlaces })}>
           <span className="ms" aria-hidden="true">location_on</span>
-          <span className={me.grow}>{k.near_h}<span className={me.rowHint}>{placeNames.length ? placeNames.join(' · ') : k.near_none}{here && <><br />{k.near_device_note}</>}</span></span>
+          <span className={me.grow}>{k.near_h}<span className={me.rowHint}>{allPlaces.length ? watched.map(p => p.name).join(' · ') : k.near_none}{here && watched.some(p => p.id === '@device') && <><br />{k.near_device_note}</>}</span></span>
           <span className={me.switch} aria-hidden="true"><span /></span>
         </button>
+        {rule.nearPlaces && saved.length > 1 && (
+          <button type="button" className={me.row} aria-haspopup="dialog" onClick={() => setOpen('places')}>
+            <span className="ms" aria-hidden="true">checklist</span><span className={me.grow}>{k.places_row}</span>
+            <span className={`${me.meta} ${me.metaClip}`}>{allWatched ? k.places_all : watched.map(p => p.name).join(', ')}</span>
+            <span className={`ms ${me.chev}`} aria-hidden="true">chevron_right</span>
+          </button>
+        )}
         {rule.nearPlaces && (
           <button type="button" className={me.row} aria-haspopup="dialog" onClick={() => setOpen('radius')}>
             <span className="ms" aria-hidden="true">radar</span><span className={me.grow}>{m.alert_radius}</span>
@@ -139,6 +159,11 @@ function RuleEditor() {
         <SheetOptions value={String(radius)} onPick={v => { save({ radiusKm: Number(v) }); setOpen(null); }}
           options={ALERT_RADII[u.units].map(r => ({ value: String(r), label: r ? u.dist(r) : m.acct.anywhere }))} />
       </Sheet>
+      <Sheet open={open === 'places'} onClose={() => setOpen(null)} title={k.places_row}>
+        <p className={me.hint}>{k.places_hint}</p>
+        <SheetOptions values={ticked} onPick={togglePlace}
+          options={saved.map(p => ({ value: p.id, label: p.name, lead: <span className="ms" aria-hidden="true">location_on</span> }))} />
+      </Sheet>
       <AreaPicker open={open === 'areas'} onClose={() => setOpen(null)} countries={rule.countries} regions={rule.regions}
         onChange={(countries, regions) => save({ countries, regions: regions as WorldRegion[] })} />
       <Sheet open={open === 'delete'} onClose={() => setOpen(null)} title={k.delete_h}>
@@ -170,7 +195,7 @@ function Last30({ rule }: { rule: Rule }) {
     if (!data) return null;
     const start = data.at - 30 * 864e5, out = new Array<number>(30).fill(0);
     const here = locations.find(l => l.fromDevice);
-    const locs = [...places.map(p => ({ name: p.name, lat: p.lat, lon: p.lon })), ...(here ? [{ name: '@device', lat: here.lat, lon: here.lon }] : [])];
+    const locs = [...places.map(p => ({ id: p.id, name: p.name, lat: p.lat, lon: p.lon })), ...(here ? [{ id: '@device', name: '@device', lat: here.lat, lon: here.lon }] : [])];
     for (const q of data.quakes) {
       if (q.time < start) continue;
       const area = () => ({ country: countryAt(q.lat, q.lon)?.code ?? null, region: worldRegion(q.lat, q.lon) });

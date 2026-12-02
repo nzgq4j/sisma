@@ -9,7 +9,8 @@ import type { Quake } from '../quakes/types';
 export interface AlertDevice { id: string; kind: 'fcm' | 'apns' | 'webpush'; token: string; locale: string; units: 'km' | 'mi' }
 export interface AlertRecipient {
   userId: string; minMagnitude: number; radiusKm: number;
-  locations: { name: string; lat: number; lon: number }[];
+  /** Saved places and My location; id is the saved_locations id, or '@device' for My location. */
+  locations: { id?: string; name: string; lat: number; lon: number }[];
   /** ISO alpha-2 codes (lowercase) and world regions (lib/world-regions.ts) to alert for wherever the user is. */
   countries?: string[]; regions?: string[];
   devices: AlertDevice[];
@@ -66,6 +67,8 @@ export interface AlertRule {
   id: string; name: string; minMagnitude: number;
   /** Watch the user's saved places, within radiusKm (0 = anywhere). */
   nearPlaces: boolean; radiusKm: number;
+  /** The places watched (saved_locations ids, '@device' for My location); empty = all of them. */
+  places?: string[];
   countries: string[]; regions: string[];
   /** Quiet hours in timeZone, minutes after midnight; from > to spans midnight. Strong quakes can still come through. */
   quiet: boolean; quietFrom: number; quietTo: number; quietTz: string; quietMajor: boolean;
@@ -91,13 +94,23 @@ export function inQuietHours(minutes: number, from: number, to: number): boolean
   return from < to ? minutes >= from && minutes < to : minutes >= from || minutes < to;
 }
 
+/** The places a rule watches: its chosen ones that still exist, or all of them when none are chosen (or none of the
+ *  chosen ones is left, so deleting a place never silently stops the alert). */
+export function rulePlaces<L extends { id?: string }>(rule: Pick<AlertRule, 'places'>, locations: L[]): L[] {
+  const chosen = rule.places ?? [];
+  if (!chosen.length) return locations;
+  const kept = locations.filter(l => l.id !== undefined && chosen.includes(l.id));
+  return kept.length ? kept : locations;
+}
+
 /** Why a rule matches an event (nearest saved place, or the chosen country / region), or null. Pure. */
 export function ruleMatch(rule: AlertRule, q: Quake, locations: AlertRecipient['locations'], area: () => QuakeArea, now: number):
   { place: Alert['place']; area: AlertArea | null } | null {
   if (q.mag < rule.minMagnitude) return null;
   if (rule.quiet && !(rule.quietMajor && q.mag >= QUIET_MAJOR_MAG) && inQuietHours(localMinutes(now, rule.quietTz), rule.quietFrom, rule.quietTo)) return null;
-  if (rule.nearPlaces && locations.length) {
-    const nearest = locations.map(l => ({ name: l.name, distanceKm: distanceKm(l.lat, l.lon, q.lat, q.lon) }))
+  const watched = rulePlaces(rule, locations);
+  if (rule.nearPlaces && watched.length) {
+    const nearest = watched.map(l => ({ name: l.name, distanceKm: distanceKm(l.lat, l.lon, q.lat, q.lon) }))
       .sort((a, b) => a.distanceKm - b.distanceKm)[0];
     if (rule.radiusKm === 0 || nearest.distanceKm <= rule.radiusKm) return { place: nearest, area: null };
   }

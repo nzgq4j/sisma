@@ -10,15 +10,17 @@ import type { WorldRegion } from '@/lib/world-regions';
 export interface Rule {
   id: string; position: number; name: string; enabled: boolean; minMagnitude: number;
   nearPlaces: boolean; radiusKm: number; countries: string[]; regions: WorldRegion[];
+  /** Chosen places (saved_locations ids, '@device' for My location); empty = all. */
+  places: string[];
   quiet: boolean; quietFrom: number; quietTo: number; quietTz: string; quietMajor: boolean;
 }
 interface RuleRow {
-  id: string; position: number; name: string; enabled: boolean; min_magnitude: number | string; near_places: boolean; radius_km: number;
+  id: string; position: number; name: string; enabled: boolean; min_magnitude: number | string; near_places: boolean; places?: string[] | null; radius_km: number;
   countries: string[] | null; regions: string[] | null; quiet: boolean; quiet_from: number; quiet_to: number; quiet_tz: string; quiet_major: boolean;
 }
-const COLS = 'id, position, name, enabled, min_magnitude, near_places, radius_km, countries, regions, quiet, quiet_from, quiet_to, quiet_tz, quiet_major';
+const COLS = 'id, position, name, enabled, min_magnitude, near_places, places, radius_km, countries, regions, quiet, quiet_from, quiet_to, quiet_tz, quiet_major';
 const fromRow = (r: RuleRow): Rule => ({
-  id: r.id, position: r.position, name: r.name, enabled: r.enabled, minMagnitude: Number(r.min_magnitude), nearPlaces: r.near_places,
+  id: r.id, position: r.position, name: r.name, enabled: r.enabled, minMagnitude: Number(r.min_magnitude), nearPlaces: r.near_places, places: r.places ?? [],
   radiusKm: r.radius_km, countries: r.countries ?? [], regions: (r.regions ?? []) as WorldRegion[], quiet: r.quiet, quietFrom: r.quiet_from,
   quietTo: r.quiet_to, quietTz: r.quiet_tz, quietMajor: r.quiet_major,
 });
@@ -29,6 +31,7 @@ const toRow = (p: Partial<Rule>) => {
   if (p.minMagnitude !== undefined) o.min_magnitude = p.minMagnitude;
   if (p.nearPlaces !== undefined) o.near_places = p.nearPlaces;
   if (p.radiusKm !== undefined) o.radius_km = p.radiusKm;
+  if (p.places !== undefined) o.places = p.places;
   if (p.countries !== undefined) o.countries = p.countries;
   if (p.regions !== undefined) o.regions = p.regions;
   if (p.quiet !== undefined) o.quiet = p.quiet;
