@@ -81,7 +81,9 @@ function step<T>(stage: string, p: Promise<T>, ms: number): Promise<T> {
 
 async function nativeToken(push: NativePush): Promise<string> {
   // The alerts channel (Android) is best effort: a failure or no answer doesn't stop registration.
-  await step('channel', push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }), 5000).catch(() => {});
+  await step('channel', push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }), 5000)
+    .then(() => trace('channel_ok'), e => trace('channel_failed', String((e as Error)?.message ?? e)));
+  trace('register_called');
   return new Promise((resolve, reject) => {
     const subs: Promise<{ remove(): void }>[] = [];
     let settled = false;
@@ -94,11 +96,18 @@ async function nativeToken(push: NativePush): Promise<string> {
   });
 }
 
+const platform = () => (isIosApp() ? 'ios' : cap() ? 'android' : 'web');
+
+/** Writes one line about turning on notifications (a step reached, or why it failed) to the server log. Only the step,
+ *  a short message, the platform and the app release are sent; no tokens or account details. */
+function trace(stage: string, message = '') {
+  const body = JSON.stringify({ stage, message, platform: platform(), release: process.env.NEXT_PUBLIC_RELEASE ?? '' });
+  void fetch('/api/push/client-error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, keepalive: true }).catch(() => {});
+}
+
 /** Sends why turning on notifications failed (stage and message only) to the server log. */
 function reportPushError(e: unknown) {
-  const stage = e instanceof PushError ? e.stage : 'enable';
-  const body = JSON.stringify({ stage, message: String((e as Error)?.message ?? e), platform: isIosApp() ? 'ios' : cap() ? 'android' : 'web' });
-  void fetch('/api/push/client-error', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => {});
+  trace(e instanceof PushError ? e.stage : 'enable', String((e as Error)?.message ?? e));
 }
 
 async function save(accessToken: string, kind: 'fcm' | 'apns' | 'webpush', token: string, locale: string, units: string) {
@@ -117,10 +126,15 @@ export async function enablePush(accessToken: string, locale: string, units: str
     if (native === 'app_update') return native;
     if (native) {
       // Every step has a time limit, so the switch never waits for ever; the permission prompt waits for the person.
+      // Each step reached is written to the server log (trace) while native registration is being diagnosed.
+      trace('start');
       const p = (await step('permission', native.requestPermissions(), 30_000)).receive as Perm;
+      trace('permission_answer', p);
       if (p !== 'granted') return 'blocked';
       const token = await nativeToken(native);
+      trace('token_received');
       await step('save', save(accessToken, isIosApp() ? 'apns' : 'fcm', token, locale, units), 15_000);
+      trace('saved');
       return 'on';
     }
     if (!webSupported()) return isIos() && !standalone() ? 'ios' : 'unsupported';

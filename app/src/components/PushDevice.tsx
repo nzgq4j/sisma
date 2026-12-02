@@ -26,7 +26,9 @@ export function usePushDevice() {
     enable: async () => {
       const token = await accessToken(); if (!token) return;
       set({ busy: true, tested: null });
-      set({ state: await enablePush(token, locale, units), busy: false });
+      // An overall limit as well as each step's own, so the switch is always freed.
+      const limit = new Promise<PushState>(r => setTimeout(() => r('error'), 90_000));
+      set({ state: await Promise.race([enablePush(token, locale, units), limit]), busy: false });
     },
     /** Stops alerts to this device: forgets its registration here and on the server. */
     disable: async () => {
