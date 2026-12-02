@@ -231,6 +231,10 @@ key yourself, because it must stay on your machine.
    ```
 7. Each new version: raise *versionCode* by 1 (**→ Claude** can do it), build the bundle again, upload. Web changes to
    sisma.io/app reach the app instantly without a new upload; only native changes need one.
+8. **Launch screen:** brand violet with the white sisma mark, and on Android 12+ the wordmark and tagline at the
+   bottom (the system decides that layout). It is the theme `AppTheme.NoActionBarLaunch` (`res/values/styles.xml`,
+   `res/values-v31/styles.xml`), `drawable/splash_icon.xml` and the images `mobile/store/make-splash.mjs` draws
+   (`NODE_PATH=$(npm root -g) node mobile/store/make-splash.mjs`). It changes only with a new build.
 
 ## 7. Play Console — create the app and fill in the forms
 

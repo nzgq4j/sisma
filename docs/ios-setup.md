@@ -172,7 +172,9 @@ every upload.
 - `mobile/ios/App/App/Info.plist`: display name, location permission text (`NSLocationWhenInUseUsageDescription`, used
   by My location), `ITSAppUsesNonExemptEncryption` = false (only standard HTTPS).
 - `mobile/ios/App/App/App.entitlements`: `aps-environment` and `applinks:sisma.io`.
-- `mobile/ios/App/App/Assets.xcassets`: app icon (1024 × 1024, no transparency) and launch screen, from `mobile/assets`.
+- `mobile/ios/App/App/Assets.xcassets`: app icon (1024 × 1024, no transparency), from `mobile/assets`, and the launch
+  screen (`Splash.imageset`: brand violet, the sisma mark, wordmark and tagline, the same as the web splash that
+  follows), drawn by `mobile/store/make-splash.mjs`; `LaunchScreen.storyboard` shows it aspect-filled on violet.
 - `app/src/app/.well-known/apple-app-site-association/route.ts`: universal links (paths `/app/*`).
 - After changing plugins or `capacitor.config.ts`: `npx cap sync ios` (or `npm run sync:ios`) and commit the result.
 
