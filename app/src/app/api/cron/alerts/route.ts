@@ -22,7 +22,7 @@ import { worldRegion, type WorldRegion } from '@/lib/world-regions';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-interface RuleRow { id: string; name: string; min_magnitude: number; near_places: boolean; radius_km: number; countries: string[] | null; regions: string[] | null;
+interface RuleRow { id: string; name: string; min_magnitude: number; near_places: boolean; places?: string[] | null; radius_km: number; countries: string[] | null; regions: string[] | null;
   quiet: boolean; quiet_from: number; quiet_to: number; quiet_tz: string; quiet_major: boolean }
 interface RuleRecipientRow { user_id: string; rules: RuleRow[] | null; locations: AlertRecipient['locations'] | null; devices: AlertRecipient['devices'] | null }
 interface RecipientRow { user_id: string; min_magnitude: number; radius_km: number; locations: AlertRecipient['locations'] | null; devices: AlertRecipient['devices'] | null; countries: string[] | null; regions: string[] | null }
@@ -86,7 +86,7 @@ async function loadRecipients(db: NonNullable<ReturnType<typeof adminClient>>): 
     return ((data ?? []) as RuleRecipientRow[]).map(r => ({
       userId: r.user_id, locations: r.locations ?? [], devices: r.devices ?? [],
       rules: (r.rules ?? []).map((x): AlertRule => ({
-        id: x.id, name: x.name, minMagnitude: Number(x.min_magnitude), nearPlaces: x.near_places, radiusKm: x.radius_km,
+        id: x.id, name: x.name, minMagnitude: Number(x.min_magnitude), nearPlaces: x.near_places, places: x.places ?? [], radiusKm: x.radius_km,
         countries: x.countries ?? [], regions: x.regions ?? [], quiet: x.quiet, quietFrom: x.quiet_from, quietTo: x.quiet_to,
         quietTz: x.quiet_tz, quietMajor: x.quiet_major,
       })),

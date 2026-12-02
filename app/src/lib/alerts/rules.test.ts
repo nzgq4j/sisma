@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { inQuietHours, localMinutes, matchRules, type AlertRule, type RuleRecipient } from './match';
+import { inQuietHours, localMinutes, matchRules, rulePlaces, type AlertRule, type RuleRecipient } from './match';
 import type { Quake } from '../quakes/types';
 
 const NOW = Date.UTC(2026, 10, 3, 12, 0); // 12:00 UTC
@@ -50,5 +50,18 @@ describe('matchRules', () => {
   it('never repeats a delivered event', () => {
     const delivered = [{ userId: 'u1', quakeId: 'usgs:a', time: NOW - 5 * 60_000, lat: 35.7, lon: 139.7 }];
     expect(matchRules([q({})], [rec([rule()])], delivered, NOW)).toHaveLength(0);
+  });
+});
+
+describe('chosen places', () => {
+  const two = { locations: [{ id: 'p1', name: 'Tokyo', lat: 35.68, lon: 139.69 }, { id: '@device', name: '@device', lat: 3.14, lon: 101.69 }] };
+  it('watches only the chosen places', () => {
+    expect(matchRules([q({})], [rec([rule({ places: ['@device'] })], two)], [], NOW)).toHaveLength(0);
+    expect(matchRules([q({})], [rec([rule({ places: ['p1'] })], two)], [], NOW)[0].place?.name).toBe('Tokyo');
+  });
+  it('watches every place when none is chosen, or when none of the chosen is left', () => {
+    expect(matchRules([q({})], [rec([rule({ places: [] })], two)], [], NOW)).toHaveLength(1);
+    expect(rulePlaces({ places: ['gone'] }, two.locations)).toHaveLength(2);
+    expect(rulePlaces({ places: ['p1', 'gone'] }, two.locations).map(l => l.id)).toEqual(['p1']);
   });
 });
