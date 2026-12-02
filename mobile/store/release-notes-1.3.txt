@@ -1,0 +1,90 @@
+<en-US>
+• New purple launch screen
+• Pacific Fire Ribbon (sisma+): the Ring of Fire as one strip, in profile or 3D, with volcanoes, history playback and analysis
+• Tsunami alerts: free official warnings for your saved places
+• Earthquake sounds: listen to real seismometer recordings
+• Felt maps, and city names on the map and globe
+• Data charts (sisma+) and 7 new In Depth articles
+• Sign in with Google or email; email links open the app
+</en-US>
+<es-ES>
+• Nueva pantalla de inicio en violeta
+• Cinta de Fuego del Pacífico (sisma+): el Anillo de Fuego en una franja, en perfil o 3D, con volcanes, historial y análisis
+• Alertas de tsunami: avisos oficiales gratuitos para tus lugares guardados
+• Sonidos de terremotos: grabaciones reales de sismómetros
+• Mapas de percepción y nombres de ciudades en mapa y globo
+• Gráficos de Datos (sisma+) y 7 nuevos artículos En profundidad
+• Entra con Google o correo; los enlaces del correo abren la app
+</es-ES>
+<ja-JP>
+• 紫の新しい起動画面
+• 環太平洋ファイアリボン（sisma+）：環太平洋火山帯を1本の帯に。断面図と3D、火山、過去の再生、分析
+• 津波の通知：保存した場所への公式な警報を無料で
+• 地震の音：実際の地震計の記録を聴く
+• 揺れマップ、地図と地球儀に都市名
+• データのグラフ（sisma+）と「詳しく学ぶ」の新しい記事7本
+• Googleまたはメールでログイン。メールのリンクはアプリで開きます
+</ja-JP>
+<id>
+• Layar pembuka ungu yang baru
+• Pita Api Pasifik (sisma+): Cincin Api dalam satu pita, profil atau 3D, dengan gunung api, putar ulang riwayat, dan analisis
+• Peringatan tsunami: peringatan resmi gratis untuk tempat tersimpan Anda
+• Suara gempa: dengarkan rekaman seismometer asli
+• Peta guncangan, serta nama kota di peta dan globe
+• Grafik Data (sisma+) dan 7 artikel Mendalam baru
+• Masuk dengan Google atau email; tautan di email membuka aplikasi
+</id>
+<tr-TR>
+• Yeni mor açılış ekranı
+• Pasifik Ateş Şeridi (sisma+): Ateş Çemberi tek bir şeritte; kesit veya 3B, yanardağlar, geçmiş oynatma ve analizle
+• Tsunami bildirimleri: kayıtlı yerleriniz için ücretsiz resmi uyarılar
+• Deprem sesleri: gerçek sismometre kayıtlarını dinleyin
+• Sarsıntı haritaları; harita ve kürede şehir adları
+• Veri grafikleri (sisma+) ve 7 yeni Derinlemesine makale
+• Google veya e-postayla giriş; e-postalardaki bağlantılar uygulamayı açar
+</tr-TR>
+<it-IT>
+• Nuova schermata di avvio viola
+• Nastro di fuoco del Pacifico (sisma+): l’Anello di Fuoco in un’unica striscia, in sezione o in 3D, con vulcani, riproduzione storica e analisi
+• Allerte tsunami: avvisi ufficiali gratuiti per i tuoi luoghi salvati
+• Suoni dei terremoti: ascolta registrazioni reali dei sismometri
+• Mappe del risentimento e nomi delle città su mappa e globo
+• Grafici Dati (sisma+) e 7 nuovi Approfondimenti
+• Accedi con Google o con l’email; i link nelle email aprono l’app
+</it-IT>
+<pt-BR>
+• Nova tela de abertura roxa
+• Fita de Fogo do Pacífico (sisma+): o Círculo de Fogo em uma só faixa, em perfil ou 3D, com vulcões, reprodução do histórico e análise
+• Alertas de tsunami: avisos oficiais gratuitos para seus lugares salvos
+• Sons de terremotos: ouça gravações reais de sismômetros
+• Mapas de tremores e nomes de cidades no mapa e no globo
+• Gráficos de Dados (sisma+) e 7 novos artigos Em profundidade
+• Entre com Google ou e-mail; os links dos e-mails abrem o app
+</pt-BR>
+<zh-CN>
+• 全新紫色启动画面
+• 环太平洋火之带（sisma+）：把环太平洋火山地震带展开成一条带，可看剖面或 3D，含火山、历史回放和分析
+• 海啸通知：为你保存的地点免费提供官方警报
+• 地震之声：收听真实的地震仪记录
+• 震感地图，以及地图和地球仪上的城市名称
+• 数据图表（sisma+）和 7 篇新的深度阅读文章
+• 用 Google 或电子邮箱登录；邮件中的链接会在应用中打开
+</zh-CN>
+<fr-FR>
+• Nouvel écran de démarrage violet
+• Ruban de feu du Pacifique (sisma+) : la Ceinture de feu en une bande, en coupe ou en 3D, avec volcans, historique et analyse
+• Alertes tsunami : alertes officielles gratuites pour vos lieux
+• Sons des séismes : de vrais enregistrements de sismomètres
+• Cartes des secousses, noms des villes sur la carte et le globe
+• Graphiques Données (sisma+) et 7 nouveaux articles En profondeur
+• Connexion avec Google ou par e-mail ; les liens des e-mails ouvrent l’app
+</fr-FR>
+<de-DE>
+• Neuer violetter Startbildschirm
+• Pazifisches Feuerband (sisma+): der Feuerring als ein Band, im Profil oder in 3D, mit Vulkanen, Verlaufswiedergabe und Analyse
+• Tsunami-Benachrichtigungen: kostenlose offizielle Warnungen für deine gespeicherten Orte
+• Erdbebenklänge: echte Seismometer-Aufnahmen anhören
+• Spürkarten und Ortsnamen auf Karte und Globus
+• Daten-Diagramme (sisma+) und 7 neue Im-Detail-Artikel
+• Anmeldung mit Google oder E-Mail; Links in E-Mails öffnen die App
+</de-DE>
