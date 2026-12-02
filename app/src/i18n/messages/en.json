@@ -494,6 +494,7 @@
     "device_ios": "On iPhone and iPad, add sisma to the Home Screen first (Share → Add to Home Screen), then open it from there.",
     "device_app_update": "Update the sisma app to receive alerts on this phone.",
     "device_error": "Couldn’t turn on notifications on this device. Please try again.",
+    "device_busy": "Turning on notifications…",
     "test": "Send a test alert",
     "test_sent": "Test alert sent",
     "test_failed": "Couldn’t send a test alert.",

@@ -494,6 +494,7 @@
     "device_ios": "Di iPhone dan iPad, tambahkan sisma ke Layar Utama terlebih dahulu (Bagikan → Tambah ke Layar Utama), lalu buka dari sana.",
     "device_app_update": "Perbarui aplikasi sisma untuk menerima peringatan di ponsel ini.",
     "device_error": "Tidak dapat mengaktifkan notifikasi di perangkat ini. Silakan coba lagi.",
+    "device_busy": "Mengaktifkan notifikasi…",
     "test": "Kirim peringatan uji",
     "test_sent": "Peringatan uji terkirim",
     "test_failed": "Tidak dapat mengirim peringatan uji.",

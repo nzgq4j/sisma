@@ -494,6 +494,7 @@
     "device_ios": "En iPhone y iPad, primero añade sisma a la pantalla de inicio (Compartir → Añadir a pantalla de inicio) y ábrelo desde allí.",
     "device_app_update": "Actualiza la app sisma para recibir alertas en este teléfono.",
     "device_error": "No se pudieron activar las notificaciones en este dispositivo. Inténtalo de nuevo.",
+    "device_busy": "Activando las notificaciones…",
     "test": "Enviar alerta de prueba",
     "test_sent": "Alerta de prueba enviada",
     "test_failed": "No se pudo enviar la alerta de prueba.",
