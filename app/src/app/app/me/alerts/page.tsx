@@ -54,7 +54,7 @@ export default function AlertsPage() {
   };
   const toggleMaster = () => {
     // Turning alerts on also asks this device for notification permission (it has to come from a tap).
-    if (!a.enabled && push.state === 'off') void push.enable();
+    if (!a.enabled && (push.state === 'off' || push.state === 'error')) void push.enable();
     void a.setEnabled(!a.enabled);
   };
 

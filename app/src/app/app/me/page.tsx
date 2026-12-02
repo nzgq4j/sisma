@@ -143,10 +143,12 @@ function Alerts({ onLocked }: { onLocked: () => void }) {
   const { t, m } = useT();
   const k = m.rules;
   const { plan } = useApp();
-  const { user } = useAccount();
+  const { user, profile } = useAccount();
   const push = usePushDevice();
   const a = useAlertRules();
   const plus = plan === 'plus' && !!user;
+  // This device's notification status shows once on Me: under tsunami alerts when those are on, otherwise here.
+  const showDevice = plus && a.enabled && profile?.tsunami_push === false;
   const on = a.rules.filter(r => r.enabled).length;
   return (
     <>
@@ -156,7 +158,7 @@ function Alerts({ onLocked }: { onLocked: () => void }) {
           onClick={() => {
             if (!plus) { onLocked(); return; }
             // Turning alerts on also asks this device for notification permission (it has to come from a tap).
-            if (!a.enabled && push.state === 'off') void push.enable();
+            if (!a.enabled && (push.state === 'off' || push.state === 'error')) void push.enable();
             void a.setEnabled(!a.enabled);
           }}>
           <span className="ms" aria-hidden="true">notifications_active</span>
@@ -170,6 +172,7 @@ function Alerts({ onLocked }: { onLocked: () => void }) {
             <span className={`ms ${styles.chev}`} aria-hidden="true">chevron_right</span>
           </Link>
         )}
+        {showDevice && <div className={styles.alertBody}><AlertDevice /></div>}
         {a.error && <p className={styles.errLine} role="alert">{m.acct.error}</p>}
       </div>
     </>
@@ -196,7 +199,7 @@ function TsunamiAlerts() {
           <button type="button" className={styles.row} role="switch" aria-checked={on} disabled={busy}
             onClick={async () => {
               // Turning tsunami alerts on also asks this device for notification permission (it has to come from a tap).
-              if (!on && push.state === 'off') void push.enable();
+              if (!on && (push.state === 'off' || push.state === 'error')) void push.enable();
               setBusy(true); await savePrefs({ tsunami_push: !on }); setBusy(false);
             }}>
             <span className="ms" aria-hidden="true">tsunami</span>
