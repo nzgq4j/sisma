@@ -488,6 +488,7 @@
     "need_location": "Add a saved location below, or choose countries or regions: alerts are for quakes near your saved places or in the areas you pick.",
     "device_on": "This device will receive alerts.",
     "device_enable": "Turn on notifications on this device",
+    "device_label": "Notifications on this device",
     "device_blocked": "Notifications for sisma are blocked in this browser’s settings.",
     "device_unsupported": "This browser can’t receive notifications.",
     "device_ios": "On iPhone and iPad, add sisma to the Home Screen first (Share → Add to Home Screen), then open it from there.",
@@ -1184,7 +1185,6 @@
     "center_JMA": "Japan Meteorological Agency",
     "legend_short": "Tsunami alert",
     "me_title": "Tsunami alerts",
-    "me_hint": "Free for everyone signed in: a notification when an official tsunami warning, threat, watch or advisory is issued for an earthquake within 1,000 km of My location or one of your saved places.",
     "me_signin": "Sign in, free, to get official tsunami alerts for your saved places.",
     "me_no_place": "Use My location or add a saved place below: tsunami alerts are for earthquakes within 1,000 km of them."
   },

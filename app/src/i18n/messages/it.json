@@ -488,6 +488,7 @@
     "need_location": "Aggiungi un luogo salvato qui sotto, oppure scegli paesi o regioni: gli avvisi riguardano i terremoti vicini ai tuoi luoghi o nelle zone che scegli.",
     "device_on": "Questo dispositivo riceverà gli avvisi.",
     "device_enable": "Attiva le notifiche su questo dispositivo",
+    "device_label": "Notifiche su questo dispositivo",
     "device_blocked": "Le notifiche di sisma sono bloccate nelle impostazioni di questo browser.",
     "device_unsupported": "Questo browser non può ricevere notifiche.",
     "device_ios": "Su iPhone e iPad, aggiungi prima sisma alla schermata Home (Condividi → Aggiungi alla schermata Home), poi aprilo da lì.",
@@ -1184,7 +1185,6 @@
     "center_JMA": "Agenzia meteorologica giapponese",
     "legend_short": "Allerta tsunami",
     "me_title": "Allerte tsunami",
-    "me_hint": "Gratis per chi ha effettuato l’accesso: una notifica quando viene emessa un’allerta, una minaccia, una sorveglianza o un avviso ufficiale di tsunami per un terremoto entro 1.000 km dalla tua posizione o da uno dei tuoi luoghi salvati.",
     "me_signin": "Accedi, è gratis, per ricevere le allerte ufficiali di tsunami per i tuoi luoghi salvati.",
     "me_no_place": "Usa la tua posizione o aggiungi un luogo salvato qui sotto: le allerte tsunami riguardano i terremoti entro 1.000 km da questi luoghi."
   },

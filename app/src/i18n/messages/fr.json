@@ -488,6 +488,7 @@
     "need_location": "Ajoutez un lieu enregistré ci-dessous, ou choisissez des pays ou des régions : les alertes concernent les séismes proches de vos lieux ou dans les zones choisies.",
     "device_on": "Cet appareil recevra les alertes.",
     "device_enable": "Activer les notifications sur cet appareil",
+    "device_label": "Notifications sur cet appareil",
     "device_blocked": "Les notifications de sisma sont bloquées dans les réglages de ce navigateur.",
     "device_unsupported": "Ce navigateur ne peut pas recevoir de notifications.",
     "device_ios": "Sur iPhone et iPad, ajoutez d’abord sisma à l’écran d’accueil (Partager → Sur l’écran d’accueil), puis ouvrez-le depuis là.",
@@ -1184,7 +1185,6 @@
     "center_JMA": "Agence météorologique du Japon",
     "legend_short": "Alerte tsunami",
     "me_title": "Alertes tsunami",
-    "me_hint": "Gratuit pour toute personne connectée : une notification quand une alerte, une menace, une veille ou un avis officiel de tsunami est émis pour un séisme à moins de 1 000 km de Ma position ou de l’un de vos lieux enregistrés.",
     "me_signin": "Connectez-vous, c’est gratuit, pour recevoir les alertes officielles de tsunami pour vos lieux enregistrés.",
     "me_no_place": "Utilisez Ma position ou ajoutez un lieu enregistré ci-dessous : les alertes tsunami concernent les séismes à moins de 1 000 km de ces lieux."
   },

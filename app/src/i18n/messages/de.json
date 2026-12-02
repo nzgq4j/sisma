@@ -488,6 +488,7 @@
     "need_location": "Füge unten einen Ort hinzu oder wähle Länder oder Regionen: Alarme gelten für Erdbeben in der Nähe deiner Orte oder in den gewählten Gebieten.",
     "device_on": "Dieses Gerät erhält Alarme.",
     "device_enable": "Mitteilungen auf diesem Gerät einschalten",
+    "device_label": "Mitteilungen auf diesem Gerät",
     "device_blocked": "Mitteilungen von sisma sind in den Einstellungen dieses Browsers blockiert.",
     "device_unsupported": "Dieser Browser kann keine Mitteilungen empfangen.",
     "device_ios": "Auf iPhone und iPad füge sisma zuerst zum Home-Bildschirm hinzu (Teilen → Zum Home-Bildschirm) und öffne es von dort.",
@@ -1184,7 +1185,6 @@
     "center_JMA": "Japanischer Wetterdienst (JMA)",
     "legend_short": "Tsunamialarm",
     "me_title": "Tsunami-Benachrichtigungen",
-    "me_hint": "Kostenlos für alle Angemeldeten: eine Benachrichtigung, wenn eine offizielle Tsunamiwarnung, -gefahr, -vorwarnung oder ein -hinweis für ein Erdbeben im Umkreis von 1.000 km um deinen Standort oder einen deiner gespeicherten Orte herausgegeben wird.",
     "me_signin": "Melde dich kostenlos an, um offizielle Tsunami-Benachrichtigungen für deine gespeicherten Orte zu erhalten.",
     "me_no_place": "Nutze deinen Standort oder füge unten einen gespeicherten Ort hinzu: Tsunami-Benachrichtigungen gelten für Erdbeben im Umkreis von 1.000 km darum."
   },

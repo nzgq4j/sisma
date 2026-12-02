@@ -205,7 +205,7 @@ function TsunamiAlerts() {
           </button>
         ) : null}
         <div className={styles.alertBody}>
-          <p className={styles.hint}>{user ? k.me_hint : k.me_signin}</p>
+          {!user && <p className={styles.hint}>{k.me_signin}</p>}
           {user && on && !hasPlace && <p className={styles.hint}>{k.me_no_place}</p>}
           {user && on && <AlertDevice />}
         </div>

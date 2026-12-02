@@ -13,26 +13,33 @@ export function AlertDevice() {
   const { m } = useT();
   const n = m.notif;
   const push = usePushDevice();
+  const on = push.state === 'on';
+  // The switch works while notifications can be turned on or off from here; blocked in settings, unsupported, an app
+  // update needed or an iPhone browser outside the Home Screen show why instead, with the switch off and disabled.
+  const canSwitch = on || push.state === 'off' || push.state === 'error';
   const msg: Record<string, string | null> = {
     checking: null, on: n.device_on, off: null, blocked: n.device_blocked, unsupported: n.device_unsupported,
     ios: n.device_ios, app_update: n.device_app_update, error: n.device_error,
   };
   return (
-    <div className={styles.deviceRow} aria-live="polite">
-      {msg[push.state] && <p className={push.state === 'on' ? styles.okLine : styles.hint}>{push.state === 'on' && <span className="ms" aria-hidden="true">check_circle</span>}{msg[push.state]}</p>}
-      {(push.state === 'off' || push.state === 'error') && (
-        <button type="button" className={styles.smallBtn} onClick={() => void push.enable()} disabled={push.busy}>
-          <span className="ms" aria-hidden="true">notifications</span>{n.device_enable}
-        </button>
-      )}
-      {push.state === 'on' && (
-        <button type="button" className={styles.smallBtn} onClick={() => void push.test()} disabled={push.busy || push.tested === 'sent'}>
-          <span className="ms" aria-hidden="true">{push.tested === 'sent' ? 'check' : 'send'}</span>
-          {push.tested === 'sent' ? n.test_sent : n.test}
-        </button>
-      )}
-      {push.tested === 'failed' && <p className={styles.errLine} role="alert">{n.test_failed}</p>}
-    </div>
+    <>
+      <button type="button" className={styles.row} role="switch" aria-checked={on} disabled={push.busy || !canSwitch}
+        onClick={() => void (on ? push.disable() : push.enable())}>
+        <span className="ms" aria-hidden="true">{on ? 'notifications_active' : 'notifications_off'}</span>
+        <span className={styles.grow}>{n.device_label}</span>
+        <span className={styles.switch} aria-hidden="true"><span /></span>
+      </button>
+      <div className={styles.deviceRow} aria-live="polite">
+        {msg[push.state] && <p className={on ? styles.okLine : push.state === 'error' ? styles.errLine : styles.hint}>{on && <span className="ms" aria-hidden="true">check_circle</span>}{msg[push.state]}</p>}
+        {on && (
+          <button type="button" className={styles.smallBtn} onClick={() => void push.test()} disabled={push.busy || push.tested === 'sent'}>
+            <span className="ms" aria-hidden="true">{push.tested === 'sent' ? 'check' : 'send'}</span>
+            {push.tested === 'sent' ? n.test_sent : n.test}
+          </button>
+        )}
+        {push.tested === 'failed' && <p className={styles.errLine} role="alert">{n.test_failed}</p>}
+      </div>
+    </>
   );
 }
 

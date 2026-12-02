@@ -488,6 +488,7 @@
     "need_location": "Tambahkan lokasi tersimpan di bawah, atau pilih negara atau wilayah: peringatan untuk gempa di dekat tempat tersimpan atau di area yang Anda pilih.",
     "device_on": "Perangkat ini akan menerima peringatan.",
     "device_enable": "Aktifkan notifikasi di perangkat ini",
+    "device_label": "Notifikasi di perangkat ini",
     "device_blocked": "Notifikasi sisma diblokir di pengaturan browser ini.",
     "device_unsupported": "Browser ini tidak dapat menerima notifikasi.",
     "device_ios": "Di iPhone dan iPad, tambahkan sisma ke Layar Utama terlebih dahulu (Bagikan → Tambah ke Layar Utama), lalu buka dari sana.",
@@ -1184,7 +1185,6 @@
     "center_JMA": "Badan Meteorologi Jepang",
     "legend_short": "Peringatan tsunami",
     "me_title": "Peringatan tsunami",
-    "me_hint": "Gratis untuk semua yang masuk: notifikasi saat peringatan, ancaman, pemantauan, atau imbauan tsunami resmi dikeluarkan untuk gempa dalam radius 1.000 km dari Lokasi saya atau salah satu tempat tersimpan Anda.",
     "me_signin": "Masuk, gratis, untuk menerima peringatan tsunami resmi untuk tempat tersimpan Anda.",
     "me_no_place": "Gunakan Lokasi saya atau tambahkan tempat tersimpan di bawah: peringatan tsunami berlaku untuk gempa dalam radius 1.000 km dari tempat-tempat itu."
   },

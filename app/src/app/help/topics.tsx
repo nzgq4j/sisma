@@ -386,7 +386,7 @@ export const TOPICS: Topic[] = [
           <ol className={s.steps}>
             <li>Sign in and make sure you have sisma+.</li>
             <li>In <Ui>Me</Ui>, turn on <Ui>Push alerts</Ui>, or open <Ui>Alert rules</Ui> and turn on <em>Earthquake alerts</em>.</li>
-            <li>Under <em>Deliver via</em>, tap <Ui>Turn on notifications on this device</Ui> and allow notifications when asked.</li>
+            <li>Under <em>Deliver via</em>, turn on <Ui>Notifications on this device</Ui> and allow notifications when asked. Turn the same switch off to stop alerts on this device.</li>
             <li>Tap <Ui>Add an alert</Ui> and set it up (below). You can have up to 5.</li>
             <li>Tap <Ui>Send a test alert</Ui> to check this device receives them.</li>
           </ol>
@@ -524,7 +524,7 @@ export const TOPICS: Topic[] = [
           <ol>
             <li>Check you have sisma+ and are signed in.</li>
             <li>In <Ui>Me</Ui> → <Ui>Alert rules</Ui>, check that alerts are on and that at least one alert is on and has places or areas.</li>
-            <li>Under <em>Deliver via</em>, check this device is turned on, then tap <Ui>Send a test alert</Ui>.</li>
+            <li>Under <em>Deliver via</em>, check <Ui>Notifications on this device</Ui> is on, then tap <Ui>Send a test alert</Ui>.</li>
             <li>Android: Settings → Apps → sisma → Notifications must be allowed. Battery-saving settings can delay notifications; set sisma’s battery use to <em>Unrestricted</em>.</li>
             <li>Browser: notifications must be allowed for sisma.io. On iPhone and iPad, open sisma from the Home Screen.</li>
             <li>Quiet hours hold back alerts at night unless you let strong earthquakes through.</li>

@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 import { useAccount } from './Account';
 import { useT } from '@/i18n/I18nProvider';
 import { useUnits } from './Units';
-import { enablePush, listenForPushTaps, pushState, refreshPush, sendTestPush, type PushState } from '@/lib/push-client';
+import { disablePush, enablePush, listenForPushTaps, pushState, refreshPush, sendTestPush, type PushState } from '@/lib/push-client';
 
 type Snap = { state: PushState; busy: boolean; tested: 'sent' | 'failed' | null };
 let snap: Snap = { state: 'checking', busy: false, tested: null };
@@ -27,6 +27,12 @@ export function usePushDevice() {
       const token = await accessToken(); if (!token) return;
       set({ busy: true, tested: null });
       set({ state: await enablePush(token, locale, units), busy: false });
+    },
+    /** Stops alerts to this device: forgets its registration here and on the server. */
+    disable: async () => {
+      set({ busy: true, tested: null });
+      await disablePush(await accessToken());
+      set({ state: 'off', busy: false });
     },
     test: async () => {
       const token = await accessToken(); if (!token) return;
