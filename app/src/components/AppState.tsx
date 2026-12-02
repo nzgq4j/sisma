@@ -25,7 +25,10 @@ interface AppState {
   plan: Plan;
   locations: SavedLocation[]; active: number; setActive: (i: number) => void;
   places: Place[]; canAddPlace: boolean;
-  addPlace: (p: PlaceHit) => Promise<AddResult>; removePlace: (id: string) => Promise<void>;
+  /** Saves a place and chooses it; `id` is the saved place's. */
+  addPlace: (p: PlaceHit) => Promise<{ result: AddResult; id?: string }>; removePlace: (id: string) => Promise<void>;
+  /** Makes a saved place the home: chosen here and the account's default (opened first on every device). */
+  makeHome: (id: string) => Promise<void>;
   /** Asks for the device position (shows the browser/OS prompt if not yet decided) and makes it the active location. */
   locateMe: () => Promise<LocateResult>;
   /** The device position for the map and globe "My location" button: asks as locateMe does and refreshes My location,
@@ -189,22 +192,30 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   }, [locations, sb, user]);
 
   const max = limits(plan).maxLocations;
-  const addPlace = useCallback(async (hit: PlaceHit): Promise<AddResult> => {
+  const addPlace = useCallback(async (hit: PlaceHit): Promise<{ result: AddResult; id?: string }> => {
     const same = places.find(p => p.name === hit.name && Math.abs(p.lat - hit.lat) < 0.01 && Math.abs(p.lon - hit.lon) < 0.01);
-    if (same) { writeActive(same.id); return 'ok'; }
-    if (places.length >= max) return 'limit';
+    if (same) { writeActive(same.id); return { result: 'ok', id: same.id }; }
+    if (places.length >= max) return { result: 'limit' };
     if (!user || !sb) {
       const id = `local-${Date.now().toString(36)}`;
       guestPlaces.set([...guestPlaces.get(), { id, ...hit }]);
-      writeActive(id); return 'ok';
+      writeActive(id); return { result: 'ok', id };
     }
     const { data, error } = await sb.from('saved_locations')
       .insert({ user_id: user.id, name: hit.name, detail: hit.detail || null, lat: hit.lat, lon: hit.lon })
       .select('id, name, detail, lat, lon, is_primary').single();
-    if (error) return error.code === 'P0001' ? 'limit' : 'error';
+    if (error) return { result: error.code === 'P0001' ? 'limit' : 'error' };
     setRemote(r => [...(r ?? []), { id: data.id, name: data.name, detail: data.detail ?? undefined, lat: data.lat, lon: data.lon, primary: data.is_primary }]);
-    writeActive(data.id); return 'ok';
+    writeActive(data.id); return { result: 'ok', id: data.id };
   }, [places, max, user, sb]);
+
+  const makeHome = useCallback(async (id: string) => {
+    writeActive(id);
+    if (!sb || !user) return;
+    setRemote(r => r?.map(p => ({ ...p, primary: p.id === id })) ?? r);
+    await sb.from('saved_locations').update({ is_primary: false }).eq('user_id', user.id).eq('is_primary', true).neq('id', id);
+    await sb.from('saved_locations').update({ is_primary: true }).eq('id', id);
+  }, [sb, user]);
 
   const chooseDevice = useCallback(() => writeActive('device'), []);
 
@@ -249,7 +260,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   return (
     <Ctx.Provider value={{
       plan, locations, active, setActive, places, canAddPlace: ready && places.length < max,
-      addPlace, removePlace, locateMe, locateHere, chooseDevice, saveHome, sheet, setSheet,
+      addPlace, removePlace, makeHome, locateMe, locateHere, chooseDevice, saveHome, sheet, setSheet,
     }}>{children}</Ctx.Provider>
   );
 }

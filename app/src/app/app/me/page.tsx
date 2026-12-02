@@ -218,7 +218,14 @@ function Locations({ onLocked }: { onLocked: () => void }) {
   const { t, m, locale } = useT();
   const a = m.acct;
   const { plan, locations, active, setActive, locateHere, chooseDevice, places, removePlace, canAddPlace } = useApp();
-  const { user } = useAccount();
+  const { user, profile } = useAccount();
+  // Alerts reach this person's places when they are signed in, this device has notifications on, and tsunami alerts
+  // (free) or sisma+ earthquake alerts with an active rule are switched on: then the places show a bell.
+  const push = usePushDevice();
+  const rules = useAlertRules();
+  const alertsOn = !!user && push.state === 'on'
+    && (profile?.tsunami_push !== false || (plan === 'plus' && rules.enabled && rules.rules.some(r => r.enabled)));
+  const [homePlace, setHomePlace] = useState<{ id: string; name: string; detail: string } | null>(null);
   const [loc, setLoc] = useState<LocateResult | 'busy' | null>(null);
   const [addOpen, setAddOpen] = useState(false);
   // "Use my current location": find the position, then ask whether it is home (HomeSheet). A saved place within about
@@ -241,7 +248,10 @@ function Locations({ onLocked }: { onLocked: () => void }) {
   const atPlusLimit = !canAddPlace && plan === 'plus';
   return (
     <>
-      <div className={styles.sectionLabel}>{t('locations')}</div>
+      <div className={`${styles.sectionLabel} ${styles.labelRow}`}>
+        <span>{t('locations')}</span>
+        {alertsOn && <span className={styles.alertsPill}><span className="ms" aria-hidden="true">notifications_active</span>{a.alerts_on}</span>}
+      </div>
       <div className={styles.card}>
         {shown.length === 0 && <p className={styles.empty}>{a.no_places}</p>}
         {shown.map(l => {
@@ -256,6 +266,7 @@ function Locations({ onLocked }: { onLocked: () => void }) {
                   {l.detail && <span className={styles.placeDetail}>{l.detail}</span>}
                   {l.fromDevice && user && <span className={`${styles.placeDetail} ${styles.placeNote}`}>{a.my_location_alerts}</span>}
                 </span>
+                {alertsOn && (!l.fromDevice || !!user) && <span className={`ms ${styles.bell}`} role="img" aria-label={a.place_alerts} title={a.place_alerts}>notifications_active</span>}
                 {i === active && <span className={`ms ${styles.check}`} aria-hidden="true">check</span>}
               </button>
               {!l.fromDevice && (
@@ -284,10 +295,36 @@ function Locations({ onLocked }: { onLocked: () => void }) {
         </button>
         {atPlusLimit && <p className={styles.hint}>{a.limit_reached.replace('{n}', String(limits(plan).maxLocations))}</p>}
       </div>
-      <AddPlaceSheet open={addOpen} onClose={() => setAddOpen(false)} onLimit={() => { setAddOpen(false); if (plan === 'free') onLocked(); }} />
+      <AddPlaceSheet open={addOpen} onClose={() => setAddOpen(false)} onLimit={() => { setAddOpen(false); if (plan === 'free') onLocked(); }} onAdded={setHomePlace} />
+      <PlaceHomeSheet place={homePlace} onDone={() => setHomePlace(null)} />
       <HomeSheet at={home} replace={plan === 'free' && places.length >= limits(plan).maxLocations ? places[0] : undefined}
         onDone={saved => { if (!saved) chooseDevice(); setHome(null); }} />
     </>
+  );
+}
+
+/** After a place is added by search: make it home (the account's default, opened first on every device)? */
+function PlaceHomeSheet({ place, onDone }: { place: { id: string; name: string; detail: string } | null; onDone: () => void }) {
+  const { m } = useT();
+  const a = m.acct;
+  const { makeHome } = useApp();
+  const [busy, setBusy] = useState(false);
+  return (
+    <Sheet open={!!place} onClose={onDone} title={a.home_h}>
+      <div className={styles.sheetBody}>
+        <div className={styles.homePlace}>
+          <span className="ms" aria-hidden="true">home</span>
+          <span className={styles.grow}>
+            <span className={styles.placeName}>{place?.name}</span>
+            {place?.detail && <span className={styles.placeDetail}>{place.detail}</span>}
+          </span>
+        </div>
+        <p className={styles.sheetP}>{a.home_p_place}</p>
+        <button type="button" className={styles.primaryBtn} disabled={busy}
+          onClick={async () => { if (!place) return; setBusy(true); await makeHome(place.id); setBusy(false); onDone(); }}>{a.home_yes}</button>
+        <button type="button" className={styles.secondaryBtn} onClick={onDone}>{a.home_no_place}</button>
+      </div>
+    </Sheet>
   );
 }
 
@@ -332,7 +369,7 @@ function HomeSheet({ at, replace, onDone }: { at: { lat: number; lon: number } |
 }
 
 /** Place search (OpenStreetMap / Nominatim via /api/places). Searches when submitted, not while typing (usage policy). */
-function AddPlaceSheet({ open, onClose, onLimit }: { open: boolean; onClose: () => void; onLimit: () => void }) {
+function AddPlaceSheet({ open, onClose, onLimit, onAdded }: { open: boolean; onClose: () => void; onLimit: () => void; onAdded: (p: { id: string; name: string; detail: string }) => void }) {
   const { t, m, locale } = useT();
   const a = m.acct;
   const { addPlace } = useApp();
@@ -357,8 +394,9 @@ function AddPlaceSheet({ open, onClose, onLimit }: { open: boolean; onClose: () 
   };
   const pick = async (hit: PlaceHit) => {
     setState('saving');
-    const res = await addPlace(hit);
-    if (res === 'ok') close(); else if (res === 'limit') { close(); onLimit(); } else setState('save_error');
+    const { result, id } = await addPlace(hit);
+    if (result === 'ok') { close(); if (id) onAdded({ id, name: hit.name, detail: hit.detail }); }
+    else if (result === 'limit') { close(); onLimit(); } else setState('save_error');
   };
 
   return (
