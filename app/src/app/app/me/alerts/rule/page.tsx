@@ -38,7 +38,9 @@ function RuleEditor() {
   // My location counts as a place for alerts (public.device_locations), when this device has a position.
   const here = locations.find(l => l.fromDevice);
   // Every place this rule can watch (My location first), and the ones it watches (all of them when none are chosen).
-  const allPlaces = [...(here ? [{ id: '@device', name: m.acct.my_location }] : []), ...places.map(p => ({ id: p.id, name: p.name }))];
+  // Only saved places can be picked: choosing some of them leaves My location out.
+  const saved = places.map(p => ({ id: p.id, name: p.name }));
+  const allPlaces = [...(here ? [{ id: '@device', name: m.acct.my_location }] : []), ...saved];
   const u = useDistance();
   const a = useAlertRules();
   const rule = a.rules.find(r => r.id === id) ?? null;
@@ -56,14 +58,14 @@ function RuleEditor() {
   const areas = [...rule.regions.map(r => m.wr[r as WorldRegion] ?? r), ...rule.countries.map(c => countryName(locale, c))];
   const nf1 = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const watched = rulePlaces(rule, allPlaces);
-  const allWatched = watched.length === allPlaces.length;
-  // Tick or untick a place; at least one stays ticked, and ticking every place is stored as "all" (empty list), so a
-  // place added later is watched too.
+  const allWatched = !rule.places.length || watched.length === allPlaces.length;
+  const ticked = allWatched ? saved.map(p => p.id) : watched.map(p => p.id).filter(x => x !== '@device');
+  // Tick or untick a saved place; at least one stays ticked, and ticking every saved place is stored as "all" (empty
+  // list, My location included), so a place added later is watched too.
   const togglePlace = (pid: string) => {
-    const ids = watched.map(p => p.id);
-    const next = ids.includes(pid) ? ids.filter(x => x !== pid) : [...ids, pid];
+    const next = ticked.includes(pid) ? ticked.filter(x => x !== pid) : [...ticked, pid];
     if (!next.length) return;
-    save({ places: next.length === allPlaces.length ? [] : next });
+    save({ places: next.length === saved.length ? [] : next });
   };
 
   return (
@@ -106,7 +108,7 @@ function RuleEditor() {
           <span className={me.grow}>{k.near_h}<span className={me.rowHint}>{allPlaces.length ? watched.map(p => p.name).join(' · ') : k.near_none}{here && watched.some(p => p.id === '@device') && <><br />{k.near_device_note}</>}</span></span>
           <span className={me.switch} aria-hidden="true"><span /></span>
         </button>
-        {rule.nearPlaces && allPlaces.length > 1 && (
+        {rule.nearPlaces && saved.length > 1 && (
           <button type="button" className={me.row} aria-haspopup="dialog" onClick={() => setOpen('places')}>
             <span className="ms" aria-hidden="true">checklist</span><span className={me.grow}>{k.places_row}</span>
             <span className={`${me.meta} ${me.metaClip}`}>{allWatched ? k.places_all : watched.map(p => p.name).join(', ')}</span>
@@ -159,8 +161,8 @@ function RuleEditor() {
       </Sheet>
       <Sheet open={open === 'places'} onClose={() => setOpen(null)} title={k.places_row}>
         <p className={me.hint}>{k.places_hint}</p>
-        <SheetOptions values={watched.map(p => p.id)} onPick={togglePlace}
-          options={allPlaces.map(p => ({ value: p.id, label: p.name, lead: <span className="ms" aria-hidden="true">{p.id === '@device' ? 'near_me' : 'location_on'}</span> }))} />
+        <SheetOptions values={ticked} onPick={togglePlace}
+          options={saved.map(p => ({ value: p.id, label: p.name, lead: <span className="ms" aria-hidden="true">location_on</span> }))} />
       </Sheet>
       <AreaPicker open={open === 'areas'} onClose={() => setOpen(null)} countries={rule.countries} regions={rule.regions}
         onChange={(countries, regions) => save({ countries, regions: regions as WorldRegion[] })} />
