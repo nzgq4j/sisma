@@ -131,7 +131,8 @@ async function nativeToken(push: NativePush, onLate: (l: Late) => void): Promise
 
 const platform = () => (isIosApp() ? 'ios' : cap() ? 'android' : 'web');
 
-/** Writes one line about turning on notifications (a step reached, or why it failed) to the server log. Only the step,
+/** Writes one line about turning on notifications (a step reached, or why it failed) to the server log. The lines
+ *  for steps that succeed are temporary: remove them once iOS push is confirmed (issue #227); keep the failures. Only the step,
  *  a short message, the platform and the app release are sent; no tokens or account details. */
 function trace(stage: string, message = '') {
   const body = JSON.stringify({ stage, message, platform: platform(), release: process.env.NEXT_PUBLIC_RELEASE ?? '' });
