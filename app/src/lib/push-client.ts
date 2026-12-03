@@ -18,8 +18,12 @@ interface NativePush {
   requestPermissions(): Promise<{ receive: string }>;
   register(): Promise<void>;
   createChannel(c: object): Promise<void>;
-  addListener(ev: string, cb: (v: { value?: string; notification?: { data?: { url?: string } } }) => void): Promise<{ remove(): void }>;
+  /** A handle, or a promise of one: Capacitor builds differ (the Android app returns the handle itself). */
+  addListener(ev: string, cb: (v: { value?: string; notification?: { data?: { url?: string } } }) => void): Listener | Promise<Listener>;
 }
+type Listener = { remove(): void | Promise<void> };
+/** Removes a listener whichever form addListener returned, never throwing (a throw here once swallowed the token). */
+const removeListener = (h: Listener | Promise<Listener>) => { Promise.resolve(h).then(x => x?.remove?.()).catch(() => {}); };
 interface Cap { isNativePlatform?: () => boolean; Plugins?: { PushNotifications?: NativePush; App?: { getInfo(): Promise<{ build: string }> } } }
 const cap = (): Cap | null => {
   const c = typeof window !== 'undefined' ? (window as { Capacitor?: Cap }).Capacitor : undefined;
@@ -104,10 +108,11 @@ async function nativeToken(push: NativePush, onLate: (l: Late) => void): Promise
     .then(() => trace('channel_ok'), e => trace('channel_failed', String((e as Error)?.message ?? e)));
   trace('register_called');
   return new Promise((resolve, reject) => {
-    const subs: Promise<{ remove(): void }>[] = [];
+    const subs: (Listener | Promise<Listener>)[] = [];
     let settled = false, late = false, lateTimer: ReturnType<typeof setTimeout> | undefined;
-    const stop = () => { clearTimeout(lateTimer); subs.forEach(s => s.then(h => h.remove()).catch(() => {})); };
-    const done = (f: () => void) => { if (settled) return; settled = true; clearTimeout(timer); stop(); f(); };
+    const stop = () => { clearTimeout(lateTimer); subs.forEach(removeListener); };
+    // The answer is passed on first, so a problem tidying up can never lose it.
+    const done = (f: () => void) => { if (settled) return; settled = true; clearTimeout(timer); f(); try { stop(); } catch { /* ignore */ } };
     const errText = (e: unknown) => String((e as { error?: unknown })?.error ?? (e as Error)?.message ?? JSON.stringify(e));
     // Without an answer the switch would wait for ever (Firebase can fail without calling registrationError). After the
     // limit the switch is freed, but the answer is still listened for a while: a late token is saved, a late error logged.
@@ -117,7 +122,7 @@ async function nativeToken(push: NativePush, onLate: (l: Late) => void): Promise
       lateTimer = setTimeout(() => { if (late) { late = false; stop(); onLate({ error: `no answer after ${(REGISTER_TIMEOUT_MS + LATE_MS) / 1000} s` }); } }, LATE_MS);
       reject(new PushError('timeout', `no token after ${REGISTER_TIMEOUT_MS / 1000} s`));
     }, REGISTER_TIMEOUT_MS);
-    const lateAnswer = (l: Late) => { if (!late) return; late = false; stop(); onLate(l); };
+    const lateAnswer = (l: Late) => { if (!late) return; late = false; onLate(l); try { stop(); } catch { /* ignore */ } };
     subs.push(push.addListener('registration', v => { lateAnswer({ token: String(v.value) }); done(() => resolve(String(v.value))); }));
     subs.push(push.addListener('registrationError', e => { lateAnswer({ error: errText(e) }); done(() => reject(new PushError('registration_error', errText(e)))); }));
     Promise.resolve(push.register()).catch(e => { lateAnswer({ error: errText(e) }); done(() => reject(new PushError('register', errText(e)))); });
@@ -207,5 +212,5 @@ export function listenForPushTaps(go: (url: string) => void): () => void {
   const push = cap()?.Plugins?.PushNotifications;
   if (!push || (!FCM_MIN_BUILD && !isIosApp())) return () => {};
   const h = push.addListener('pushNotificationActionPerformed', v => { const url = v.notification?.data?.url; if (url?.startsWith('/')) go(url); });
-  return () => { void h.then(x => x.remove()); };
+  return () => removeListener(h);
 }
