@@ -14,7 +14,7 @@ Suggested, with the words people search for (30 used): sisma: Earthquake Map & A
 
 Live earthquake tracker: map, 3D globe and alerts for quakes near you
 
-## Full description (4000 max, 2842 used)
+## Full description (4000 max, 3396 used)
 
 Felt a tremor? Open sisma to see what just happened, where, and how strong.
 
@@ -22,15 +22,18 @@ sisma is a live earthquake tracker for the whole world. It brings together repor
 
 WHAT JUST SHOOK?
 • A live feed of earthquakes, sorted by latest, nearest or strongest
-• Magnitude, depth, time and distance for every event, with its country and whether it has been reviewed
+• Magnitude, depth, time and distance for every event, with its country
 • Region view zooms in on any quake and shows the others nearby, so you can follow aftershocks
-• On tablets, an overview with daily activity, quakes by magnitude and the most active regions
+• Listen to an earthquake: a real seismometer recording from the nearest open station, sped up so you can hear the shaking (turn it on in Me)
 
 LIVE EARTHQUAKE MAP AND 3D GLOBE
 • A world map centred on you, with tectonic plate boundaries
 • Zoom from the whole planet down to street level
 • Spin a 3D globe, then switch to depth view to see how deep each quake struck
-• Filter by time range and place
+
+TSUNAMI ALERTS, FREE
+• Sign in for free to get a notification when an official tsunami warning, threat, watch or advisory is issued for an earthquake within 1,000 km of your location or your saved places
+• Official messages from NOAA's U.S. Tsunami Warning Centers and the Japan Meteorological Agency
 
 DID YOU FEEL IT?
 • Report the shaking you felt in the first hours after an earthquake
@@ -40,22 +43,22 @@ SHARE WHAT HAPPENED
 • Share any earthquake as a picture with a map of the area, plus ready-written post text and image description that you can edit
 
 UNDERSTAND EARTHQUAKES
-• Eight illustrated guides: plate tectonics, fault types, seismic waves, magnitude and intensity (and how they relate to the Richter scale), depth, tsunamis, how to prepare, and the Pacific Ring of Fire with a live map
+• Eight illustrated guides: plate tectonics, fault types, seismic waves, magnitude and intensity, depth and aftershocks, tsunamis, how to prepare, and the Pacific Ring of Fire
+• In Depth: long reads on earthquakes, geology and tectonics, with sources
 
 SISMA+ (OPTIONAL SUBSCRIPTION)
 • Earthquake alerts on your phone: a push notification when a quake matches your rules
-• Set a minimum magnitude, a distance from your places, or countries and world regions; up to 5 alert rules
-• Quiet hours, with the option to still hear about major quakes
+• Up to 5 alert rules, each with its own places, minimum magnitude and quiet hours; magnitude 6 and above still come through
 • Up to 10 saved locations (1 on the free plan)
-• Up to a year of earthquake history (the free plan shows the last 30 days)
-• Magnitude and world-region filters
-• 3-day free trial for new subscribers, then one simple yearly plan. Cancel any time in Google Play.
+• Full earthquake history beyond the last 30 days
+• Advanced filters: depth, magnitude, felt and tsunami
+• Live charts of worldwide earthquake activity, and the Pacific Fire Ribbon: Ring of Fire earthquakes on a live depth profile
 
-Everything else is free, with no ads.
+sisma+ is one yearly subscription, with a 3-day free trial for new subscribers. It renews automatically each year until you cancel; manage or cancel it any time in Google Play (Payments & subscriptions). Everything else in sisma is free, with no ads.
 
-Available in English, Spanish, Japanese, Indonesian, Turkish, Italian, Portuguese, Chinese, French and German, in light and dark themes.
+Sign in with Google, or with email and password. Available in English, Spanish, Japanese, Indonesian, Turkish, Italian, Portuguese, Chinese, French and German, in light and dark themes.
 
-Data: USGS (U.S. Geological Survey), EMSC (European-Mediterranean Seismological Centre), GeoNet (New Zealand) and JMA (Japan Meteorological Agency).
+Data: USGS (U.S. Geological Survey), EMSC (European-Mediterranean Seismological Centre), GeoNet (New Zealand), JMA (Japan Meteorological Agency) and NOAA (tsunami messages).
 
 IMPORTANT
 sisma is not an official warning service and does not provide earthquake early warnings. Always follow the instructions of your local authorities.
@@ -87,17 +90,22 @@ Upload from `sisma-play-store-<locale>.zip` (one per language; build below). Eac
 
 App icon: icon-512.png (512 × 512). All images are JPEG (no transparency), under 1 MB each.
 
-Screen order: 1 feed (strongest; 10-inch: Overview) · 2 event details · 3 world map · 4 region view · 5 globe ·
-6 globe depth view · 7 science article · 8 sisma+. Each screenshot shows the app in that language over backdrop.webp, in
+Screen order (version 1.3 listing): 1 feed (strongest; 10-inch: Overview) · 2 event details · 3 world map · 4 globe ·
+5 Pacific Fire Ribbon (sisma+) · 6 earthquake sound (the strongest quake, Listen, waveform scrubbed; 10-inch also shows its
+tsunami message) · 7 Me → Alerts (sisma+) with a notification banner · 8 science article. Region view and globe depth view
+are still in capture-screens.mjs (SCREENS=region,depth) but not in the listing: Google Play shows at most 8. Each screenshot shows the app in that language over backdrop.webp, in
 a phone or tablet frame, under a two-line headline (white, then sisma violet) from store-text.json. Phone and 7-inch
 tablets show the phone layout (360 × 640 and 600 × 960 CSS px); 10-inch tablets the wide layout (1024 × 1638).
 
-Build (screens use the 26 Oct – 2 Nov 2026 earthquakes with the times moved forward so the newest is 25 minutes old;
-location Tokyo; miles for English, kilometres otherwise; times in UTC; dark theme):
+Build (location Tokyo; miles for English, kilometres otherwise; times in UTC; dark theme). Version 1.3 used the
+earthquakes sisma.io served on 3 Dec 2026, answered from saved files (`FIXTURES=<dir>`, described at the top of
+capture-screens.mjs), so the build works on a machine that cannot reach the agencies or the database; the app was
+built with `NEXT_PUBLIC_FCM_MIN_BUILD=2` as in production, so Me → Alerts shows this phone as receiving alerts. The
+first listing used the 26 Oct – 2 Nov 2026 earthquakes with the times moved forward:
 
 1. In app/: `npm run build`, then `npx next start -p 3100` with that data.
 2. `NODE_PATH=$(npm root -g) node mobile/store/capture-screens.mjs` → out/screens/ (Japanese and Chinese need
-   fonts-noto-cjk installed).
+   fonts-noto-cjk installed; add `FIXTURES=<dir>` to answer the data requests from saved files).
 3. `NODE_PATH=$(npm root -g) node mobile/store/compose-store.mjs` → out/store/<locale>/ and out/zips/.
 
 Pass locale codes to either script to build only those. out/ is not committed.

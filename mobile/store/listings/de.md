@@ -12,44 +12,47 @@ Erdbeben live: Karte, 3D-Globus und Warnungen für Beben in deiner Nähe
 
 Hast du ein Beben gespürt? Öffne sisma und sieh, was gerade passiert ist, wo und wie stark.
 
-sisma verfolgt Erdbeben weltweit in Echtzeit. Die App bündelt die Meldungen von vier seismologischen Diensten, USGS, EMSC, GeoNet und JMA, sodass jedes Erdbeben nur einmal erscheint, mit Magnitude, Tiefe, Uhrzeit und Entfernung zu dir. Verfolge die seismische Aktivität von Japan, Indonesien und den Philippinen bis in die Türkei, nach Italien, Griechenland, Kalifornien, Mexiko, Chile und Neuseeland.
+sisma verfolgt Erdbeben weltweit in Echtzeit. Die App bündelt die Meldungen von vier Erdbebendiensten, USGS, EMSC, GeoNet und JMA, sodass jedes Erdbeben nur einmal erscheint, mit Magnitude, Tiefe, Uhrzeit und Entfernung zu dir. Verfolge die seismische Aktivität von Japan, Indonesien und den Philippinen bis in die Türkei, nach Italien, Griechenland, Kalifornien, Mexiko, Chile und Neuseeland.
 
 WO HAT ES GERADE GEBEBT?
-• Eine Live-Liste der Erdbeben, sortiert nach neuesten, nächsten oder stärksten
-• Magnitude, Tiefe, Uhrzeit und Entfernung für jedes Beben, mit Land und Prüfstatus
-• Die Regionsansicht zoomt auf jedes Beben und zeigt die anderen in der Nähe, so kannst du Nachbeben verfolgen
-• Auf Tablets eine Übersicht mit der täglichen Aktivität, Beben nach Magnitude und den aktivsten Regionen
+• Erdbeben live, sortiert nach neuesten, nächsten oder stärksten
+• Magnitude, Tiefe, Uhrzeit und Entfernung für jedes Beben, mit Land
+• Die Regionsansicht zoomt auf ein Beben und zeigt Beben in der Nähe, ideal für Nachbeben
+• Hör dir ein Erdbeben an: eine echte Seismometeraufzeichnung der nächsten offenen Station, beschleunigt, damit du das Beben hörst (unter Profil einschalten)
 
 LIVE-ERDBEBENKARTE UND 3D-GLOBUS
 • Eine Weltkarte mit dir im Mittelpunkt und den Grenzen der tektonischen Platten
 • Zoome vom ganzen Planeten bis auf Straßenebene
 • Dreh einen 3D-Globus und wechsle in die Tiefenansicht, um zu sehen, wie tief jedes Beben lag
-• Filtere nach Zeitraum und Ort
+
+KOSTENLOSE TSUNAMI-WARNUNGEN
+• Melde dich kostenlos an für eine Benachrichtigung, wenn eine offizielle Tsunamiwarnung, -gefahr, -vorwarnung oder ein -hinweis für ein Erdbeben im Umkreis von 1.000 km um deinen Standort oder deine gespeicherten Orte herausgegeben wird
+• Offizielle Meldungen der US-Tsunami-Warnzentren der NOAA und des Japanischen Wetterdienstes (JMA)
 
 HAST DU ES GESPÜRT?
 • Melde in den ersten Stunden nach einem Erdbeben, was du gespürt hast
 • Sieh auf einer Spürkarte, wo andere es gespürt haben, nur als anonyme Zahlen pro Gebiet
 
 TEILE, WAS PASSIERT IST
-• Teile jedes Erdbeben als Bild mit einer Karte der Region, dazu einen fertigen Beitragstext und eine Bildbeschreibung, die du bearbeiten kannst
+• Teile jedes Erdbeben als Bild mit einer Karte der Region, dazu ein fertiger Beitragstext und eine Bildbeschreibung zum Bearbeiten
 
 ERDBEBEN VERSTEHEN
-• Acht illustrierte Leitfäden: Plattentektonik, Verwerfungstypen, seismische Wellen, Magnitude und Intensität (und ihr Bezug zur Richterskala), Tiefe, Tsunamis, wie du dich vorbereitest, und der Pazifische Feuerring mit einer Live-Karte
+• Acht illustrierte Leitfäden: Plattentektonik, Verwerfungstypen, seismische Wellen, Magnitude und Intensität, Tiefe und Nachbeben, Tsunamis, wie du dich vorbereitest, und der Pazifische Feuerring
+• Im Detail: ausführliche Artikel über Erdbeben, Geologie und Tektonik, mit Quellen
 
 SISMA+ (OPTIONALES ABO)
 • Erdbebenwarnungen auf deinem Handy: eine Push-Benachrichtigung, wenn ein Beben zu deinen Regeln passt
-• Lege eine Mindestmagnitude, eine Entfernung zu deinen Orten oder Länder und Weltregionen fest; bis zu 5 Warnregeln
-• Ruhezeiten, auf Wunsch weiterhin mit Benachrichtigung bei starken Beben
+• Bis zu 5 Warnregeln, jede mit eigenen Orten, Mindestmagnitude und Ruhezeiten; Beben ab Magnitude 6 kommen trotzdem durch
 • Bis zu 10 gespeicherte Orte (1 im kostenlosen Tarif)
-• Bis zu ein Jahr Erdbebenverlauf (der kostenlose Tarif zeigt die letzten 30 Tage)
-• Filter nach Magnitude und Weltregion
-• 3 Tage kostenlos testen für neue Abonnenten, danach ein einfaches Jahresabo. Jederzeit in Google Play kündbar.
+• Gesamter Erdbebenverlauf, über die letzten 30 Tage hinaus
+• Erweiterte Filter: Tiefe, Magnitude, gespürt und Tsunami
+• Live-Diagramme der weltweiten Erdbebenaktivität und das Pazifische Feuerband: Erdbeben am Feuerring in einem Live-Tiefenprofil
 
-Alles andere ist kostenlos und werbefrei.
+sisma+ ist ein einziges Jahresabo mit 3 Tagen kostenlosem Test für neue Abonnenten. Es verlängert sich jedes Jahr automatisch, bis du kündigst; verwalten oder kündigen kannst du es jederzeit in Google Play (Zahlungen und Abos). Alles andere in sisma ist kostenlos und werbefrei.
 
-Verfügbar auf Englisch, Spanisch, Japanisch, Indonesisch, Türkisch, Italienisch, Portugiesisch, Chinesisch, Französisch und Deutsch, mit hellem und dunklem Design.
+Anmeldung mit Google oder mit E-Mail und Passwort. Verfügbar auf Englisch, Spanisch, Japanisch, Indonesisch, Türkisch, Italienisch, Portugiesisch, Chinesisch, Französisch und Deutsch, mit hellem und dunklem Design.
 
-Daten: USGS (United States Geological Survey), EMSC (Euro-Mediterranes Seismologisches Zentrum), GeoNet (Neuseeland) und JMA (Japanische Meteorologische Behörde).
+Daten: USGS (United States Geological Survey), EMSC (Euro-Mediterranes Seismologisches Zentrum), GeoNet (Neuseeland), JMA (Japanischer Wetterdienst) und NOAA (Tsunami-Meldungen).
 
 WICHTIG
 sisma ist kein offizieller Warndienst und bietet keine Erdbebenfrühwarnung. Folge immer den Anweisungen deiner örtlichen Behörden.

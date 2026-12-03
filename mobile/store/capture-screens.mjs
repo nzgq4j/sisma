@@ -7,6 +7,14 @@
 //
 // The Play listing used a copy of the app serving the 26 Oct – 2 Nov 2026 earthquakes with the times moved forward so
 // the newest is 25 minutes old. Japanese and Chinese need a CJK font on the machine (fonts-noto-cjk), as on Android.
+//
+// FIXTURES=<dir>: the page's data requests are answered from files instead of the server, for a machine that cannot
+// reach the agencies, the database or sisma+ checks (the 1.3 listing was built this way from sisma.io on 3 Dec 2026):
+//   quakes.json        GET /api/quakes (7 days) as sisma.io returns it
+//   ribbon-month.json  GET /api/science/ribbon (month, M2.5+), built with lib/ribbon/feed.ts from 30 days of quakes
+//   terrain.json       GET /api/science/ribbon/terrain (the ribbon_terrain row)
+//   sound.json         GET /api/quake/sound for the earthquake in sound-at.json ({ "lat": …, "lon": … })
+// Other volcano, felt and sound requests get empty answers.
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -36,11 +44,12 @@ const km = (a, b) => { const r = Math.PI / 180, x = Math.sin((b.lat - a.lat) * r
  * newest strong one near Tokyo is also written to <n>-alerts.json for the notification banner in compose-store.mjs.
  */
 async function alertData() {
-  const { quakes } = await (await fetch(`${BASE}/api/quakes`)).json();
+  const { quakes } = process.env.FIXTURES ? JSON.parse(readFileSync(`${process.env.FIXTURES}/quakes.json`, 'utf8')) : await (await fetch(`${BASE}/api/quakes`)).json();
   const near = quakes.map(q => ({ ...q, km: km(TOKYO, q) })).filter(q => q.km <= 500 && q.mag >= 4.5).sort((a, b) => b.time - a.time);
   // "M6+" watches the Pacific region; western Pacific events (150° E – 150° W) stand in for it here.
   const big = quakes.filter(q => q.mag >= 6 && km(TOKYO, q) > 500 && Math.abs(q.lon) >= 150).sort((a, b) => b.time - a.time);
-  const banner = [...near].sort((a, b) => b.mag - a.mag || b.time - a.time)[0];
+  // The banner: the strongest near Tokyo; in a week with none, the newest from the "M6+" rule (a Pacific & Oceania alert).
+  const banner = [...near].sort((a, b) => b.mag - a.mag || b.time - a.time)[0] ?? (big[0] && { ...big[0], area: 'pacific' });
   const sent = q => new Date(q.time + 4 * 60e3).toISOString();
   const deliveries = [...near.slice(0, 4).map(q => [q, 'Tokyo']), ...big.slice(0, 3).map(q => [q, 'M6+'])]
     .sort((a, b) => b[0].time - a[0].time)
@@ -83,8 +92,14 @@ const PLACE = { ja: '東京', zh: '东京' };
 const messages = l => JSON.parse(readFileSync(new URL(`../../app/src/i18n/messages/${l}.json`, import.meta.url), 'utf8'));
 const togglePanel = async p => { const h = p.locator('[data-filter-panel] button').first(); await h.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(700); };
 
-/** The eight screens: [name, path, action(page, messages, device), options]. */
-const SCREENS = [
+/** The strongest earthquake: sorted by magnitude in the feed, or the Overview's "strongest" on the 10-inch layout. */
+const openStrongest = async (p, m, d) => {
+  if (d === 'tablet10') { await p.getByRole('button').filter({ hasText: m.dash.strongest }).first().click(); await p.waitForTimeout(1500); return; }
+  await p.getByRole('button', { name: m.sort_mag, exact: true }).first().click(); await p.waitForTimeout(600);
+  await p.locator('button[style*="border-radius: 18"]').first().click(); await p.waitForTimeout(1500);
+};
+/** Every screen: [name, path, action(page, messages, device), options]. Played in ORDER (below). */
+const ALL = [
   ['feed', '/app', async (p, m, d) => { if (d !== 'tablet10') { await p.getByRole('button', { name: m.sort_mag, exact: true }).first().click(); await p.waitForTimeout(800); } }],
   ['detail', '/app', async (p, m, d) => {
     if (d === 'tablet10') { await p.getByRole('button').filter({ hasText: m.dash.strongest }).first().click(); await p.waitForTimeout(1500); return; }
@@ -105,7 +120,43 @@ const SCREENS = [
     await p.locator('#history').evaluate(e => { e.scrollIntoView({ block: 'start' }); let n = e.parentElement; while (n && n.scrollHeight <= n.clientHeight) n = n.parentElement; (n ?? document.scrollingElement).scrollBy(0, -150); });
     await p.waitForTimeout(600);
   }, { account: true }],
+  ['ribbon', '/app/science/ribbon', async p => { await p.waitForTimeout(1500); }, { account: true }],
+  ['sounds', '/app', async (p, m, d) => {
+    // Earthquake sounds on (Me), the strongest earthquake's details, Listen, then the waveform scrubbed to a third.
+    await openStrongest(p, m, d);
+    // 10-inch: the Overview opens a summary card; Listen is in its full details.
+    if (d === 'tablet10') { await p.getByRole('button', { name: m.dash.details }).first().click(); await p.waitForTimeout(1500); }
+    await p.getByRole('button', { name: m.sound.listen, exact: true }).first().click(); // exact: in some languages the feed rows' "recording available" label contains the word await p.waitForTimeout(2500);
+    const wave = p.locator('canvas[role="img"]').last();
+    await wave.evaluate(e => e.scrollIntoView({ block: 'end' })); await p.waitForTimeout(500);
+    const box = await wave.boundingBox();
+    if (box) { await p.mouse.click(box.x + box.width * 0.33, box.y + box.height / 2); await p.waitForTimeout(400); }
+    const play = p.getByRole('button', { name: m.sound.pause }); if (await play.count()) await play.first().click();
+    await p.waitForTimeout(600);
+  }, { sounds: true }],
 ];
+/** The 8 screens of the Google Play listing, in order (region and depth are still available: SCREENS=region,depth). */
+const ORDER = ['feed', 'detail', 'map', 'globe', 'ribbon', 'sounds', 'alerts', 'science'];
+const SCREENS = (ONLY_SCREENS ?? ORDER).map(n => ALL.find(x => x[0] === n)).filter(Boolean);
+
+/** Answers the page's data requests from FIXTURES (see the top of this file). */
+async function useFixtures(ctx) {
+  const F = process.env.FIXTURES; if (!F) return;
+  const file = n => readFileSync(`${F}/${n}`, 'utf8');
+  const json = (r, body) => r.fulfill({ status: 200, contentType: 'application/json', body: typeof body === 'string' ? body : JSON.stringify(body) });
+  const quakes = file('quakes.json'), ribbon = file('ribbon-month.json'), terrain = file('terrain.json'), sound = JSON.parse(file('sound.json'));
+  const at = JSON.parse(file('sound-at.json'));
+  await ctx.route(/\/api\/quakes(\?|$)/, r => json(r, quakes));
+  await ctx.route(/\/api\/science\/ribbon\/terrain(\?|$)/, r => json(r, terrain));
+  await ctx.route(/\/api\/science\/ribbon\/volcanoes/, r => json(r, { catalogue: { retrieved: Date.now() }, report: null, volcanoes: [] }));
+  await ctx.route(/\/api\/science\/ribbon(\?|$)/, r => json(r, ribbon));
+  await ctx.route(/\/api\/quake\/sound/, r => {
+    const u = new URL(r.request().url()).searchParams;
+    if (Math.abs(Number(u.get('lat')) - at.lat) > 0.05 || Math.abs(Number(u.get('lon')) - at.lon) > 0.05) return json(r, { ok: false, reason: 'none' });
+    return json(r, u.get('meta') ? { ...sound, sound: undefined } : sound);
+  });
+  await ctx.route(/\/api\/(reports|dyfi|emsc-felt)/, r => json(r, {}));
+}
 
 const browser = await chromium.launch();
 const alerts = await alertData();
@@ -116,7 +167,6 @@ for (const [l, bcp] of Object.entries(LOCALES)) {
   for (const [d, v] of Object.entries(DEVICES)) {
     const out = `${dir}out/screens/${l}/${d}`; mkdirSync(out, { recursive: true });
     for (const [i, [name, path, act, opt]] of SCREENS.entries()) {
-      if (ONLY_SCREENS && !ONLY_SCREENS.includes(name)) continue;
       const ctx = await browser.newContext({ viewport: { width: v.width, height: v.height }, deviceScaleFactor: v.dpr, isMobile: v.mobile, hasTouch: true,
         colorScheme: 'dark', locale: bcp, timezoneId: 'UTC', geolocation: { latitude: 35.68, longitude: 139.76 }, permissions: ['geolocation'] });
       await ctx.addInitScript(([loc, units]) => {
@@ -124,24 +174,27 @@ for (const [l, bcp] of Object.entries(LOCALES)) {
         localStorage.setItem('sisma.locale', loc); localStorage.setItem('sisma.units', units); localStorage.setItem('sisma.theme', 'dark');
       }, [l, l === 'en' ? 'mi' : 'km']);
       await ctx.route('https://tile.openstreetmap.org/**', r => r.abort());
+      await useFixtures(ctx);
+      if (opt?.sounds) await ctx.addInitScript(() => localStorage.setItem('sisma.sounds', 'on'));
       if (opt?.account) await signIn(ctx, alerts, l);
       const p = await ctx.newPage();
       try {
         await p.goto(BASE + path, { waitUntil: 'networkidle' }); await p.waitForTimeout(2500);
         if (act) await act(p, m, d);
-        await p.screenshot({ path: `${out}/${i + 1}-${name}.png` });
-        if (opt?.account && alerts.banner) {
+        await p.screenshot({ path: `${out}/${(ORDER.indexOf(name) + 1) || i + 1}-${name}.png` });
+        if (name === 'alerts' && alerts.banner) {
           // Notification text as the alert job builds it (lib/alerts/message.ts), in this language and units.
           const q = alerts.banner, units = l === 'en' ? 'mi' : 'km', nf = new Intl.NumberFormat(bcp, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
           const dist = v => { const x = units === 'mi' ? v / 1.609344 : v; return `${new Intl.NumberFormat(bcp, { maximumFractionDigits: x < 10 ? 1 : 0 }).format(x < 10 ? x : Math.round(x / (x < 100 ? 1 : 5)) * (x < 100 ? 1 : 5))} ${units}`; };
           const fill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
-          writeFileSync(`${out}/${i + 1}-${name}.json`, JSON.stringify({
-            title: fill(m.notif.title_near, { mag: nf.format(q.mag), dist: dist(km(TOKYO, q)), place: PLACE[l] ?? 'Tokyo' }),
+          writeFileSync(`${out}/${(ORDER.indexOf(name) + 1) || i + 1}-${name}.json`, JSON.stringify({
+            title: q.area ? fill(m.notif.title_area, { mag: nf.format(q.mag), area: m.wr[q.area] })
+              : fill(m.notif.title_near, { mag: nf.format(q.mag), dist: dist(km(TOKYO, q)), place: PLACE[l] ?? 'Tokyo' }),
             body: fill(m.notif.body, { region: q.region, depth: dist(q.depthKm) }),
             when: new Intl.RelativeTimeFormat(bcp, { numeric: 'auto' }).format(0, 'second'),
           }));
         }
-        console.log(`${l}/${d}/${i + 1}-${name}`);
+        console.log(`${l}/${d}/${(ORDER.indexOf(name) + 1) || i + 1}-${name}`);
       } catch (e) { failed++; console.warn(`${l}/${d}/${name} failed: ${String(e.message).split('\n')[0]}`); }
       await ctx.close();
     }
