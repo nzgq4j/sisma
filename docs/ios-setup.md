@@ -133,6 +133,9 @@ through Firebase:
    signing turns it on for `io.sisma.app`.
 4. On the iPhone (not the Simulator for a first test): Me → Alerts → turn alerts on, allow notifications, then **Send a
    test alert**. The Vercel log shows `apns refused the provider token` if the key, Key ID or Team ID is wrong.
+5. The Vercel log also shows each step of the iPhone's registration (`push registration` lines, `"platform":"ios"`,
+   ending in `"stage":"saved"`), or the step that failed. Once registration and the test alert work, remove the
+   logging of the steps that succeed (issue #227); the failure reports stay.
 
 ## What you need
 
