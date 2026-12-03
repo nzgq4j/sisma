@@ -16,15 +16,18 @@ sisma adalah pelacak gempa bumi langsung untuk seluruh dunia. Aplikasi ini mengg
 
 DI MANA BARU SAJA GEMPA?
 • Daftar gempa secara langsung, diurutkan dari yang terbaru, terdekat, atau terkuat
-• Magnitudo, kedalaman, waktu, dan jarak setiap gempa, beserta negaranya dan apakah sudah ditinjau
+• Magnitudo, kedalaman, waktu, dan jarak setiap gempa, beserta negaranya
 • Tampilan wilayah memperbesar gempa mana pun dan menampilkan gempa lain di sekitarnya, sehingga Anda bisa mengikuti gempa susulan
-• Di tablet, ringkasan aktivitas harian, gempa menurut magnitudo, dan wilayah paling aktif
+• Dengarkan gempa: rekaman seismometer asli dari stasiun terbuka terdekat, dipercepat agar guncangannya bisa didengar (aktifkan di Saya)
 
 PETA GEMPA LANGSUNG DAN GLOBE 3D
 • Peta dunia yang berpusat pada lokasi Anda, dengan batas lempeng tektonik
 • Perbesar dari seluruh planet hingga tingkat jalan
 • Putar globe 3D, lalu beralih ke tampilan kedalaman untuk melihat seberapa dalam setiap gempa terjadi
-• Filter menurut rentang waktu dan tempat
+
+PERINGATAN TSUNAMI, GRATIS
+• Masuk secara gratis untuk mendapat notifikasi saat peringatan, ancaman, pemantauan, atau imbauan tsunami resmi dikeluarkan untuk gempa dalam radius 1.000 km dari lokasi Anda atau tempat tersimpan Anda
+• Pesan resmi dari Pusat Peringatan Tsunami AS milik NOAA dan Badan Meteorologi Jepang
 
 APAKAH ANDA MERASAKANNYA?
 • Laporkan guncangan yang Anda rasakan pada jam-jam pertama setelah gempa
@@ -34,22 +37,22 @@ BAGIKAN APA YANG TERJADI
 • Bagikan gempa apa pun sebagai gambar dengan peta wilayahnya, lengkap dengan teks unggahan dan deskripsi gambar siap pakai yang bisa Anda ubah
 
 PAHAMI GEMPA BUMI
-• Delapan panduan bergambar: tektonik lempeng, jenis sesar, gelombang seismik, magnitudo dan intensitas (serta kaitannya dengan skala Richter), kedalaman, tsunami, cara bersiap, dan Cincin Api Pasifik dengan peta langsung
+• Delapan panduan bergambar: tektonik lempeng, jenis sesar, gelombang seismik, magnitudo dan intensitas, kedalaman dan gempa susulan, tsunami, cara bersiap, dan Cincin Api Pasifik
+• Mendalam: bacaan panjang tentang gempa bumi, geologi, dan tektonik, lengkap dengan sumber
 
 SISMA+ (LANGGANAN OPSIONAL)
 • Peringatan gempa di ponsel Anda: notifikasi push saat gempa sesuai aturan Anda
-• Atur magnitudo minimum, jarak dari tempat Anda, atau negara dan wilayah dunia; hingga 5 aturan peringatan
-• Jam tenang, dengan pilihan tetap mendapat kabar tentang gempa besar
+• Hingga 5 aturan peringatan, masing-masing dengan tempat, magnitudo minimum, dan jam tenang sendiri; magnitudo 6 ke atas tetap dikirim
 • Hingga 10 lokasi tersimpan (1 pada paket gratis)
-• Riwayat gempa hingga satu tahun (paket gratis menampilkan 30 hari terakhir)
-• Filter magnitudo dan wilayah dunia
-• Uji coba gratis 3 hari untuk pelanggan baru, lalu satu paket tahunan yang sederhana. Batalkan kapan saja di Google Play.
+• Riwayat gempa lengkap, lebih dari 30 hari terakhir
+• Filter lanjutan: kedalaman, magnitudo, terasa, dan tsunami
+• Grafik langsung aktivitas gempa di seluruh dunia, serta Pita Api Pasifik: gempa Cincin Api pada profil kedalaman langsung
 
-Semua fitur lainnya gratis, tanpa iklan.
+sisma+ adalah satu langganan tahunan, dengan uji coba gratis 3 hari untuk pelanggan baru. Langganan diperpanjang otomatis setiap tahun hingga Anda membatalkannya; kelola atau batalkan kapan saja di Google Play (Pembayaran & langganan). Semua fitur lain di sisma gratis, tanpa iklan.
 
-Tersedia dalam bahasa Inggris, Spanyol, Jepang, Indonesia, Turki, Italia, Portugis, Tionghoa, Prancis, dan Jerman, dengan tema terang dan gelap.
+Masuk dengan Google, atau dengan email dan kata sandi. Tersedia dalam bahasa Inggris, Spanyol, Jepang, Indonesia, Turki, Italia, Portugis, Tionghoa, Prancis, dan Jerman, dengan tema terang dan gelap.
 
-Data: USGS (Survei Geologi Amerika Serikat), EMSC (Pusat Seismologi Eropa-Mediterania), GeoNet (Selandia Baru), dan JMA (Badan Meteorologi Jepang).
+Data: USGS (Survei Geologi Amerika Serikat), EMSC (Pusat Seismologi Eropa-Mediterania), GeoNet (Selandia Baru), JMA (Badan Meteorologi Jepang), dan NOAA (pesan tsunami).
 
 PENTING
 sisma bukan layanan peringatan resmi dan tidak menyediakan peringatan dini gempa. Selalu ikuti arahan pihak berwenang setempat.

@@ -16,40 +16,43 @@ sisma segue i terremoti in tempo reale in tutto il mondo. Riunisce i dati di qua
 
 DOVE HA APPENA TREMATO?
 • Un elenco dei terremoti in tempo reale, ordinato per più recenti, più vicini o più forti
-• Magnitudo, profondità, ora e distanza di ogni scossa, con il paese e se è già stata revisionata
+• Magnitudo, profondità, ora e distanza di ogni scossa, con il paese
 • La vista della zona ingrandisce qualsiasi scossa e mostra le altre vicine, così puoi seguire le repliche
-• Sui tablet, una panoramica con l'attività giornaliera, le scosse per magnitudo e le zone più attive
+• Ascolta un terremoto: la registrazione reale di un sismometro dalla stazione aperta più vicina, accelerata per sentire lo scuotimento (si attiva in Profilo)
 
 MAPPA DEI TERREMOTI IN TEMPO REALE E GLOBO 3D
 • Una mappa del mondo centrata su di te, con i confini delle placche tettoniche
 • Zoom dall'intero pianeta fino al livello della strada
-• Fai girare un globo 3D e passa alla vista della profondità per vedere a che profondità è avvenuta ogni scossa
-• Filtra per periodo e luogo
+• Fai girare un globo 3D e passa alla vista della profondità per vedere quanto era profonda ogni scossa
+
+ALLERTE TSUNAMI, GRATIS
+• Accedi gratis per ricevere una notifica quando viene emessa un'allerta, minaccia, sorveglianza o avviso ufficiale di tsunami per un terremoto entro 1.000 km dalla tua posizione o dai tuoi luoghi salvati
+• Messaggi ufficiali dei centri di allerta tsunami della NOAA (USA) e dell'Agenzia Meteorologica Giapponese
 
 L'HAI SENTITO?
 • Segnala la scossa che hai sentito nelle prime ore dopo un terremoto
-• Guarda dove l'hanno sentita gli altri su una mappa di risentimento, che mostra solo conteggi anonimi per zona
+• Guarda dove l'hanno sentita gli altri su una mappa di risentimento, solo come conteggi anonimi per zona
 
 CONDIVIDI COSA È SUCCESSO
-• Condividi qualsiasi terremoto come immagine con la mappa della zona, con un testo del post già pronto e una descrizione dell'immagine che puoi modificare
+• Condividi qualsiasi terremoto come immagine con la mappa della zona, più testo del post e descrizione dell'immagine già pronti e modificabili
 
 CAPIRE I TERREMOTI
-• Otto guide illustrate: tettonica a placche, tipi di faglia, onde sismiche, magnitudo e intensità (e il loro legame con la scala Richter), profondità, tsunami, come prepararsi e l’Anello di Fuoco del Pacifico con una mappa in tempo reale
+• Otto guide illustrate: tettonica a placche, tipi di faglia, onde sismiche, magnitudo e intensità, profondità e repliche, tsunami, come prepararsi e l'Anello di Fuoco del Pacifico
+• Approfondimenti: letture lunghe su terremoti, geologia e tettonica, con fonti
 
 SISMA+ (ABBONAMENTO FACOLTATIVO)
 • Avvisi di terremoto sul telefono: una notifica push quando una scossa corrisponde alle tue regole
-• Imposta una magnitudo minima, una distanza dai tuoi luoghi, oppure paesi e regioni del mondo; fino a 5 regole di avviso
-• Ore di silenzio, con la possibilità di ricevere comunque gli avvisi per i terremoti forti
+• Fino a 5 regole di avviso, ciascuna con luoghi, magnitudo minima e ore di silenzio; magnitudo 6 e oltre arrivano comunque
 • Fino a 10 luoghi salvati (1 con il piano gratuito)
-• Fino a un anno di storico dei terremoti (il piano gratuito mostra gli ultimi 30 giorni)
-• Filtri per magnitudo e regione del mondo
-• Prova gratuita di 3 giorni per i nuovi abbonati, poi un unico piano annuale. Disdici quando vuoi su Google Play.
+• Storico completo dei terremoti oltre gli ultimi 30 giorni
+• Filtri avanzati: profondità, magnitudo, risentimento e tsunami
+• Grafici in tempo reale dell'attività sismica mondiale e il Nastro di fuoco del Pacifico: i terremoti dell'Anello di Fuoco su un profilo di profondità in diretta
 
-Tutto il resto è gratuito e senza pubblicità.
+sisma+ è un unico abbonamento annuale, con prova gratuita di 3 giorni per i nuovi abbonati. Si rinnova automaticamente ogni anno finché non lo annulli; puoi gestirlo o annullarlo in qualsiasi momento in Google Play (Pagamenti e abbonamenti). Tutto il resto di sisma è gratuito e senza pubblicità.
 
-Disponibile in inglese, spagnolo, giapponese, indonesiano, turco, italiano, portoghese, cinese, francese e tedesco, con tema chiaro e scuro.
+Accedi con Google oppure con email e password. Disponibile in inglese, spagnolo, giapponese, indonesiano, turco, italiano, portoghese, cinese, francese e tedesco, con tema chiaro e scuro.
 
-Dati: USGS (Servizio Geologico degli Stati Uniti), EMSC (Centro Sismologico Euro-Mediterraneo), GeoNet (Nuova Zelanda) e JMA (Agenzia Meteorologica Giapponese).
+Dati: USGS (Servizio Geologico USA), EMSC (Centro Sismologico Euro-Mediterraneo), GeoNet (Nuova Zelanda), JMA (Agenzia Meteorologica Giapponese) e NOAA (messaggi di tsunami).
 
 IMPORTANTE
 sisma non è un servizio di allerta ufficiale e non fornisce allerte sismiche precoci. Segui sempre le indicazioni delle autorità locali.
