@@ -1,8 +1,9 @@
 'use client';
 // Globe tab. Spec: design/SismaApp.dc.html (isGlobe block + initGlobe): +/− zoom, tap a quake for the selected-quake
 // card. Filters, the Depth / Plates / Spin layers and the legend live in the pull-up filter panel; choosing a world
-// region there turns the globe to face it (and stops the spin unless the user turned it on). My location (under −)
-// turns to the device position and zooms in; the location chosen in Me stays as it is.
+// region there turns the globe to face it (and stops the spin unless the user turned it on). The Spin switch is on by
+// default and remembered on the device once changed (sisma.globeSpin). My location (under −) turns to the device
+// position and zooms in (stopping the spin for this visit only); the location chosen in Me stays as it is.
 import { useRef, useState, useSyncExternalStore } from 'react';
 import { useT } from '@/i18n/I18nProvider';
 import { useApp } from '@/components/AppState';
@@ -16,6 +17,13 @@ import styles from '@/components/stage/stage.module.css';
 const RM = '(prefers-reduced-motion: reduce)';
 const subscribeRM = (cb: () => void) => { const q = matchMedia(RM); q.addEventListener('change', cb); return () => q.removeEventListener('change', cb); };
 
+// The Spin switch as last set on this device: true / false, or null when never changed (then the default applies).
+const SPIN_KEY = 'sisma.globeSpin';
+const spinSubs = new Set<() => void>();
+const readSpin = (): boolean | null => { try { const v = localStorage.getItem(SPIN_KEY); return v === '1' ? true : v === '0' ? false : null; } catch { return null; } };
+const writeSpin = (on: boolean) => { try { localStorage.setItem(SPIN_KEY, on ? '1' : '0'); } catch { /* storage unavailable */ } spinSubs.forEach(f => f()); };
+const subscribeSpin = (cb: () => void) => { spinSubs.add(cb); return () => { spinSubs.delete(cb); }; };
+
 export default function GlobePage() {
   const { t, m } = useT();
   const { locations, active } = useApp();
@@ -26,10 +34,12 @@ export default function GlobePage() {
   const globe = useRef<GlobeHandle>(null);
   const [depth, setDepth] = useState(false);
   const [plates, setPlates] = useState(false);
-  const [spinPref, setSpin] = useState<boolean | null>(null);
+  const savedSpin = useSyncExternalStore(subscribeSpin, readSpin, () => null);
+  const [spinPref, setSpin] = useState<boolean | null>(null); // this visit only (My location stops the spin)
   const regionView = worldReg ? REGION_VIEW[worldReg] ?? (worldReg === 'polar' ? { lat: -75, lon: 0 } : null) : null;
-  // Spins by default unless the user prefers reduced motion or a region is chosen (the spin would turn it away).
-  const spin = spinPref ?? (!reducedMotion && !regionView);
+  // Spins by default unless the user prefers reduced motion or a region is chosen (the spin would turn it away); the
+  // switch, once changed, is kept on the device and wins over the default.
+  const spin = spinPref ?? savedSpin ?? (!reducedMotion && !regionView);
   const [selId, setSelId] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const sel = list.find(q => q.id === selId) ?? null;
@@ -57,7 +67,7 @@ export default function GlobePage() {
           layers={<>
             <LayerToggle on={depth} onChange={setDepth} icon="layers" label={t('depth_view')} />
             <LayerToggle on={plates} onChange={setPlates} icon="texture" label={t('plates')} />
-            <LayerToggle on={spin} onChange={setSpin} icon="3d_rotation" label={t('spin')} />
+            <LayerToggle on={spin} onChange={v => { setSpin(v); writeSpin(v); }} icon="3d_rotation" label={t('spin')} />
           </>}
           hint={<>{t('map_hint')}{plates && <><br />Plates: PB2002, Bird (2003)</>}</>} />
       )}
