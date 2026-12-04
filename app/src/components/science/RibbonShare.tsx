@@ -24,14 +24,16 @@ import dash from '@/components/dash/dash.module.css';
 
 const W = 1080, H = 1350, PAD = 56;
 const PLOT_L = 104, PLOT_R = W - 104, PLOT_W = PLOT_R - PLOT_L;
-const ROWS_TOP = 392, PITCH = 186, BAND = 28, ABOVE = 30, DEPTH_PX = 124;
+const ROWS_TOP = 408, PITCH = 160, BAND = 28, ABOVE = 30, DEPTH_PX = 100;
+/** The violet brand bar along the bottom: the sisma mark, sisma.io and the tagline. */
+const BAR = 84;
 const BG = '#0B1220', INK = '#F2F5FB', MUTED = 'rgba(200, 212, 232, .72)', FAINT = 'rgba(190, 205, 230, .10)';
 const ROUTE = 'rgba(255, 170, 110, .75)', LAND_TOP = '#C29A6B', LAND = '#6E523C', SEA = 'rgba(38, 104, 168, .34)', TRENCH = '#5AA9E0';
 const VOLC: Record<string, string> = { new_unrest: '#FFC233', new_eruptive: '#FF8A2A', continuing: '#FF4040', other: '#E9EDF5' };
-const VIOLET = '#6C4BF4';
+const VIOLET = '#6C4BF4', VIOLET_LIGHT = '#8F74FF';
 
 export interface CardText {
-  title: string; sub: string; quakes: string; largest: string; volc: string; key: string; credit: string; disclaimer: string;
+  title: string; sub: string; quakes: string; largest: string; volc: string; key: string; credit: string; disclaimer: string; tag: string;
   regions: Record<string, string>;
 }
 
@@ -60,20 +62,20 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
   glow2.addColorStop(0, 'rgba(108, 75, 244, .20)'); glow2.addColorStop(1, 'rgba(108, 75, 244, 0)');
   g.fillStyle = glow2; g.fillRect(0, 0, W, H);
 
-  // Brand: the sisma mark and name.
-  const R = 16, LX = PAD, LY = PAD, LS = 56;
-  g.fillStyle = VIOLET; g.beginPath(); g.roundRect(LX, LY, LS, LS, R); g.fill();
-  g.save(); g.translate(LX + LS * 0.18, LY + LS * 0.18 + LS * 0.64); g.scale((LS * 0.64) / 960, (LS * 0.64) / 960);
-  g.fillStyle = '#FFFFFF'; g.fill(new Path2D(EARTHQUAKE_PATH)); g.restore();
-  g.fillStyle = INK; g.font = `800 34px ${family}`; g.textBaseline = 'middle'; g.fillText('sisma', LX + LS + 16, LY + LS / 2 + 1);
+  // Brand: the sisma mark and sisma.io (".io" in light violet), as on the website.
+  const LX = PAD, LY = 48, LS = 72;
+  mark(g, LX, LY, LS, VIOLET, '#FFFFFF');
+  g.font = `800 46px ${family}`; g.textBaseline = 'middle';
+  g.fillStyle = INK; g.fillText('sisma', LX + LS + 20, LY + LS / 2 + 2);
+  g.fillStyle = VIOLET_LIGHT; g.fillText('.io', LX + LS + 20 + g.measureText('sisma').width, LY + LS / 2 + 2);
 
   // Title (fire gradient) and subtitle.
   g.textBaseline = 'alphabetic';
   const ts = fit(g, text.title, W - PAD * 2, 76, 800, family);
   const tg = g.createLinearGradient(PAD, 0, PAD + g.measureText(text.title).width, 0);
   tg.addColorStop(0, '#FFC233'); tg.addColorStop(0.45, '#FF6A3D'); tg.addColorStop(1, '#C77DFF');
-  g.fillStyle = tg; g.font = `800 ${ts}px ${family}`; g.fillText(text.title, PAD, 196);
-  fit(g, text.sub, W - PAD * 2, 30, 600, family); g.fillStyle = MUTED; g.fillText(text.sub, PAD, 240);
+  g.fillStyle = tg; g.font = `800 ${ts}px ${family}`; g.fillText(text.title, PAD, 212);
+  fit(g, text.sub, W - PAD * 2, 30, 600, family); g.fillStyle = MUTED; g.fillText(text.sub, PAD, 256);
 
   // Three numbers.
   const stats: [string, string, string][] = [
@@ -84,8 +86,8 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
   const colW = (W - PAD * 2) / 3;
   stats.forEach(([v, l, col], i) => {
     const x = PAD + i * colW;
-    g.fillStyle = col; fit(g, v, colW - 20, 58, 800, family); g.fillText(v, x, 318);
-    g.fillStyle = MUTED; fit(g, l, colW - 20, 22, 600, family); g.fillText(l, x, 350);
+    g.fillStyle = col; fit(g, v, colW - 20, 58, 800, family); g.fillText(v, x, 334);
+    g.fillStyle = MUTED; fit(g, l, colW - 20, 22, 600, family); g.fillText(l, x, 366);
   });
 
   // The folded ribbon.
@@ -215,9 +217,31 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
   }
   if (line) { g.fillText(line, PAD, fy); fy += 26; }
   // Sources, then the disclaimer, each on its own line below the key (never closer to the edge than 28 px).
-  const credY = Math.min(fy + 10, H - 62);
+  const credY = Math.min(fy + 10, H - BAR - 52);
   g.fillStyle = INK; fit(g, text.credit, W - PAD * 2, 19, 700, family); g.fillText(text.credit, PAD, credY);
   g.fillStyle = MUTED; fit(g, text.disclaimer, W - PAD * 2, 18, 500, family); g.fillText(text.disclaimer, PAD, credY + 28);
+
+  // Brand bar: white mark, sisma.io and the tagline on sisma violet, across the bottom edge.
+  const by = H - BAR, bar = g.createLinearGradient(0, by, W, H);
+  bar.addColorStop(0, VIOLET); bar.addColorStop(1, '#8A4BF4');
+  g.fillStyle = bar; g.fillRect(0, by, W, BAR);
+  const ms = 48, my = by + (BAR - ms) / 2;
+  mark(g, PAD, my, ms, '#FFFFFF', VIOLET);
+  g.font = `800 34px ${family}`; g.textBaseline = 'middle'; g.fillStyle = '#FFFFFF';
+  g.fillText('sisma.io', PAD + ms + 16, by + BAR / 2 + 1);
+  const tagX = PAD + ms + 16 + g.measureText('sisma.io').width + 32;
+  const ts2 = fit(g, text.tag, W - PAD - tagX, 24, 600, family);
+  g.font = `600 ${ts2}px ${family}`; g.fillStyle = 'rgba(255, 255, 255, .88)'; g.textAlign = 'right';
+  g.fillText(text.tag, W - PAD, by + BAR / 2 + 1);
+  g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+}
+
+/** The sisma mark: a rounded square in `bg` with the earthquake glyph in `fg` (components/Logo.tsx proportions). */
+function mark(g: CanvasRenderingContext2D, x: number, y: number, size: number, bg: string, fg: string) {
+  g.fillStyle = bg; g.beginPath(); g.roundRect(x, y, size, size, size * 0.3235); g.fill();
+  const k = size * 0.6471;
+  g.save(); g.translate(x + size * 0.1765, y + size * 0.1765 + k); g.scale(k / 960, k / 960);
+  g.fillStyle = fg; g.fill(new Path2D(EARTHQUAKE_PATH)); g.restore();
 }
 
 type CardState = { key: string } & ({ s: 'ready'; file: File; url: string } | { s: 'failed' });
@@ -267,7 +291,7 @@ export function RibbonShareSheet({ open, onClose, d, quakes, volcanoes, terrain,
             title: k.h1, sub: k.card_sub.replace('{period}', fmt.period).replace('{min}', minLabel),
             quakes: k.card_quakes, largest: k.card_largest, volc: k.card_volc,
             key: k.card_key.replace('{depth}', dist.depth(Math.max(700, ...quakes.map(q => q.depth)))).replace('{n}', nf.format(CARD_RELIEF)),
-            credit: k.card_credit, disclaimer: sc.disclaimer, regions: k.regions,
+            credit: k.card_credit, disclaimer: sc.disclaimer, tag: m.app_tag, regions: k.regions,
           },
         });
         const blob = await new Promise<Blob | null>(res => c.toBlob(res, 'image/png'));
