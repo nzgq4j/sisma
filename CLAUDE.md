@@ -1,5 +1,7 @@
 # Instructions for Claude Code
 
+Current status, recent changes, open items and how work is done here: docs/status.md (read it first; keep it current).
+
 Read README.md, then design/SismaApp.dc.html top to bottom. It is the visual and behavioural spec:
 colours, spacing, radii, copy keys, sheet flows, map/globe rendering and the science canvases.
 Recreate it in React components under app/src — match it, do not copy its internal structure.
