@@ -1,0 +1,87 @@
+# Project status and handoff
+
+Last updated: 4 December 2026. Read this after CLAUDE.md and README.md: it says where the project stands, what changed
+recently, what is still open, and how work is done here. Update it when something here stops being true.
+
+## Where things stand
+
+- **Web** (https://sisma.io): Next.js app in `app/`, deployed by Vercel to production on every merge to `main`.
+- **Android app** (`mobile/android`, Capacitor, package `io.sisma.app`): loads https://sisma.io/app, so web changes
+  reach installed apps without a new build. Only native changes (plugins, launch screen, manifest, icons) need one.
+  - Version **1.3 (versionCode 6)** was uploaded to Google Play and sent for review on 3 Dec 2026. New in this build:
+    the purple launch screen (#214), email confirmation and password-reset links that open the app (#208, #211) and the
+    "Use email instead" sign-in option (#207). Release notes: `mobile/store/release-notes-1.3.txt`.
+  - Play listing for 1.3 (#229): full descriptions in 10 languages (`mobile/store/listing.md`,
+    `mobile/store/listings/<locale>.md`) and new screenshots (feed, details, map, globe, Pacific Fire Ribbon, earthquake
+    sound, alerts, science). How to rebuild them: the Graphics section of `mobile/store/listing.md`.
+- **iOS app** (`mobile/ios`): built and set up in code; waiting for the Apple Developer membership. Remaining steps:
+  `docs/ios-setup.md`; App Store listing and screenshots: `mobile/store/app-store/README.md`.
+- **Database**: Supabase (see README.md). Migrations in `supabase/migrations/` are applied; follow the migration rule in
+  CLAUDE.md.
+
+## Recent changes (late Nov – early Dec 2026)
+
+| PR | Change |
+|---|---|
+| #207 | Android: "Use email instead" under the Google sign-in |
+| #208, #211 | Email confirmation and password-reset links open the app (`lib/oauth.ts`, `supabase/templates/`) |
+| #209, #210, #212 | Pacific Fire Ribbon: dashboard layout on wide screens, "About this view" sheet, detail window, deeper zoom |
+| #214 | Launch screen for Android and iOS (`mobile/store/make-splash.mjs`), Android 1.3 version bump |
+| #216 | "Save as my home location" with the town name (`usePlaceName.ts`, `/api/places` reverse lookup) |
+| #217, #222 | Notifications: one switch per alert type (earthquake / tsunami); the device status, a turn-on button and **Send a test alert** sit under it (`components/alerts/shared.tsx` AlertDevice) |
+| #218–#221, #226 | Android push registration fixed (see below) |
+| #223–#225 | Alert rules: choose which saved places an alert watches (`alert_rules.places`); cards label Locations, Countries and Regions |
+| #228 | Backlog note for the push logging (issue #227) |
+| #229 | Google Play listing for 1.3 |
+| #230 | Globe: the Spin switch is on by default and remembered on the device once changed (`sisma.globeSpin`) |
+
+## Push notifications: how they work and what was learned
+
+- `lib/push-client.ts` registers the device: Android through Firebase (FCM), iOS through APNs, browsers through web
+  push. The token is saved with `POST /api/push/register` in `push_tokens` (kind `fcm`, `apns` or `webpush`).
+- In the apps, a signed-in person whose notifications are already allowed is registered automatically when the app starts
+  (`PushSync` in `components/PushDevice.tsx`). Turning on earthquake or tsunami alerts also turns on notifications.
+- **The bug that blocked Android for weeks (#226):** on Android, `PushNotifications.addListener` returns the listener
+  handle itself, not a promise. The clean-up code called `.then()` on it, threw, and lost the token Firebase had returned.
+  Listeners are now removed with `removeListener()`, which accepts either form, and the answer is passed on before any
+  clean-up. Firebase, the Google Cloud project and the API key were all fine.
+- Every step has a time limit, and the switch is always freed after 90 seconds at most.
+- **Diagnosis:** each step of registering writes a line to the Vercel runtime log (`push registration`, with `stage`,
+  `platform` and the app release): `start`, `permission_answer`, `channel_ok`, `register_called`, `token_received`,
+  `saved`, or the failure. On the phone, Android Studio's Logcat filtered on `package:io.sisma.app` shows the native side.
+- The success lines are temporary: remove them after iOS push is confirmed (issue #227). Keep the failure reports.
+
+## Open items
+
+- **Issue #227**: remove the push success-step logging once an iPhone registers and receives a test alert.
+- **iOS**: Apple Developer membership, then `docs/ios-setup.md` steps 2–4 (Sign in with Apple, the subscription in App
+  Store Connect, the APNs key) and the App Store submission.
+- **PR #188** (volcano terrain): waiting for the owner's test.
+- `mobile/`: `npm install` reports 7 audit warnings (5 moderate, 1 high, 1 critical), not yet reviewed. Do not run
+  `npm audit fix --force`: it can force major upgrades of the Capacitor plugins.
+- Many merged `claude/*` branches can be deleted on GitHub (the cloud sessions cannot delete branches).
+
+## Working on the Android app locally (Windows, Android Studio)
+
+1. `git pull` in the repository folder. If Git refuses because local files would be overwritten (generated splash
+   images, for example), set them aside with `git stash push -m "<note>" -- mobile/android`, then pull.
+2. `cd mobile`, `npm install`, `npx cap sync android`, `cd ..`.
+3. Android Studio: open `mobile/android`, **File → Sync Project with Gradle Files**, choose the device, **Run**.
+   The Android module must stay named `app`.
+4. Release: raise `versionCode` and `versionName` in `mobile/android/app/build.gradle`, then **Build → Generate Signed
+   App Bundle** with the upload keystore, and upload `app-release.aab` in Play Console. Release notes go in
+   `mobile/store/release-notes-<version>.txt`, all 10 languages, each under 500 characters.
+
+## How work is done here
+
+- One branch per change (`claude/<topic>`), a pull request, and the owner decides: "merge and deploy #N" means a squash
+  merge to `main`; Vercel then deploys production. Check that the production deployment for the merge commit is READY
+  before saying it is live.
+- Do not merge, push to `main` or make other outward-facing changes without the owner asking.
+- Verify instead of guessing: check the code, the database, the deployment or the logs, and say plainly what was and
+  was not verified. When something fails, say so with the evidence.
+- When the owner asks for text (release notes, listing copy), give it directly in the chat as well as in the repository.
+- Every user-facing change follows the CLAUDE.md rules: 10 languages, help centre updated, entitlements re-checked on
+  the server.
+- Secrets never go into the repository, the app or `NEXT_PUBLIC_*` variables, and are never asked for in chat. The
+  repository is public: keep account details and anything admin-only out of it.
