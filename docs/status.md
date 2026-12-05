@@ -11,6 +11,8 @@ recently, what is still open, and how work is done here. Update it when somethin
   - Version **1.3 (versionCode 6)** was uploaded to Google Play and sent for review on 3 Dec 2026. New in this build:
     the purple launch screen (#214), email confirmation and password-reset links that open the app (#208, #211) and the
     "Use email instead" sign-in option (#207). Release notes: `mobile/store/release-notes-1.3.txt`.
+  - **Store listing published through the API on 5 Dec 2026** (#234): full descriptions and all graphics for 10 languages;
+    Italian (it-IT) and Portuguese (pt-BR) were added as new translations. See "Updating the Google Play listing" below.
   - Play listing for 1.3 (#229): full descriptions in 10 languages (`mobile/store/listing.md`,
     `mobile/store/listings/<locale>.md`) and new screenshots (feed, details, map, globe, Pacific Fire Ribbon, earthquake
     sound, alerts, science). How to rebuild them: the Graphics section of `mobile/store/listing.md`.
@@ -73,6 +75,30 @@ recently, what is still open, and how work is done here. Update it when somethin
 4. Release: raise `versionCode` and `versionName` in `mobile/android/app/build.gradle`, then **Build → Generate Signed
    App Bundle** with the upload keystore, and upload `app-release.aab` in Play Console. Release notes go in
    `mobile/store/release-notes-<version>.txt`, all 10 languages, each under 500 characters.
+
+## Updating the Google Play listing (the owner runs this on the Mac)
+
+The listing is updated with `mobile/store/play-publish.mjs` (Google Play Developer API), not by hand in Play Console.
+Full reference: the "Publishing with the Google Play Developer API" section of `mobile/store/listing.md`.
+
+- **Text** comes from the repository: `mobile/store/listing.md` (English) and `mobile/store/listings/<lang>.md`. Change
+  those files in a PR first.
+- **Images** live in Google Drive: `sisma/play store listing/<date>/<lang>/` with `feature-graphic.jpg`, `phone/`,
+  `tablet-7in/` and `tablet-10in/` (each 2–8 JPEGs, uploaded in file-name order). A cloud session builds them
+  (Graphics section of listing.md) and uploads them to a new dated folder; the Drive connector takes files up to about
+  7.5 MB, so upload the images unzipped, not the zips.
+- **Credentials:** the service account `play-listing-publisher` in the Google Cloud project io-sisma-app, invited in
+  Play Console with the store presence permission for sisma only. Its JSON key stays on the owner's Mac (Downloads);
+  it is never committed, pasted in chat or stored in a cloud environment. Cloud sessions cannot run the publisher.
+- **Commands** (in the repository folder on the Mac; Google Drive is mounted under `~/Library/CloudStorage`):
+  ```
+  git pull
+  node mobile/store/play-publish.mjs --key ~/Downloads/<key file>.json \
+    --images ~/Library/CloudStorage/GoogleDrive-*/My\ Drive/sisma/play\ store\ listing/<date>
+  ```
+  That is a dry run: it prints every change and discards the edit. Review it with the owner (new languages, app name
+  changes), then run the same command with `--apply`. Google reviews listing changes as usual.
+- The English app name on Google Play is "sisma: Earthquake Map & Alerts" and is kept unless `--en-title-from-file`.
 
 ## How work is done here
 
