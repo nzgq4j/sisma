@@ -34,6 +34,8 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #228 | Backlog note for the push logging (issue #227) |
 | #229 | Google Play listing for 1.3 |
 | #230 | Globe: the Spin switch is on by default and remembered on the device once changed (`sisma.globeSpin`) |
+| #233 | Pacific Fire Ribbon share card: sisma.io logo and a violet brand bar |
+| (this PR) | `mobile/store/play-publish.mjs`: store listing text and graphics through the Google Play Developer API (see `mobile/store/listing.md`) |
 
 ## Push notifications: how they work and what was learned
 
