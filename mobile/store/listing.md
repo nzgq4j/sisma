@@ -77,6 +77,31 @@ Play Console → Grow users → Store presence → Store settings → Store list
 | Email | support@sisma.io |
 | Website | https://sisma.io/help |
 
+## Publishing with the Google Play Developer API
+
+`play-publish.mjs` updates the store listing text and replaces the screenshots and feature graphic for all 10 languages
+in one edit, instead of pasting and uploading in Play Console. It needs Node 18 or later and no packages.
+
+One-time setup (owner):
+1. Google Cloud (project io-sisma-app): enable the **Google Play Android Developer API**; the service account
+   `play-listing-publisher` creates its key under Keys › Add key › JSON. Keep the key file on your own computer; never
+   commit it or paste it anywhere.
+2. Play Console › Users and permissions › Invite new users: the service account's email, app permission for sisma
+   with the store presence permission only. New access can take up to a day to work.
+
+Each update:
+1. Get the images: download the Drive folder `sisma/play store listing/<date>` and unzip it (one folder per language
+   with `feature-graphic.jpg`, `phone/`, `tablet-7in/`, `tablet-10in/`), or build them (Graphics, above) into
+   `out/store/`.
+2. Check on your computer only: `node mobile/store/play-publish.mjs --check --images <folder>`
+3. Dry run (reads Google Play, changes nothing, prints what would change):
+   `node mobile/store/play-publish.mjs --key <key.json> --images <folder>`
+4. Apply: the same with `--apply`. Google then reviews the listing as usual.
+
+Text comes from this file (English) and `listings/<lang>.md`. The English app name stays as it is on Google Play unless
+`--en-title-from-file` is given. `--only en,es`, `--no-text` and `--no-images` limit what is sent. Release notes are not
+part of the store listing and are not changed.
+
 ## Graphics
 
 Upload from `sisma-play-store-<locale>.zip` (one per language; build below). Each zip holds:
