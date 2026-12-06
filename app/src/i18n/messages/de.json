@@ -302,6 +302,8 @@
     "unavailable": "Konten sind noch nicht verfügbar. Du kannst sisma weiterhin ohne Konto nutzen.",
     "error": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "sign_out": "Abmelden",
+    "version_app": "App-Version {v} ({b})",
+    "version_web": "Web-Version {r}",
     "delete": "Konto löschen",
     "delete_h": "Konto löschen?",
     "delete_p": "Dein Konto, deine gespeicherten Orte und Warneinstellungen werden dauerhaft gelöscht. Gesendete Spürmeldungen bleiben ohne deinen Namen erhalten.",

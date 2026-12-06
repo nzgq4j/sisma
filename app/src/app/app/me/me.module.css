@@ -87,6 +87,7 @@ div.row { cursor: default; }
 .source { height: 30px; border-radius: 15px; background: var(--mint-soft); color: var(--mint-text); padding: 0 10px; display: flex; align-items: center; gap: 4px; font: 700 12px var(--font-figtree), sans-serif; }
 .source :global(.ms) { font-size: 15px; }
 .disclaimer { margin: 4px; font-size: 12px; line-height: 1.5; color: var(--ink2); text-wrap: pretty; }
+.version { margin-top: -2px; font-variant-numeric: tabular-nums; user-select: text; }
 .desktopOnly { display: none; }
 .privacyLink { color: var(--violet-text); font-weight: 700; white-space: nowrap; }
 

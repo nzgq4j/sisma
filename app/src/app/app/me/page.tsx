@@ -7,7 +7,7 @@
 import Link from 'next/link';
 import { usePushDevice } from '@/components/PushDevice';
 import { useAlertRules } from '@/components/alerts/useAlerts';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useIsAdmin } from '@/components/admin/LibraryBluesky';
 import { useT, LOCALES } from '@/i18n/I18nProvider';
 import { useApp, type LocateResult } from '@/components/AppState';
@@ -57,6 +57,7 @@ export default function MePage() {
         <PlanCard onUpgrade={() => setSheet('paywall')} />
 
         <p className={`${styles.disclaimer} ${styles.desktopOnly}`}>{m.web.footer} <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
+        <VersionLine className={`${styles.disclaimer} ${styles.version} ${styles.desktopOnly}`} />
       </div>
 
       <div className={styles.col}>
@@ -88,12 +89,34 @@ export default function MePage() {
         {!acct.user && acct.ready && <div className={styles.card}><HelpRow /></div>}
         <AdminLink />
         <p className={`${styles.disclaimer} ${styles.phoneOnly}`}>{m.web.footer} <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
+        <VersionLine className={`${styles.disclaimer} ${styles.version} ${styles.phoneOnly}`} />
       </div>
 
       <DeleteSheet open={delOpen} onClose={() => setDelOpen(false)} />
       {nameOpen && <NameSheet onClose={() => setNameOpen(false)} />}
     </div>
   );
+}
+
+type AppInfo = { version: string; build: string };
+/** Me → bottom: the version running on this device, for support. In the apps: the installed app's version and build
+ *  (Capacitor App.getInfo, e.g. 1.4 (7)); everywhere: the website release it is running (the deployed commit). */
+function VersionLine({ className }: { className: string }) {
+  const { m } = useT();
+  const [app, setApp] = useState<AppInfo | null>(null);
+  useEffect(() => {
+    const c = (window as { Capacitor?: { isNativePlatform?: () => boolean; Plugins?: { App?: { getInfo(): Promise<AppInfo> } } } }).Capacitor;
+    if (!c?.isNativePlatform?.()) return;
+    let alive = true;
+    c.Plugins?.App?.getInfo().then(i => { if (alive) setApp({ version: i.version, build: i.build }); }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  const web = (process.env.NEXT_PUBLIC_RELEASE || '').slice(0, 7);
+  const parts = [
+    app && m.acct.version_app.replace('{v}', app.version).replace('{b}', app.build),
+    web && m.acct.version_web.replace('{r}', web),
+  ].filter(Boolean);
+  return parts.length ? <p className={className}>{parts.join(' · ')}</p> : null;
 }
 
 /** Me → Account → Help & support (the /help page; shown to guests too). */

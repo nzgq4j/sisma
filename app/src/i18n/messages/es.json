@@ -302,6 +302,8 @@
     "unavailable": "Las cuentas aún no están disponibles. Puedes seguir usando sisma sin una.",
     "error": "Algo salió mal. Inténtalo de nuevo.",
     "sign_out": "Cerrar sesión",
+    "version_app": "Versión de la app {v} ({b})",
+    "version_web": "Versión web {r}",
     "delete": "Eliminar cuenta",
     "delete_h": "¿Eliminar tu cuenta?",
     "delete_p": "Esto elimina para siempre tu cuenta, tus ubicaciones guardadas y tus alertas. Los reportes de sismos sentidos se conservan sin tu nombre.",

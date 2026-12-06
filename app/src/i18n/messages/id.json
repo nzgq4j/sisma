@@ -302,6 +302,8 @@
     "unavailable": "Akun belum tersedia. Anda tetap bisa menggunakan sisma tanpa akun.",
     "error": "Terjadi kesalahan. Silakan coba lagi.",
     "sign_out": "Keluar",
+    "version_app": "Versi aplikasi {v} ({b})",
+    "version_web": "Versi web {r}",
     "delete": "Hapus akun",
     "delete_h": "Hapus akun Anda?",
     "delete_p": "Ini akan menghapus akun, lokasi tersimpan, dan pengaturan peringatan secara permanen. Laporan guncangan yang Anda kirim tetap disimpan tanpa nama Anda.",

@@ -478,7 +478,7 @@ export const TOPICS: Topic[] = [
           <p>sisma needs a connection to load earthquakes. Check Wi-Fi or mobile data, then reopen the app.</p>
         </Faq>
         <Faq q="A new feature doesn’t appear">
-          <p>sisma updates itself: when a new version is published, the app loads it the next time you come back to it or move to another screen. If something announced is still missing, close sisma completely and open it again.</p>
+          <p>sisma updates itself: when a new version is published, the app loads it the next time you come back to it or move to another screen. If something announced is still missing, close sisma completely and open it again. The bottom of <Ui>Me</Ui> shows the version running on your device: in the apps, the app version (for example 1.4 (7)) and the web version.</p>
         </Faq>
 
         <p className={s.faqGroup}>Signing in</p>
@@ -556,7 +556,7 @@ export const TOPICS: Topic[] = [
       <div className={s.contact}>
         <span className="ms" aria-hidden="true">mail</span>
         <div style={{ flex: '1 1 260px' }}>
-          <p style={{ margin: 0 }}><strong>Still need help?</strong> Write to us and include your account email, your device and browser or app version, and what you tried. A screenshot helps.</p>
+          <p style={{ margin: 0 }}><strong>Still need help?</strong> Write to us and include your account email, your device and browser, the version shown at the bottom of <Ui>Me</Ui>, and what you tried. A screenshot helps.</p>
         </div>
         <a className={s.mail} href={`mailto:${MAIL}?subject=${encodeURIComponent('sisma help')}`}>{MAIL}</a>
       </div>

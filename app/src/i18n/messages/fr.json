@@ -302,6 +302,8 @@
     "unavailable": "Les comptes ne sont pas encore disponibles. Vous pouvez continuer à utiliser sisma sans compte.",
     "error": "Un problème est survenu. Veuillez réessayer.",
     "sign_out": "Se déconnecter",
+    "version_app": "Version de l’app {v} ({b})",
+    "version_web": "Version web {r}",
     "delete": "Supprimer le compte",
     "delete_h": "Supprimer votre compte ?",
     "delete_p": "Votre compte, vos lieux enregistrés et vos réglages d’alerte seront définitivement supprimés. Les signalements de secousses envoyés sont conservés sans votre nom.",
