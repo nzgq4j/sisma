@@ -39,6 +39,10 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #233 | Pacific Fire Ribbon share card: sisma.io logo and a violet brand bar |
 | (this PR) | `mobile/store/play-publish.mjs`: store listing text and graphics through the Google Play Developer API (see `mobile/store/listing.md`) |
 
+**Native changes waiting for the next Android release (1.4) and the first iPhone build:** phones stay in portrait
+(`MainActivity.java` for Android phones under 600 dp smallest width; `UISupportedInterfaceOrientations` in iOS
+`Info.plist`); tablets and iPad still rotate. Raise versionCode/versionName and write release notes when releasing.
+
 ## Push notifications: how they work and what was learned
 
 - `lib/push-client.ts` registers the device: Android through Firebase (FCM), iOS through APNs, browsers through web
