@@ -39,9 +39,10 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #233 | Pacific Fire Ribbon share card: sisma.io logo and a violet brand bar |
 | (this PR) | `mobile/store/play-publish.mjs`: store listing text and graphics through the Google Play Developer API (see `mobile/store/listing.md`) |
 
-**Android 1.4 (versionCode 7) is prepared** (build.gradle, `mobile/store/release-notes-1.4.txt`); the owner builds the
-signed bundle on the laptop with the upload keystore and releases it with `mobile/store/play-release.mjs` (see the
-"Releasing a new Android version with the API" section of `mobile/store/listing.md`).
+**Android 1.4 (versionCode 7) was sent for review on 6 Dec 2026**, uploaded by hand in Play Console (release notes:
+`mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new
+Android version with the API" section of `mobile/store/listing.md`). From the next build, release bundles carry the
+native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native crash reports.
 
 **Native changes in Android 1.4 and waiting for the first iPhone build:** phones stay in portrait
 (`MainActivity.java` for Android phones under 600 dp smallest width; `UISupportedInterfaceOrientations` in iOS
