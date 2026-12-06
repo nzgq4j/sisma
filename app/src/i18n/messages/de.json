@@ -130,9 +130,9 @@
   "apply": "Ergebnisse anzeigen",
   "reset": "Zurücksetzen",
   "ent_free": [
-    "Live-Liste der letzten 30 Tage",
+    "Live-Liste der letzten 7 Tage",
     "2D-Karte und 3D-Globus",
-    "Nach Land oder Region sortieren und filtern",
+    "Nach neuesten, nächsten oder stärksten sortieren",
     "Spürmeldungen",
     "Die gesamte Wissensbibliothek",
     "1 gespeicherter Ort"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Push-Benachrichtigungen mit eigener Magnitude und eigenem Umkreis",
     "Bis zu 10 gespeicherte Orte",
-    "Gesamter Verlauf über 30 Tage hinaus",
-    "Erweiterte Filter: Tiefe, Magnitude, gespürt, Tsunami",
+    "Gesamter Verlauf über 7 Tage hinaus",
+    "Erweiterte Filter: Ort, Tiefe, Magnitude, gespürt, Tsunami",
     "Live-Diagramme mit Erdbebendaten unter Wissen"
   ],
   "current": "Aktueller Tarif",

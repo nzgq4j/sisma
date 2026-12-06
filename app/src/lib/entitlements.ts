@@ -12,7 +12,7 @@ export const PRICES: Record<Billing, { usd: number; stripePriceEnv: string; play
 };
 
 export const ENTITLEMENTS = {
-  free: { historyDays: 30, maxLocations: 1, pushAlerts: false, advancedFilters: false, maxAlertRules: 0 },
+  free: { historyDays: 7, maxLocations: 1, pushAlerts: false, advancedFilters: false, maxAlertRules: 0 },
   plus: { historyDays: Infinity, maxLocations: 10, pushAlerts: true, advancedFilters: true, maxAlertRules: 5 },
 } as const;
 

@@ -67,7 +67,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Strongest</strong>: highest magnitude first.</li>
           </ul>
           <p>Each row shows the magnitude in a coloured badge, the place with the flag of the country it is in or near, how far and in which direction it was from a nearby town, how long ago it happened, how far it is from you and how deep it was. Keep scrolling and more earthquakes are added as you reach the end of the list. With <Ui>Earthquake sounds</Ui> on in <Ui>Me</Ui>, a purple sound-wave icon marks earthquakes that have a seismometer recording you can listen to.</p>
-          <p>On a computer, the feed is on the <Ui>Overview</Ui> page, first in the menu on the left, with a map beside the list. Choose an earthquake in the list or on the map and the map zooms to it, with the names of nearby cities. It stays there when you close the earthquake; <Ui>Reset view</Ui> shows the whole world again. Choose a country or region in <Ui>Place</Ui> at the top right, or tap one under <Ui>Top regions</Ui>, and the map zooms to its earthquakes; <Ui>All places</Ui> shows the whole world again.</p>
+          <p>On a computer, the feed is on the <Ui>Overview</Ui> page, first in the menu on the left, with a map beside the list. Choose an earthquake in the list or on the map and the map zooms to it, with the names of nearby cities. It stays there when you close the earthquake; <Ui>Reset view</Ui> shows the whole world again. With sisma+, choose a country or region in <Ui>Place</Ui> at the top right, or tap one under <Ui>Top regions</Ui>, and the map zooms to its earthquakes; <Ui>All places</Ui> shows the whole world again.</p>
           <h3>Magnitude colours</h3>
           <p>The same colours are used in the feed, on the map and on the globe:</p>
           <MagLegend />
@@ -139,9 +139,8 @@ export const TOPICS: Topic[] = [
         <div>
           <p>Pull up the <Ui>Filters</Ui> panel at the bottom of the Feed, Map or Globe. Tap it once to open it halfway, again to open it fully, or drag it.</p>
           <ul>
-            <li><strong>Time range</strong>: 24 hours, 7 days or 30 days. A full year needs sisma+.</li>
-            <li><strong>Magnitude</strong> and <strong>Region</strong> (a country or ocean region) are sisma+ filters, marked with a lock on the free plan.</li>
-            <li><strong>Place</strong>: show only earthquakes near one of your saved locations.</li>
+            <li><strong>Time range</strong>: 24 hours or 7 days. 30 days and a full year need sisma+.</li>
+            <li><strong>Magnitude</strong>, <strong>Region</strong> (a part of the world, such as East Asia or the Pacific) and <strong>Place</strong> (one country or area, with the number of earthquakes in each) are sisma+ filters, marked with a lock on the free plan.</li>
             <li><Ui>Clear filters</Ui> puts everything back.</li>
           </ul>
           <p>Under <strong>Layers</strong> you can show tectonic <strong>plate boundaries</strong>. The panel also shows the magnitude legend.</p>
@@ -327,10 +326,10 @@ export const TOPICS: Topic[] = [
               <tbody>
                 <tr><td>Live feed, map, globe, science</td><td>✓</td><td>✓</td></tr>
                 <tr><td>Official tsunami alerts</td><td>✓</td><td>✓</td></tr>
-                <tr><td>Earthquake history</td><td>30 days</td><td>Full history</td></tr>
+                <tr><td>Earthquake history</td><td>7 days</td><td>30 days, a year and more</td></tr>
                 <tr><td>Saved locations</td><td>1</td><td>Up to 10</td></tr>
                 <tr><td>Push alerts with your own rules</td><td>–</td><td>Up to 5 alerts</td></tr>
-                <tr><td>Magnitude and region filters</td><td>–</td><td>✓</td></tr>
+                <tr><td>Place, magnitude and region filters</td><td>–</td><td>✓</td></tr>
                 <tr><td>Live earthquake data charts</td><td>–</td><td>✓</td></tr>
                 <tr><td>Pacific Fire Ribbon</td><td>–</td><td>✓</td></tr>
               </tbody>

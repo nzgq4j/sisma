@@ -130,9 +130,9 @@
   "apply": "Tampilkan hasil",
   "reset": "Atur ulang",
   "ent_free": [
-    "Daftar langsung 30 hari terakhir",
+    "Daftar langsung 7 hari terakhir",
     "Peta 2D dan globe 3D",
-    "Urutkan dan filter menurut negara atau wilayah",
+    "Urutkan menurut terbaru, terdekat, atau terkuat",
     "Laporan guncangan",
     "Seluruh pustaka sains",
     "1 lokasi tersimpan"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Notifikasi push dengan magnitudo dan radius pilihan Anda",
     "Hingga 10 lokasi tersimpan",
-    "Riwayat lengkap lebih dari 30 hari",
-    "Filter lanjutan: kedalaman, magnitudo, terasa, tsunami",
+    "Riwayat lengkap lebih dari 7 hari",
+    "Filter lanjutan: tempat, kedalaman, magnitudo, terasa, tsunami",
     "Grafik data gempa langsung di Sains"
   ],
   "current": "Paket saat ini",

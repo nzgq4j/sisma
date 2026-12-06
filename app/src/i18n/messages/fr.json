@@ -130,9 +130,9 @@
   "apply": "Voir les résultats",
   "reset": "Réinitialiser",
   "ent_free": [
-    "Fil en direct des 30 derniers jours",
+    "Fil en direct des 7 derniers jours",
     "Carte 2D et globe 3D",
-    "Tri et filtre par pays ou région",
+    "Tri par plus récents, plus proches ou plus forts",
     "Signalements de secousses",
     "Toute la bibliothèque scientifique",
     "1 lieu enregistré"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Notifications push selon votre magnitude et votre rayon",
     "Jusqu’à 10 lieux enregistrés",
-    "Historique complet au-delà de 30 jours",
-    "Filtres avancés : profondeur, magnitude, ressentis, tsunami",
+    "Historique complet au-delà de 7 jours",
+    "Filtres avancés : lieu, profondeur, magnitude, ressentis, tsunami",
     "Graphiques de données sismiques en direct dans Science"
   ],
   "current": "Offre actuelle",
