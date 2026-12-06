@@ -1,0 +1,80 @@
+<en-US>
+• Phones stay upright: sisma no longer turns sideways on phones (tablets still rotate)
+• Double-tap the map or the globe to zoom in
+• The globe remembers whether you turned its spin on or off
+• Pacific Fire Ribbon share card (sisma+): a new look with the sisma.io logo
+• Alerts (sisma+): choose which saved places each alert watches
+• More reliable sign-up for notifications
+</en-US>
+<es-ES>
+• El móvil se queda en vertical: sisma ya no gira de lado en teléfonos (las tabletas sí giran)
+• Toca dos veces el mapa o el globo para acercar
+• El globo recuerda si activaste o desactivaste el giro
+• Tarjeta para compartir de la Cinta de Fuego del Pacífico (sisma+): nuevo diseño con el logo de sisma.io
+• Alertas (sisma+): elige qué lugares guardados vigila cada alerta
+• Activación de notificaciones más fiable
+</es-ES>
+<ja-JP>
+• スマートフォンでは縦向きのまま表示（タブレットは回転します）
+• 地図や地球儀をダブルタップで拡大
+• 地球儀の回転のオン・オフを記憶
+• 環太平洋ファイアリボン（sisma+）の共有カード：sisma.io のロゴ入りの新デザイン
+• アラート（sisma+）：アラートごとに見守る保存した場所を選択
+• 通知の登録がより確実に
+</ja-JP>
+<id>
+• Ponsel tetap tegak: sisma tidak lagi berputar ke samping di ponsel (tablet tetap bisa berputar)
+• Ketuk dua kali peta atau globe untuk memperbesar
+• Globe mengingat apakah putarannya Anda nyalakan atau matikan
+• Kartu berbagi Pita Api Pasifik (sisma+): tampilan baru dengan logo sisma.io
+• Peringatan (sisma+): pilih tempat tersimpan yang dipantau setiap peringatan
+• Pendaftaran notifikasi lebih andal
+</id>
+<tr-TR>
+• Telefonlar dik kalır: sisma artık telefonlarda yan dönmüyor (tabletler dönmeye devam eder)
+• Yakınlaştırmak için haritaya veya küreye iki kez dokunun
+• Küre, dönmeyi açıp kapattığınızı hatırlar
+• Pasifik Ateş Şeridi paylaşım kartı (sisma+): sisma.io logolu yeni görünüm
+• Uyarılar (sisma+): her uyarının hangi kayıtlı yerleri izleyeceğini seçin
+• Bildirim kaydı artık daha güvenilir
+</tr-TR>
+<it-IT>
+• Sui telefoni resta in verticale: sisma non ruota più di lato (i tablet ruotano ancora)
+• Tocca due volte la mappa o il globo per ingrandire
+• Il globo ricorda se hai attivato o disattivato la rotazione
+• Scheda di condivisione del Nastro di fuoco del Pacifico (sisma+): nuovo aspetto con il logo sisma.io
+• Avvisi (sisma+): scegli quali luoghi salvati controlla ogni avviso
+• Attivazione delle notifiche più affidabile
+</it-IT>
+<pt-BR>
+• O celular fica na vertical: o sisma não gira mais de lado nos celulares (tablets continuam girando)
+• Toque duas vezes no mapa ou no globo para aproximar
+• O globo lembra se você ligou ou desligou a rotação
+• Cartão de compartilhamento da Fita de Fogo do Pacífico (sisma+): novo visual com o logo sisma.io
+• Alertas (sisma+): escolha quais lugares salvos cada alerta acompanha
+• Ativação das notificações mais confiável
+</pt-BR>
+<zh-CN>
+• 手机上保持竖屏：sisma 在手机上不再横向旋转（平板电脑仍可旋转）
+• 双击地图或地球仪即可放大
+• 地球仪会记住你是否打开了旋转
+• 环太平洋火之带分享卡片（sisma+）：带有 sisma.io 标志的新设计
+• 提醒（sisma+）：为每条提醒选择要关注的已保存地点
+• 通知注册更加可靠
+</zh-CN>
+<fr-FR>
+• Le téléphone reste en portrait : sisma ne pivote plus sur les téléphones (les tablettes pivotent toujours)
+• Touchez deux fois la carte ou le globe pour zoomer
+• Le globe se souvient si vous avez activé ou arrêté sa rotation
+• Carte de partage du Ruban de feu du Pacifique (sisma+) : nouveau look avec le logo sisma.io
+• Alertes (sisma+) : choisissez les lieux enregistrés que surveille chaque alerte
+• Inscription aux notifications plus fiable
+</fr-FR>
+<de-DE>
+• Hochformat auf Smartphones: sisma dreht sich auf Handys nicht mehr ins Querformat (Tablets drehen weiter)
+• Doppeltippen auf Karte oder Globus zoomt hinein
+• Der Globus merkt sich, ob du das Drehen ein- oder ausgeschaltet hast
+• Teilen-Karte des Pazifischen Feuerbands (sisma+): neues Aussehen mit dem sisma.io-Logo
+• Alarme (sisma+): wähle, welche gespeicherten Orte jeder Alarm beobachtet
+• Zuverlässigere Anmeldung für Benachrichtigungen
+</de-DE>

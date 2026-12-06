@@ -102,6 +102,30 @@ Text comes from this file (English) and `listings/<lang>.md`. The English app na
 `--en-title-from-file` is given. `--only en,es`, `--no-text` and `--no-images` limit what is sent. Release notes are not
 part of the store listing and are not changed.
 
+## Releasing a new Android version with the API
+
+`play-release.mjs` uploads the signed app bundle and releases it on a track with the release notes in all languages.
+It shares the sign-in with `play-publish.mjs` (`play-api.mjs`).
+
+One-time: in Play Console › Users and permissions, give the `play-listing-publisher` service account, for sisma,
+"Release to production, exclude devices, and use Play App Signing" and "Release apps to testing tracks" as well.
+
+Each release:
+1. In the repository: raise `versionCode` and `versionName` in `mobile/android/app/build.gradle` and write
+   `mobile/store/release-notes-<versionName>.txt` (`<en-US> … </en-US>` per language, 500 characters at most each).
+2. On the computer with the upload keystore: `git pull`, then in `mobile`: `npm install`, `npx cap sync android`.
+   Android Studio: open `mobile/android`, File › Sync Project with Gradle Files, Build › Generate Signed App Bundle ›
+   release, with the upload keystore. The bundle lands in `mobile/android/app/release/app-release.aab`.
+3. In the repository folder: `node mobile/store/play-release.mjs --check` (no network), then the dry run
+   `node mobile/store/play-release.mjs --key <key.json>`: it uploads the bundle into an edit (Google checks the
+   signature and the version code), shows the current and the new release, and discards the edit.
+4. Release: the same with `--apply`. `--rollout 0.2` releases to 20% first (raise it later in Play Console);
+   `--track internal` (or `alpha`, `beta`) releases to a test track instead of production.
+
+The key file is the same kind as for the listing; on a second computer, create a new key for the same service account
+(Google Cloud › Service accounts › play-listing-publisher › Keys › Add key › JSON) rather than copying the file across,
+and delete keys you no longer use.
+
 ## Graphics
 
 Upload from `sisma-play-store-<locale>.zip` (one per language; build below). Each zip holds:
