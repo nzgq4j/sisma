@@ -44,8 +44,8 @@ SISMA+ (SUSCRIPCIÓN OPCIONAL)
 • Alertas de terremotos en tu móvil: una notificación push cuando un sismo cumple tus reglas
 • Hasta 5 reglas de alerta, cada una con sus lugares, magnitud mínima y horas de silencio; los sismos de magnitud 6 o más te siguen llegando
 • Hasta 10 ubicaciones guardadas (1 en el plan gratuito)
-• Historial completo de terremotos, más allá de los últimos 30 días
-• Filtros avanzados: profundidad, magnitud, sentidos y tsunami
+• Historial completo de terremotos, más allá de los últimos 7 días
+• Filtros avanzados: lugar, profundidad, magnitud, sentidos y tsunami
 • Gráficos en vivo de la actividad sísmica mundial y la Cinta de Fuego del Pacífico: los sismos del Anillo de Fuego en un perfil de profundidad en vivo
 
 sisma+ es una única suscripción anual, con una prueba gratuita de 3 días para nuevos suscriptores. Se renueva automáticamente cada año hasta que la canceles; puedes gestionarla o cancelarla en cualquier momento en Google Play (Pagos y suscripciones). Todo lo demás en sisma es gratis y sin anuncios.

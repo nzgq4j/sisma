@@ -44,8 +44,8 @@ SISMA+ (LANGGANAN OPSIONAL)
 • Peringatan gempa di ponsel Anda: notifikasi push saat gempa sesuai aturan Anda
 • Hingga 5 aturan peringatan, masing-masing dengan tempat, magnitudo minimum, dan jam tenang sendiri; magnitudo 6 ke atas tetap dikirim
 • Hingga 10 lokasi tersimpan (1 pada paket gratis)
-• Riwayat gempa lengkap, lebih dari 30 hari terakhir
-• Filter lanjutan: kedalaman, magnitudo, terasa, dan tsunami
+• Riwayat gempa lengkap, lebih dari 7 hari terakhir
+• Filter lanjutan: tempat, kedalaman, magnitudo, terasa, dan tsunami
 • Grafik langsung aktivitas gempa di seluruh dunia, serta Pita Api Pasifik: gempa Cincin Api pada profil kedalaman langsung
 
 sisma+ adalah satu langganan tahunan, dengan uji coba gratis 3 hari untuk pelanggan baru. Langganan diperpanjang otomatis setiap tahun hingga Anda membatalkannya; kelola atau batalkan kapan saja di Google Play (Pembayaran & langganan). Semua fitur lain di sisma gratis, tanpa iklan.

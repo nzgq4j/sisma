@@ -14,7 +14,7 @@ Suggested, with the words people search for (30 used): sisma: Earthquake Map & A
 
 Live earthquake tracker: map, 3D globe and alerts for quakes near you
 
-## Full description (4000 max, 3396 used)
+## Full description (4000 max, 3402 used)
 
 Felt a tremor? Open sisma to see what just happened, where, and how strong.
 
@@ -50,8 +50,8 @@ SISMA+ (OPTIONAL SUBSCRIPTION)
 • Earthquake alerts on your phone: a push notification when a quake matches your rules
 • Up to 5 alert rules, each with its own places, minimum magnitude and quiet hours; magnitude 6 and above still come through
 • Up to 10 saved locations (1 on the free plan)
-• Full earthquake history beyond the last 30 days
-• Advanced filters: depth, magnitude, felt and tsunami
+• Full earthquake history beyond the last 7 days
+• Advanced filters: place, depth, magnitude, felt and tsunami
 • Live charts of worldwide earthquake activity, and the Pacific Fire Ribbon: Ring of Fire earthquakes on a live depth profile
 
 sisma+ is one yearly subscription, with a 3-day free trial for new subscribers. It renews automatically each year until you cancel; manage or cancel it any time in Google Play (Payments & subscriptions). Everything else in sisma is free, with no ads.

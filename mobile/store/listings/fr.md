@@ -44,8 +44,8 @@ SISMA+ (ABONNEMENT FACULTATIF)
 • Alertes séisme sur votre téléphone : une notification push quand un séisme correspond à vos règles
 • Jusqu'à 5 règles d'alerte, chacune avec ses lieux, sa magnitude minimale et ses heures calmes ; les magnitudes 6 et plus passent toujours
 • Jusqu'à 10 lieux enregistrés (1 avec l'offre gratuite)
-• Historique complet des séismes, au-delà des 30 derniers jours
-• Filtres avancés : profondeur, magnitude, ressenti et tsunami
+• Historique complet des séismes, au-delà des 7 derniers jours
+• Filtres avancés : lieu, profondeur, magnitude, ressenti et tsunami
 • Graphiques en direct de l'activité sismique mondiale, et le Ruban de feu du Pacifique : les séismes de la Ceinture de feu en profil de profondeur
 
 sisma+ est un abonnement annuel unique, avec un essai gratuit de 3 jours pour les nouveaux abonnés. Il se renouvelle automatiquement chaque année jusqu'à sa résiliation ; gérez-le ou résiliez-le à tout moment dans Google Play (Paiements et abonnements). Tout le reste de sisma est gratuit, sans publicité.
