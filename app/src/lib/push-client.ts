@@ -103,8 +103,9 @@ let lateListener: ((s: PushState) => void) | null = null;
 export function onLateRegistration(f: ((s: PushState) => void) | null) { lateListener = f; }
 
 async function nativeToken(push: NativePush, onLate: (l: Late) => void): Promise<string> {
-  // The alerts channel (Android) is best effort: a failure or no answer doesn't stop registration.
-  await step('channel', push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }), 5000)
+  // The alerts channel exists only on Android (iOS has none and answers UNIMPLEMENTED); best effort: a failure or no
+  // answer doesn't stop registration.
+  if (!isIosApp()) await step('channel', push.createChannel({ id: 'alerts', name: 'Earthquake alerts', importance: 5, visibility: 1, vibration: true }), 5000)
     .then(() => trace('channel_ok'), e => trace('channel_failed', String((e as Error)?.message ?? e)));
   trace('register_called');
   return new Promise((resolve, reject) => {
