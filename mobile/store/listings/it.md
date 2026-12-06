@@ -44,8 +44,8 @@ SISMA+ (ABBONAMENTO FACOLTATIVO)
 • Avvisi di terremoto sul telefono: una notifica push quando una scossa corrisponde alle tue regole
 • Fino a 5 regole di avviso, ciascuna con luoghi, magnitudo minima e ore di silenzio; magnitudo 6 e oltre arrivano comunque
 • Fino a 10 luoghi salvati (1 con il piano gratuito)
-• Storico completo dei terremoti oltre gli ultimi 30 giorni
-• Filtri avanzati: profondità, magnitudo, risentimento e tsunami
+• Storico completo oltre gli ultimi 7 giorni
+• Filtri avanzati: luogo, profondità, magnitudo, risentimento e tsunami
 • Grafici in tempo reale dell'attività sismica mondiale e il Nastro di fuoco del Pacifico: i terremoti dell'Anello di Fuoco su un profilo di profondità in diretta
 
 sisma+ è un unico abbonamento annuale, con prova gratuita di 3 giorni per i nuovi abbonati. Si rinnova automaticamente ogni anno finché non lo annulli; puoi gestirlo o annullarlo in qualsiasi momento in Google Play (Pagamenti e abbonamenti). Tutto il resto di sisma è gratuito e senza pubblicità.

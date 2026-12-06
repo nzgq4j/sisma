@@ -44,8 +44,8 @@ SISMA+ (OPTIONALES ABO)
 • Erdbebenwarnungen auf deinem Handy: eine Push-Benachrichtigung, wenn ein Beben zu deinen Regeln passt
 • Bis zu 5 Warnregeln, jede mit eigenen Orten, Mindestmagnitude und Ruhezeiten; Beben ab Magnitude 6 kommen trotzdem durch
 • Bis zu 10 gespeicherte Orte (1 im kostenlosen Tarif)
-• Gesamter Erdbebenverlauf, über die letzten 30 Tage hinaus
-• Erweiterte Filter: Tiefe, Magnitude, gespürt und Tsunami
+• Gesamter Erdbebenverlauf, über die letzten 7 Tage hinaus
+• Erweiterte Filter: Ort, Tiefe, Magnitude, gespürt und Tsunami
 • Live-Diagramme der weltweiten Erdbebenaktivität und das Pazifische Feuerband: Erdbeben am Feuerring in einem Live-Tiefenprofil
 
 sisma+ ist ein einziges Jahresabo mit 3 Tagen kostenlosem Test für neue Abonnenten. Es verlängert sich jedes Jahr automatisch, bis du kündigst; verwalten oder kündigen kannst du es jederzeit in Google Play (Zahlungen und Abos). Alles andere in sisma ist kostenlos und werbefrei.

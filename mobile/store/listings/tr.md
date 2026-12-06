@@ -44,8 +44,8 @@ SISMA+ (İSTEĞE BAĞLI ABONELİK)
 • Telefonunda deprem uyarıları: bir deprem kurallarına uyduğunda anlık bildirim
 • Her biri kendi yerleri, en düşük büyüklüğü ve sessiz saatleri olan en fazla 5 uyarı kuralı; 6 ve üzeri büyüklükteki depremler yine de gelir
 • En fazla 10 kayıtlı konum (ücretsiz planda 1)
-• Son 30 günün ötesinde tüm deprem geçmişi
-• Gelişmiş filtreler: derinlik, büyüklük, hissedilme ve tsunami
+• Son 7 günün ötesinde tüm deprem geçmişi
+• Gelişmiş filtreler: yer, derinlik, büyüklük, hissedilme ve tsunami
 • Dünya genelindeki deprem etkinliğinin canlı grafikleri ve Pasifik Ateş Şeridi: Ateş Çemberi depremleri canlı bir derinlik profilinde
 
 sisma+, yeni aboneler için 3 günlük ücretsiz denemesi olan tek bir yıllık aboneliktir. İptal edene kadar her yıl otomatik olarak yenilenir; Google Play'de (Ödemeler ve abonelikler) dilediğin zaman yönetebilir veya iptal edebilirsin. sisma'nın geri kalan her şeyi ücretsiz ve reklamsızdır.
