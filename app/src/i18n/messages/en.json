@@ -302,6 +302,8 @@
     "unavailable": "Accounts aren’t available yet. You can keep using sisma without one.",
     "error": "Something went wrong. Please try again.",
     "sign_out": "Sign out",
+    "version_app": "App version {v} ({b})",
+    "version_web": "Web version {r}",
     "delete": "Delete account",
     "delete_h": "Delete your account?",
     "delete_p": "This permanently removes your account, saved locations and alert settings. Felt reports you sent are kept without your name.",

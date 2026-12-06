@@ -302,6 +302,8 @@
     "unavailable": "As contas ainda não estão disponíveis. Você pode continuar usando o sisma sem uma.",
     "error": "Algo deu errado. Tente novamente.",
     "sign_out": "Sair",
+    "version_app": "Versão do app {v} ({b})",
+    "version_web": "Versão web {r}",
     "delete": "Excluir conta",
     "delete_h": "Excluir sua conta?",
     "delete_p": "Isso remove permanentemente sua conta, locais salvos e configurações de alerta. Os relatos de tremores enviados são mantidos sem seu nome.",

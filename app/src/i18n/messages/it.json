@@ -302,6 +302,8 @@
     "unavailable": "Gli account non sono ancora disponibili. Puoi continuare a usare sisma senza.",
     "error": "Qualcosa è andato storto. Riprova.",
     "sign_out": "Esci",
+    "version_app": "Versione dell’app {v} ({b})",
+    "version_web": "Versione web {r}",
     "delete": "Elimina account",
     "delete_h": "Eliminare il tuo account?",
     "delete_p": "Account, luoghi salvati e impostazioni degli avvisi verranno eliminati definitivamente. Le segnalazioni che hai inviato restano, senza il tuo nome.",
