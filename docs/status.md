@@ -39,7 +39,11 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #233 | Pacific Fire Ribbon share card: sisma.io logo and a violet brand bar |
 | (this PR) | `mobile/store/play-publish.mjs`: store listing text and graphics through the Google Play Developer API (see `mobile/store/listing.md`) |
 
-**Native changes waiting for the next Android release (1.4) and the first iPhone build:** phones stay in portrait
+**Android 1.4 (versionCode 7) is prepared** (build.gradle, `mobile/store/release-notes-1.4.txt`); the owner builds the
+signed bundle on the laptop with the upload keystore and releases it with `mobile/store/play-release.mjs` (see the
+"Releasing a new Android version with the API" section of `mobile/store/listing.md`).
+
+**Native changes in Android 1.4 and waiting for the first iPhone build:** phones stay in portrait
 (`MainActivity.java` for Android phones under 600 dp smallest width; `UISupportedInterfaceOrientations` in iOS
 `Info.plist`); tablets and iPad still rotate. Raise versionCode/versionName and write release notes when releasing.
 
@@ -94,6 +98,7 @@ Full reference: the "Publishing with the Google Play Developer API" section of `
 - **Credentials:** the service account `play-listing-publisher` in the Google Cloud project io-sisma-app, invited in
   Play Console with the store presence permission for sisma only. Its JSON key stays on the owner's Mac (Downloads);
   it is never committed, pasted in chat or stored in a cloud environment. Cloud sessions cannot run the publisher.
+- **App releases** use `mobile/store/play-release.mjs` the same way (dry run, then `--apply`); see listing.md.
 - **Commands** (in the repository folder on the Mac; Google Drive is mounted under `~/Library/CloudStorage`):
   ```
   git pull

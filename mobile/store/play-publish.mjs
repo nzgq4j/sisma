@@ -25,14 +25,10 @@
 // "Short description" and "Full description". Release notes are not part of the store listing and are not touched.
 // The service account needs only the "store presence" permission for sisma in Play Console (Users and permissions).
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
-import { createSign } from 'node:crypto';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { homedir } from 'node:os';
+import { PACKAGE, api, args, chars, fail, home, loadKey, signIn } from './play-api.mjs';
 
-const PACKAGE = 'io.sisma.app';
-const API = process.env.PLAY_API_ROOT || 'https://androidpublisher.googleapis.com';
-const SCOPE = 'https://www.googleapis.com/auth/androidpublisher';
 const STORE = dirname(fileURLToPath(import.meta.url));
 const LANGS = ['en', 'es', 'ja', 'id', 'tr', 'it', 'pt', 'zh', 'fr', 'de'];
 /** Image folders in the zips / Drive → the API's image types. */
@@ -40,18 +36,13 @@ const IMAGE_TYPES = [['phone', 'phoneScreenshots'], ['tablet-7in', 'sevenInchScr
 const LIMITS = { title: 30, shortDescription: 80, fullDescription: 4000 };
 
 // Arguments ------------------------------------------------------------------------------------------------------------
-const argv = process.argv.slice(2);
-const flag = n => argv.includes(n);
-const opt = n => { const i = argv.indexOf(n); return i >= 0 ? argv[i + 1] : undefined; };
-const home = p => (p && p.startsWith('~') ? join(homedir(), p.slice(1)) : p);
+const { flag, opt } = args();
 const APPLY = flag('--apply'), CHECK = flag('--check'), TEXT = !flag('--no-text'), IMAGES = !flag('--no-images');
 const EN_TITLE = flag('--en-title-from-file');
 const ONLY = opt('--only') ? opt('--only').split(',').map(s => s.trim()) : LANGS;
 const IMAGE_DIR = resolve(home(opt('--images')) || join(STORE, 'out', 'store'));
 for (const l of ONLY) if (!LANGS.includes(l)) fail(`Unknown language "${l}". Use: ${LANGS.join(', ')}`);
 
-function fail(msg) { console.error(`\n✖ ${msg}`); process.exit(1); }
-const chars = s => [...s].length;
 
 // Listing text ---------------------------------------------------------------------------------------------------------
 /** The sections of a listing file and its Play locale code from the first line, e.g. "(es-ES)". */
@@ -97,47 +88,6 @@ function readImages(lang) {
   return out;
 }
 
-// Google sign-in (service account → access token) ----------------------------------------------------------------------
-function loadKey() {
-  let raw = null;
-  if (opt('--key')) raw = readFileSync(home(opt('--key')), 'utf8');
-  else if (process.env.PLAY_SERVICE_ACCOUNT_JSON) raw = process.env.PLAY_SERVICE_ACCOUNT_JSON;
-  else if (process.env.PLAY_SERVICE_ACCOUNT_JSON_B64) raw = Buffer.from(process.env.PLAY_SERVICE_ACCOUNT_JSON_B64, 'base64').toString('utf8');
-  if (!raw) fail('No key. Pass --key <service account .json file>.');
-  let k;
-  try { k = JSON.parse(raw); } catch { fail('The key is not valid JSON (use the .json file Google Cloud downloaded).'); }
-  if (k.type !== 'service_account' || !k.client_email || !k.private_key) fail('The key is not a service account key.');
-  return k;
-}
-const b64url = b => Buffer.from(b).toString('base64').replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
-async function accessToken(key) {
-  const now = Math.floor(Date.now() / 1000), aud = key.token_uri || 'https://oauth2.googleapis.com/token';
-  const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({ iss: key.client_email, scope: SCOPE, aud, iat: now, exp: now + 3600 }))}`;
-  const sig = createSign('RSA-SHA256').update(unsigned).sign(key.private_key);
-  const r = await fetch(aud, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: `${unsigned}.${b64url(sig)}` }) });
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok || !j.access_token) fail(`Google sign-in failed (${r.status}): ${j.error_description || j.error || 'no token'}`);
-  return j.access_token;
-}
-
-// API ------------------------------------------------------------------------------------------------------------------
-let TOKEN = '';
-async function api(method, path, { body, upload, contentType } = {}) {
-  const url = `${API}/${upload ? 'upload/' : ''}androidpublisher/v3/applications/${PACKAGE}${path}${upload ? '?uploadType=media' : ''}`;
-  const headers = { authorization: `Bearer ${TOKEN}` };
-  if (body !== undefined && !upload) headers['content-type'] = 'application/json';
-  if (upload) headers['content-type'] = contentType;
-  const r = await fetch(url, { method, headers, body: upload ? body : body === undefined ? undefined : JSON.stringify(body) });
-  const text = await r.text();
-  const j = text ? (() => { try { return JSON.parse(text); } catch { return { raw: text }; } })() : {};
-  if (!r.ok) {
-    const e = new Error(`${method} ${path} → ${r.status}: ${j.error?.message || j.raw || 'error'}`);
-    e.status = r.status; throw e;
-  }
-  return j;
-}
-
 // Main -----------------------------------------------------------------------------------------------------------------
 const plan = ONLY.map(lang => ({ lang, text: TEXT ? readListing(lang) : null, images: IMAGES ? readImages(lang) : null }));
 let problems = 0;
@@ -157,7 +107,7 @@ for (const p of plan) {
 }
 if (CHECK) { console.log('\n✔ Check passed (nothing was sent).'); process.exit(0); }
 
-TOKEN = await accessToken(loadKey());
+await signIn(loadKey(opt('--key')));
 const edit = await api('POST', '/edits', { body: {} });
 const E = `/edits/${edit.id}`;
 console.log(`\nOpened edit ${edit.id}${APPLY ? '' : ' (dry run: it will be discarded)'}`);
