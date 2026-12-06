@@ -130,9 +130,9 @@
   "apply": "Ver resultados",
   "reset": "Restablecer",
   "ent_free": [
-    "Sismos en vivo de los últimos 30 días",
+    "Sismos en vivo de los últimos 7 días",
     "Mapa 2D y globo 3D",
-    "Ordena y filtra por país o región",
+    "Ordena por recientes, cercanos o más fuertes",
     "Reportes de lo que sentiste",
     "Toda la biblioteca de ciencia",
     "1 ubicación guardada"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Alertas push con tu magnitud y radio",
     "Hasta 10 ubicaciones guardadas",
-    "Historial completo de más de 30 días",
-    "Filtros avanzados: profundidad, magnitud, sentidos, tsunami",
+    "Historial completo de más de 7 días",
+    "Filtros avanzados: lugar, profundidad, magnitud, sentidos, tsunami",
     "Gráficos de datos sísmicos en directo en Ciencia"
   ],
   "current": "Plan actual",

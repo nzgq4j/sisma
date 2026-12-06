@@ -38,19 +38,23 @@ function parse(raw: string | null, now: number): Billing | null {
   } catch { return null; }
 }
 
-// The 1-year range chosen before upgrading: applied once the account has sisma+ (same one-hour window).
+// A sisma+ time range (30 days or 1 year) chosen before upgrading: applied once the account has sisma+ (same one-hour
+// window).
 const RANGE_KEY = 'sisma.pendingRange';
-export function setPendingYearRange() {
-  try { localStorage.setItem(RANGE_KEY, JSON.stringify({ at: Date.now() })); } catch { /* storage unavailable */ }
+export type PendingRange = '30d' | '1y';
+export function setPendingRange(range: PendingRange) {
+  try { localStorage.setItem(RANGE_KEY, JSON.stringify({ at: Date.now(), range })); } catch { /* storage unavailable */ }
 }
-/** True if a fresh 1-year choice was waiting; it is removed either way. */
-export function takePendingYearRange(now = Date.now()): boolean {
+/** The fresh range choice that was waiting, if any; it is removed either way. Entries from before 30 days needed
+ *  sisma+ have no range: they were the year. */
+export function takePendingRange(now = Date.now()): PendingRange | null {
   try {
     const raw = localStorage.getItem(RANGE_KEY);
     localStorage.removeItem(RANGE_KEY);
-    const at = raw ? (JSON.parse(raw) as { at?: unknown }).at : null;
-    return typeof at === 'number' && now - at >= 0 && now - at < TTL_MS;
-  } catch { return false; }
+    const v = raw ? (JSON.parse(raw) as { at?: unknown; range?: unknown }) : null;
+    if (!v || typeof v.at !== 'number' || now - v.at < 0 || now - v.at >= TTL_MS) return null;
+    return v.range === '30d' ? '30d' : '1y';
+  } catch { return null; }
 }
 
 // The automatic checkout after sign-up runs once per account on this device. Android can hand the app the same

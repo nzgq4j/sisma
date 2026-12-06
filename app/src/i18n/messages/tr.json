@@ -130,9 +130,9 @@
   "apply": "Sonuçları göster",
   "reset": "Sıfırla",
   "ent_free": [
-    "Son 30 günün canlı akışı",
+    "Son 7 günün canlı akışı",
     "2D harita ve 3D küre",
-    "Ülke veya bölgeye göre sıralama ve filtreleme",
+    "En yeni, en yakın veya en güçlüye göre sıralama",
     "Hissedilen bildirimleri",
     "Tüm bilim kütüphanesi",
     "1 kayıtlı konum"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Büyüklük ve mesafeni seçtiğin anlık bildirimler",
     "10 kayıtlı konuma kadar",
-    "30 günden eski tüm geçmiş",
-    "Gelişmiş filtreler: derinlik, büyüklük, hissedilen, tsunami",
+    "7 günden eski tüm geçmiş",
+    "Gelişmiş filtreler: yer, derinlik, büyüklük, hissedilen, tsunami",
     "Bilim bölümünde canlı deprem verisi grafikleri"
   ],
   "current": "Mevcut plan",

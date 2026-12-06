@@ -130,9 +130,9 @@
   "apply": "Ver resultados",
   "reset": "Redefinir",
   "ent_free": [
-    "Lista ao vivo dos últimos 30 dias",
+    "Lista ao vivo dos últimos 7 dias",
     "Mapa 2D e globo 3D",
-    "Ordene e filtre por país ou região",
+    "Ordene por mais recentes, mais próximos ou mais fortes",
     "Relatos de tremor",
     "Toda a biblioteca de ciência",
     "1 local salvo"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Notificações push com sua magnitude e raio",
     "Até 10 locais salvos",
-    "Histórico completo além de 30 dias",
-    "Filtros avançados: profundidade, magnitude, sentidos, tsunami",
+    "Histórico completo além de 7 dias",
+    "Filtros avançados: local, profundidade, magnitude, sentidos, tsunami",
     "Gráficos de dados sísmicos ao vivo em Ciência"
   ],
   "current": "Plano atual",

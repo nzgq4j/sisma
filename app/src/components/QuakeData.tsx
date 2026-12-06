@@ -3,15 +3,17 @@
 // time range, region filter and the loaded list (as in design/SismaApp.dc.html, where all tabs read getList()).
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useApp } from './AppState';
-import { takePendingYearRange } from '@/lib/pending-upgrade';
-import type { Quake } from '@/lib/quakes/types';
-import { can } from '@/lib/entitlements';
+import { takePendingRange } from '@/lib/pending-upgrade';
+import { RANGE_DAYS, type Quake } from '@/lib/quakes/types';
+import { can, limits, type Plan } from '@/lib/entitlements';
 import { worldRegion, WORLD_REGIONS, type WorldRegion } from '@/lib/world-regions';
 
 export type ViewRange = '24h' | '7d' | '30d' | '1y';
 export const VIEW_RANGES: ViewRange[] = ['24h', '7d', '30d', '1y'];
 export const RANGE_LABEL = { '24h': 'r24', '7d': 'r7', '30d': 'r30', '1y': 'r1y' } as const;
 export type Row = Quake & { distanceKm: number | null };
+/** Time ranges longer than the plan's history (Free: 24 hours and 7 days; sisma+: all, lib/entitlements.ts). */
+export const rangeLocked = (plan: Plan, r: ViewRange) => RANGE_DAYS[r] > limits(plan).historyDays;
 
 const REFRESH_MS = 120_000;
 
@@ -46,15 +48,18 @@ export function QuakeDataProvider({ children }: { children: ReactNode }) {
   const loc = locations[active];
   const [minMag, setMinMag] = useState<number | null>(null);
   const [worldRegState, setWorldReg] = useState<WorldRegion | null>(null);
-  const [range, setRange] = useState<ViewRange>('7d');
-  const [region, setRegion] = useState('all');
+  const [rangeState, setRange] = useState<ViewRange>('7d');
+  const [regionState, setRegion] = useState('all');
+  // Like the advanced filters: a sisma+ choice is kept but not applied on Free (e.g. after sisma+ ends).
+  const range: ViewRange = rangeLocked(plan, rangeState) ? '7d' : rangeState;
+  const region = can(plan, 'advancedFilters') ? regionState : 'all';
   const [rows, setRows] = useState<Row[] | null>(null);
   const [loadedAt, setLoadedAt] = useState(0);
   const loadRef = useRef<(fresh?: boolean) => Promise<boolean>>(async () => false);
-  // A 1-year range chosen before upgrading takes effect once the account has sisma+.
+  // A sisma+ range (30 days or 1 year) chosen before upgrading takes effect once the account has sisma+.
   useEffect(() => {
-    if (plan !== 'plus' || !takePendingYearRange()) return;
-    void Promise.resolve().then(() => setRange('1y'));
+    const pending = plan === 'plus' ? takePendingRange() : null;
+    if (pending) void Promise.resolve().then(() => setRange(pending));
   }, [plan]);
 
   useEffect(() => {

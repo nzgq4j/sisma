@@ -1,5 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { autoCheckoutUsed, clearPendingUpgrade, markAutoCheckout, setPendingUpgrade, takePendingUpgrade } from './pending-upgrade';
+import { autoCheckoutUsed, clearPendingUpgrade, markAutoCheckout, setPendingRange, setPendingUpgrade, takePendingRange, takePendingUpgrade } from './pending-upgrade';
+import { limits } from './entitlements';
+import { RANGE_DAYS } from './quakes/types';
 
 // Minimal localStorage for the node test environment.
 const store = new Map<string, string>();
@@ -46,5 +48,32 @@ describe('automatic checkout after sign-up', () => {
     for (let i = 0; i < 12; i++) markAutoCheckout(`u${i}`);
     expect(autoCheckoutUsed('u11')).toBe(true);
     expect(autoCheckoutUsed('u0')).toBe(false);
+  });
+});
+
+describe('pending range', () => {
+  beforeEach(() => localStorage.clear());
+  it('returns the chosen sisma+ range once', () => {
+    setPendingRange('30d');
+    expect(takePendingRange()).toBe('30d');
+    expect(takePendingRange()).toBeNull();
+    setPendingRange('1y');
+    expect(takePendingRange()).toBe('1y');
+  });
+  it('reads an entry saved before 30 days needed sisma+ as the year', () => {
+    localStorage.setItem('sisma.pendingRange', JSON.stringify({ at: Date.now() }));
+    expect(takePendingRange()).toBe('1y');
+  });
+  it('expires after an hour', () => {
+    setPendingRange('30d');
+    expect(takePendingRange(Date.now() + 61 * 60 * 1000)).toBeNull();
+  });
+});
+
+describe('history by plan', () => {
+  it('Free covers 24 hours and 7 days; sisma+ everything', () => {
+    const covered = (plan: 'free' | 'plus') => (Object.keys(RANGE_DAYS) as (keyof typeof RANGE_DAYS)[]).filter(r => RANGE_DAYS[r] <= limits(plan).historyDays);
+    expect(covered('free')).toEqual(['24h', '7d']);
+    expect(covered('plus')).toEqual(['24h', '7d', '30d', '1y', 'all']);
   });
 });

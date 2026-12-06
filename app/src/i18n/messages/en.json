@@ -130,9 +130,9 @@
   "apply": "Show results",
   "reset": "Reset",
   "ent_free": [
-    "Live feed for the last 30 days",
+    "Live feed for the last 7 days",
     "2D map and 3D globe",
-    "Sort and filter by country or region",
+    "Sort by latest, nearest or strongest",
     "Felt reports",
     "The full science library",
     "1 saved location"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Push alerts with your own magnitude and radius",
     "Up to 10 saved locations",
-    "Full history beyond 30 days",
-    "Advanced filters: depth, magnitude, felt, tsunami",
+    "Full history beyond 7 days",
+    "Advanced filters: place, depth, magnitude, felt, tsunami",
     "Live earthquake data charts in Science"
   ],
   "current": "Current plan",

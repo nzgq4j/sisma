@@ -9,8 +9,8 @@
 import { useState, type ReactNode } from 'react';
 import { useT } from '@/i18n/I18nProvider';
 import { useApp } from '@/components/AppState';
-import { setPendingYearRange } from '@/lib/pending-upgrade';
-import { useQuakeData, VIEW_RANGES, RANGE_LABEL } from '@/components/QuakeData';
+import { setPendingRange } from '@/lib/pending-upgrade';
+import { useQuakeData, VIEW_RANGES, RANGE_LABEL, rangeLocked } from '@/components/QuakeData';
 import { Sheet, SheetOptions } from '@/components/Sheet';
 import { can } from '@/lib/entitlements';
 import { MagFilterSheet, RegionFilterSheet } from './StageParts';
@@ -32,14 +32,15 @@ export function FilterPanel({ layers, legend, hint, fixed = false }: { layers?: 
   const summary = [rangeLabel, minMag != null && magLabel, worldReg && regLabel, region !== 'all' && region].filter(Boolean).join(' · ');
   const shown = mapList.length;
   const filtered = minMag != null || !!worldReg || region !== 'all';
-  const pick = (k: 'mag' | 'region') => (locked ? setSheet('paywall') : setOpen(k));
+  const pick = (k: 'mag' | 'region' | 'place') => (locked ? setSheet('paywall') : setOpen(k));
 
   return (
     <PullPanel fixed={fixed} label={m.map.filters} icon="tune" title={m.map.filters} count={t('count', { n: shown })} line={summary}
       expand={m.map.expand} collapse={m.map.collapse} outside={<>
       <Sheet open={open === 'range'} onClose={() => setOpen(null)} title={m.map.time_range}>
-        <SheetOptions value={range} onPick={r => { setOpen(null); if (r === '1y' && plan === 'free') { setPendingYearRange(); setSheet('paywall'); } else setRange(r); }}
-          options={VIEW_RANGES.map(r => ({ value: r, label: t(RANGE_LABEL[r]), meta: r === '1y' && plan === 'free' ? <span className="ms" aria-hidden="true">lock</span> : undefined }))} />
+        {/* Free: 24 hours and 7 days; 30 days and 1 year are sisma+ (chosen before upgrading, they apply afterwards). */}
+        <SheetOptions value={range} onPick={r => { setOpen(null); if ((r === '30d' || r === '1y') && rangeLocked(plan, r)) { setPendingRange(r); setSheet('paywall'); } else setRange(r); }}
+          options={VIEW_RANGES.map(r => ({ value: r, label: t(RANGE_LABEL[r]), meta: rangeLocked(plan, r) ? <span className="ms" aria-hidden="true">lock</span> : undefined }))} />
       </Sheet>
       <Sheet open={open === 'place'} onClose={() => setOpen(null)} title={m.map.place}>
         <SheetOptions value={region} onPick={r => { setRegion(r); setOpen(null); }}
@@ -54,7 +55,7 @@ export function FilterPanel({ layers, legend, hint, fixed = false }: { layers?: 
             <Row icon="schedule" label={m.map.time_range} value={rangeLabel} onClick={() => setOpen('range')} />
             <Row icon="filter_alt" label={t('mag_chip')} value={magLabel} locked={locked} active={minMag != null} onClick={() => pick('mag')} />
             <Row icon="public" label={t('region_chip')} value={regLabel} locked={locked} active={!!worldReg} onClick={() => pick('region')} />
-            <Row icon="location_on" label={m.map.place} value={placeLabel} active={region !== 'all'} onClick={() => setOpen('place')} />
+            <Row icon="location_on" label={m.map.place} value={placeLabel} locked={locked} active={region !== 'all'} onClick={() => pick('place')} />
           </div>
           {filtered && (
             <button type="button" className={styles.clearAll} onClick={() => { setMinMag(null); setWorldReg(null); setRegion('all'); }}>

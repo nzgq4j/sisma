@@ -1,7 +1,8 @@
 'use client';
 // Desktop /app: overview dashboard. Filters sit in one row above everything they affect;
 // map, charts, list and detail panel all read the same filtered set and share one selection.
-import { setPendingYearRange } from '@/lib/pending-upgrade';
+import { setPendingRange } from '@/lib/pending-upgrade';
+import { can } from '@/lib/entitlements';
 import { useMemo, useRef, useState } from 'react';
 import { useT } from '@/i18n/I18nProvider';
 import { useApp } from '@/components/AppState';
@@ -9,7 +10,7 @@ import { MagBadge } from '@/components/MagBadge';
 import { timeAgo } from '@/components/QuakeRow';
 import { MAG_SCALE, magVar } from '@/lib/theme';
 import type { SortKey } from '@/lib/quakes/types';
-import { useQuakeData, VIEW_RANGES, RANGE_LABEL, type Row } from '@/components/QuakeData';
+import { useQuakeData, VIEW_RANGES, RANGE_LABEL, rangeLocked, type Row } from '@/components/QuakeData';
 import { QuakeDetail, QuakeSummary } from '@/components/QuakeDetail';
 import { FeltButton } from '@/components/FeltReport';
 import { Sheet, SheetOptions } from '@/components/Sheet';
@@ -32,6 +33,7 @@ export function Dashboard() {
   const { t, m, nf, locale } = useT();
   const u = useDistance();
   const { locations, active, plan, setSheet } = useApp();
+  const placeLocked = !can(plan, 'advancedFilters');
   const loc = locations[active];
   const { range, setRange, region, setRegion, loaded, list, mapList, regions, loadedAt: now, minMag, worldReg } = useQuakeData();
   const [sort, setSort] = useState<SortKey>('time');
@@ -107,17 +109,17 @@ export function Dashboard() {
         <div className={styles.filters}>
           <div className={styles.seg} role="group" aria-label={t('time')}>
             {VIEW_RANGES.map(r => {
-              const locked = r === '1y' && plan === 'free';
+              const locked = (r === '30d' || r === '1y') && rangeLocked(plan, r);
               return locked
-                ? <button key={r} type="button" className={styles.segBtn} aria-pressed={false} onClick={() => { setPendingYearRange(); setSheet('paywall'); }}>{t(RANGE_LABEL[r])} <span className="ms" aria-hidden="true">lock</span></button>
+                ? <button key={r} type="button" className={styles.segBtn} aria-pressed={false} onClick={() => { setPendingRange(r); setSheet('paywall'); }}>{t(RANGE_LABEL[r])} <span className="ms" aria-hidden="true">lock</span></button>
                 : <button key={r} type="button" className={styles.segBtn} aria-pressed={range === r} onClick={() => setRange(r)}>{t(RANGE_LABEL[r])}</button>;
             })}
           </div>
-          {/* Place (country or region of the events; free), as on mobile — not the sisma+ world-region filter on the map. */}
-          <button type="button" className={styles.selectWrap} onClick={() => setRegionSheet(true)} aria-haspopup="dialog" aria-label={`${m.map.place}: ${region === 'all' ? m.map.all_places : region}`}>
+          {/* Place (country or region of the events; sisma+, like the other filters), as on mobile. */}
+          <button type="button" className={styles.selectWrap} onClick={() => (placeLocked ? setSheet('paywall') : setRegionSheet(true))} aria-haspopup="dialog" aria-label={`${m.map.place}: ${region === 'all' ? m.map.all_places : region}`}>
             <span className="ms" aria-hidden="true">location_on</span>
             <span className={styles.selectLabel}>{region === 'all' ? m.map.all_places : `${region} (${nf.format(list.length)})`}</span>
-            <span className="ms" aria-hidden="true">expand_more</span>
+            <span className="ms" aria-hidden="true">{placeLocked ? 'lock' : 'expand_more'}</span>
           </button>
           <Sheet open={regionSheet} onClose={() => setRegionSheet(false)} title={m.map.place}>
             <SheetOptions value={region} onPick={r => { setRegion(r); setSelId(null); setRegionSheet(false); }}
@@ -169,7 +171,7 @@ export function Dashboard() {
               <ColumnChart bars={magBars} />
             </ChartCard>
             <ChartCard title={m.dash.top_regions} rows={regionBars}>
-              <RankBars bars={regionBars} active={region} onPick={r => { setRegion(region === r ? 'all' : r); setSelId(null); }} />
+              <RankBars bars={regionBars} active={region} onPick={r => { if (placeLocked) { setSheet('paywall'); return; } setRegion(region === r ? 'all' : r); setSelId(null); }} />
             </ChartCard>
           </div>
         </div>

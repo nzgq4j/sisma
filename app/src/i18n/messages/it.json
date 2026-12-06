@@ -130,9 +130,9 @@
   "apply": "Mostra risultati",
   "reset": "Reimposta",
   "ent_free": [
-    "Elenco in diretta degli ultimi 30 giorni",
+    "Elenco in diretta degli ultimi 7 giorni",
     "Mappa 2D e globo 3D",
-    "Ordina e filtra per paese o regione",
+    "Ordina per più recenti, più vicini o più forti",
     "Segnalazioni di scuotimento",
     "Tutta la biblioteca scientifica",
     "1 luogo salvato"
@@ -140,8 +140,8 @@
   "ent_plus": [
     "Notifiche push con la tua magnitudo e il tuo raggio",
     "Fino a 10 luoghi salvati",
-    "Storico completo oltre 30 giorni",
-    "Filtri avanzati: profondità, magnitudo, avvertiti, tsunami",
+    "Storico completo oltre 7 giorni",
+    "Filtri avanzati: luogo, profondità, magnitudo, avvertiti, tsunami",
     "Grafici dei dati sismici in tempo reale in Scienza"
   ],
   "current": "Piano attuale",
