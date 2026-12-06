@@ -20,6 +20,11 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            // Puts the native libraries' symbol tables in the app bundle, so Google Play can make native crash and ANR
+            // reports readable (Play Console warning "not uploaded debug symbols"). The native code comes from
+            // libraries; ones that ship already stripped have no symbols to add. Needs the NDK installed in Android
+            // Studio (SDK Manager › SDK Tools › NDK); without it the build still works and only warns.
+            ndk { debugSymbolLevel 'SYMBOL_TABLE' }
         }
     }
 }
