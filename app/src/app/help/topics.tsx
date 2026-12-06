@@ -118,6 +118,7 @@ export const TOPICS: Topic[] = [
           <ul>
             <li><strong>Move and zoom</strong> with your fingers or mouse, or with the <Ui>+</Ui> and <Ui>−</Ui> buttons. The third button resets the view.</li>
             <li><strong>My location</strong> (the fourth button) zooms to where you are now. The first time, sisma asks for access to your location. A ring round the dot marks your position when another place is chosen in <Ui>Me</Ui>; that choice stays as it is.</li>
+            <li><strong>Double-tap</strong> (or double-click) a spot to zoom in on it, twice as close each time. Pinch, scroll or the <Ui>+</Ui> and <Ui>−</Ui> buttons zoom too; on a computer, Shift and double-click zooms out.</li>
             <li>Zoom in to a region and <strong>city names</strong> appear, in your language, to help you get your bearings. Larger cities come first, names keep clear of the earthquakes, and they give way to the street maps’ own names.</li>
             <li>Zoom in far enough and <strong>street maps</strong> from OpenStreetMap fade in, so you can see exactly where an event was.</li>
             <li><strong>Tap a pin</strong> to see a summary card, then <Ui>Details</Ui> for everything about it.</li>
@@ -157,7 +158,7 @@ export const TOPICS: Topic[] = [
       <>
       <div className={s.pair}>
         <div>
-          <p>The <Ui>Globe</Ui> tab shows the same earthquakes on a 3D Earth. Drag to turn it and pinch or scroll to zoom. Tap a pin for its summary. <Ui>My location</Ui>, under the <Ui>−</Ui> button, turns the globe to where you are now and zooms in (the spin stops so you stay in view).</p>
+          <p>The <Ui>Globe</Ui> tab shows the same earthquakes on a 3D Earth. Drag to turn it and pinch or scroll to zoom. <strong>Double-tap</strong> (or double-click) a place to turn it to the middle and zoom in twice as close. Tap a pin for its summary. <Ui>My location</Ui>, under the <Ui>−</Ui> button, turns the globe to where you are now and zooms in (the spin stops so you stay in view).</p>
           <p>Zoom in and <strong>city names</strong> appear in your language, as on the map, on the side of the globe facing you, clear of the earthquakes and the buttons. You can zoom in close enough to tell apart earthquakes about a kilometre apart, with detailed coastlines; for street maps, use the <Ui>Map</Ui> tab.</p>
           <p>In the <Ui>Filters</Ui> panel’s layers:</p>
           <ul>

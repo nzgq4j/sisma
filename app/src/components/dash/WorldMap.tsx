@@ -243,7 +243,9 @@ export function WorldMap({ quakes, center, selectedId, onSelect, projection = 'e
       const fk = Math.min(mercator ? MAX_K_OUTLINES : 12, Math.max(1, fz));
       start = zoomIdentity.translate(size.w / 2 - fk * fp[0], size.h * (focus.y ?? 0.5) - fk * fp[1]).scale(fk);
     }
-    const sel = select(svg).call(z).on('dblclick.zoom', null).call(z.transform, start);
+    // Double tap (or double click) doubles the zoom around that point; Shift + double click halves it (d3-zoom's own
+    // handler, which also recognises a touch double tap and cancels the browser's double click).
+    const sel = select(svg).call(z).call(z.transform, start);
     return () => { sel.on('.zoom', null); };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- re-apply only when the focus target (key) changes
   }, [size.w, size.h, mercator, sc, worldW, project, focus?.key, tiles]);

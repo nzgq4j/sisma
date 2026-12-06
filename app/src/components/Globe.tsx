@@ -183,7 +183,21 @@ export const Globe = forwardRef<GlobeHandle, Props>(function Globe(props, ref) {
     cv.addEventListener('pointercancel', onCancel);
     cv.addEventListener('pointermove', onMove);
     cv.addEventListener('pointerleave', onLeave);
-    const sel = select(cv).call(z).on('dblclick.zoom', null).call(z.transform, zoomIdentity.scale(memo.k));
+    // Double tap (or double click): turn the tapped point to the centre and double the zoom; Shift + double click halves
+    // it. d3-zoom routes a touch double tap here too, and cancels the browser's own double click. Off the globe, it
+    // only zooms. Uses the same smooth turn as "My location" (instant with reduced motion).
+    const onDouble = (e: MouseEvent | TouchEvent) => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      const at = 'changedTouches' in e ? e.changedTouches[0] : e;
+      if (!at) return;
+      const b = cv.getBoundingClientRect(), x = at.clientX - b.left, y = at.clientY - b.top;
+      const r = proj.rotate(), k1 = Math.max(0.8, Math.min(kMax, memo.k * ('shiftKey' in e && e.shiftKey ? 0.5 : 2)));
+      const [tx, ty] = proj.translate(), ll = Math.hypot(x - tx, y - ty) < proj.scale() ? proj.invert?.([x, y]) : null;
+      const to: [number, number] = ll ? [-ll[0], -Math.max(-85, Math.min(85, ll[1]))] : [r[0], r[1]];
+      to[0] = r[0] + ((((to[0] - r[0]) % 360) + 540) % 360) - 180; // the short way round
+      st.turn = { from: [r[0], r[1]], to, t0: reduced() ? -Infinity : performance.now(), k: [memo.k, k1] };
+    };
+    const sel = select(cv).call(z).on('dblclick.zoom', onDouble).call(z.transform, zoomIdentity.scale(memo.k));
     st.px = 0; st.py = 0; st.pk = memo.k;
     zoomRef.current = { z, el: cv };
     zb = z;
