@@ -86,9 +86,10 @@ export function HelpChrome({ nav: navEn, current, title: titleEn, children }: { 
 
       <footer className={s.footer}>
         <div className={s.footerInner}>
-          <p>{w.footer}</p>
+          <p>{w.warning}</p>
           <span className={s.footerLinks}>
             <Link href="/help">{w.help}</Link>
+            <Link href="/sources">{m.data_sources}</Link>
             <Link href="/privacy">{w.privacy}</Link>
             <Link href="/terms">{w.terms}</Link>
           </span>

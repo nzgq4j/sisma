@@ -93,6 +93,12 @@ export const CARDS = {
     path: '/privacy', image: 'home', alt: 'sisma: live earthquakes worldwide',
     kicker: '', heading: '', sub: '',
   },
+  sources: {
+    title: 'Data sources — sisma',
+    description: 'Where sisma’s earthquakes, felt reports, tsunami messages, sounds, maps and place names come from, with credits and licences.',
+    path: '/sources', image: 'home', alt: 'sisma: live earthquakes worldwide',
+    kicker: '', heading: '', sub: '',
+  },
   terms: {
     title: 'Terms of service — sisma',
     description: 'The terms for using sisma.io, the sisma app and sisma+ subscriptions.',
