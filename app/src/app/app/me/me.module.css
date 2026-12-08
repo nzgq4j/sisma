@@ -34,6 +34,7 @@ div.row { cursor: default; }
 .grow { flex: 1; min-width: 0; }
 .meta { color: var(--ink2); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 55%; }
 .chev { font-size: 20px; color: var(--ink2); }
+.brand { flex: none; display: flex; width: 22px; height: 22px; }
 .check { font-size: 20px; color: var(--violet-text); }
 .accent { color: var(--violet-text); font-weight: 700; }
 .dangerRow, .dangerRow > :global(.ms):first-child { color: var(--warm-text) !important; }
