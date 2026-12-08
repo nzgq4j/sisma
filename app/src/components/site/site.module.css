@@ -27,6 +27,7 @@
 .nav { display: flex; gap: 22px; flex: 1; font-size: 15px; font-weight: 600; flex-wrap: wrap; }
 .site .nav a { color: var(--ink2); }
 .site .nav a:hover { color: var(--violet); }
+@media (max-width: 520px) { .site .nav a.navWide { display: none; } }
 .headerActions { display: flex; gap: 10px; align-items: center; }
 .langSelect { height: 40px; border: 1px solid var(--line); border-radius: 20px; background: #fff; color: var(--ink); padding: 0 10px 0 8px; font: 600 14px var(--font-figtree), Figtree, sans-serif; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .langSelect .ms { font-size: 20px; color: var(--ink2); }

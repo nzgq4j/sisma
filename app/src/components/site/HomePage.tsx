@@ -11,6 +11,7 @@ import science from '@/content/science.json';
 import { MAG_SCALE } from '@/lib/theme';
 import { PRICES, TRIAL_DAYS } from '@/lib/entitlements';
 import { SITE } from '@/lib/site';
+import type { InDepthTeasers } from '@/lib/library-teasers';
 
 const LOCALE_FLAGS = LOCALES as { code: Locale; name: string; flag?: string }[];
 const TONE: Record<string, string> = { violet: styles.toneViolet, mint: styles.toneMint, warm: styles.toneWarm };
@@ -19,9 +20,11 @@ const MAG_STEPS = [...MAG_SCALE].reverse().map(([, fill]) => fill);
 
 const usd = (n: number) => '$' + (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
-export function Home() {
+/** inDepth: the newest In Depth articles in every language, chosen on the server (lib/library-teasers.ts). */
+export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
   const { m, t, locale, setLocale } = useT();
   const w = m.web;
+  const teasers = inDepth.items[locale] ?? inDepth.items.en ?? [];
   // sisma+ is one yearly plan; the line under the price gives the monthly equivalent.
   const annual = PRICES.yearly.usd;
   const price = usd(annual), per = t('per_year');
@@ -38,6 +41,8 @@ export function Home() {
           <nav className={styles.nav}>
             <a href="#features">{w.nav_features}</a>
             <a href="#science">{w.nav_science}</a>
+            {/* Hidden on phones (the section follows Science), so the menu stays on one line there. */}
+            <a href="#in-depth" className={styles.navWide}>{m.library.title}</a>
             <a href="#pricing">{w.nav_pricing}</a>
           </nav>
           <div className={styles.headerActions}>
@@ -103,6 +108,32 @@ export function Home() {
                 <div className={styles.topicBlurb}>{a.intro}</div>
               </Link>
             ))}
+          </div>
+        </section>
+
+        <section id="in-depth" className={styles.section}>
+          <div className={styles.sectionHead}>
+            <h2 className={styles.h2}>{m.library.title}</h2>
+            <p className={styles.sub}>{m.library.sub}</p>
+          </div>
+          <div className={styles.topicGrid}>
+            {teasers.map(a => {
+              return (
+                <Link key={a.id} href={a.href} className={styles.topic} lang={a.lang}>
+                  <div className={styles.topicTop}>
+                    <span className={`${styles.topicIcon} ${TONE[a.tone] ?? styles.toneViolet}`}><span className={styles.ms} aria-hidden="true">{a.icon}</span></span>
+                    <span className={styles.topicNum}>{t('min_read', { n: a.mins })}</span>
+                  </div>
+                  <div className={styles.topicTitle}>{a.title}</div>
+                  <div className={styles.topicBlurb}>{a.dek}</div>
+                </Link>
+              );
+            })}
+          </div>
+          <div className={styles.ctaRow}>
+            <Link href={inDepth.href} className={styles.ctaSecondary}>
+              <span className={styles.ms} aria-hidden="true">menu_book</span>{m.library.all} · {m.library.count.replace('{n}', String(inDepth.count))}
+            </Link>
           </div>
         </section>
 
