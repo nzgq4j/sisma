@@ -1,6 +1,6 @@
 # Project status and handoff
 
-Last updated: 4 December 2026. Read this after CLAUDE.md and README.md: it says where the project stands, what changed
+Last updated: 8 December 2026. Read this after CLAUDE.md and README.md: it says where the project stands, what changed
 recently, what is still open, and how work is done here. Update it when something here stops being true.
 
 ## Where things stand
@@ -21,7 +21,7 @@ recently, what is still open, and how work is done here. Update it when somethin
 - **Database**: Supabase (see README.md). Migrations in `supabase/migrations/` are applied; follow the migration rule in
   CLAUDE.md.
 
-## Recent changes (late Nov – early Dec 2026)
+## Recent changes (late Nov – Dec 2026)
 
 | PR | Change |
 |---|---|
@@ -37,9 +37,17 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #229 | Google Play listing for 1.3 |
 | #230 | Globe: the Spin switch is on by default and remembered on the device once changed (`sisma.globeSpin`) |
 | #233 | Pacific Fire Ribbon share card: sisma.io logo and a violet brand bar |
-| (this PR) | `mobile/store/play-publish.mjs`: store listing text and graphics through the Google Play Developer API (see `mobile/store/listing.md`) |
+| #234 | `mobile/store/play-publish.mjs`: store listing text and graphics through the Google Play Developer API (see `mobile/store/listing.md`) |
+| #236–#240 | iOS notification channel fix, double tap zooms in on map and globe, phones stay in portrait, Android 1.4 (versionCode 7) with releases through the Play API and native debug symbols |
+| #241 | Me: version line at the bottom (app version and build, web version) |
+| #242 | Free plan: 24 hours and 7 days; 30 days and the Place filter need sisma+ |
+| #243 | Store descriptions: sisma+ history beyond 7 days; Place in the advanced filters |
+| #244 | Front page: In Depth section with the newest articles |
+| #245 | Website: social links in the footer; data sources on their own page (`/sources`) |
+| #246 | Me: Follow sisma card (Substack, Instagram, Threads, Bluesky); Threads in the site footer |
+| (this PR) | Front page: Google's official Google Play badge in the reader's language (`public/badges/google-play/`), the Product Hunt badge and a Product Hunt launch section (`components/site/ProductHunt.tsx`); Google Play trademark line in the footer; Product Hunt added to the privacy policy's service providers |
 
-**Android 1.4 (versionCode 7) was sent for review on 6 Dec 2026**, uploaded by hand in Play Console (release notes:
+**Android 1.4 (versionCode 7) is released** (sent for review on 6 Dec 2026), uploaded by hand in Play Console (release notes:
 `mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new
 Android version with the API" section of `mobile/store/listing.md`). From the next build, release bundles carry the
 native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native crash reports.
@@ -47,6 +55,16 @@ native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native cr
 **Native changes in Android 1.4 and waiting for the first iPhone build:** phones stay in portrait
 (`MainActivity.java` for Android phones under 600 dp smallest width; `UISupportedInterfaceOrientations` in iOS
 `Info.plist`); tablets and iPad still rotate. Raise versionCode/versionName and write release notes when releasing.
+
+## Product Hunt launch
+
+- sisma launches on Product Hunt on **Thursday 10 December 2026 at 12:01 AM Pacific** (`SITE.productHunt` in
+  `lib/site.ts`). The launch page (text, gallery, links, first comment) is edited through the Product Hunt connector;
+  changes to a scheduled launch can need the owner's confirmation.
+- The front page shows Product Hunt's badge under the hero buttons and a launch section after the features
+  (`components/site/ProductHunt.tsx`). Until launch time the section gives the date in the reader's language; from then
+  on it says sisma is on Product Hunt, without a new deployment. The badge image is served by Product Hunt (it changes
+  after the launch), which is why the privacy policy lists Product Hunt. Remove both when the launch is no longer news.
 
 ## Push notifications: how they work and what was learned
 
