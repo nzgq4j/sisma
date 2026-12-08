@@ -5,6 +5,7 @@
 // Skeleton status: sign-in, profile, plan, alert settings, language and appearance are live; saved locations are
 // device-only, push delivery (build step 9) and billing (step 8) are not wired yet.
 import Link from 'next/link';
+import { useSocial } from '@/components/site/Social';
 import { usePushDevice } from '@/components/PushDevice';
 import { useAlertRules } from '@/components/alerts/useAlerts';
 import { useEffect, useState } from 'react';
@@ -87,6 +88,7 @@ export default function MePage() {
           </>
         )}
         {!acct.user && acct.ready && <div className={styles.card}><HelpRow /></div>}
+        <Follow />
         <AdminLink />
         <p className={`${styles.disclaimer} ${styles.phoneOnly}`}>{m.web.warning} <a href="/sources" className={styles.privacyLink}>{m.data_sources}</a> · <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
         <VersionLine className={`${styles.disclaimer} ${styles.version} ${styles.phoneOnly}`} />
@@ -117,6 +119,25 @@ function VersionLine({ className }: { className: string }) {
     web && m.acct.version_web.replace('{r}', web),
   ].filter(Boolean);
   return parts.length ? <p className={className}>{parts.join(' · ')}</p> : null;
+}
+
+/** Me → Follow sisma: the newsletter and social accounts (components/site/Social.tsx), opening outside the app. */
+function Follow() {
+  const { m } = useT();
+  const items = useSocial();
+  return (
+    <>
+      <div className={styles.sectionLabel}>{m.web.follow}</div>
+      <div className={styles.card}>
+        {items.map(i => (
+          <a key={i.key} href={i.href} target="_blank" rel="noopener noreferrer" className={styles.row}>
+            <span className={styles.brand}>{i.icon}</span><span className={styles.grow}>{i.name}</span>
+            <span className={`ms ${styles.chev}`} aria-hidden="true">open_in_new</span>
+          </a>
+        ))}
+      </div>
+    </>
+  );
 }
 
 /** Me → Account → Help & support (the /help page; shown to guests too). */

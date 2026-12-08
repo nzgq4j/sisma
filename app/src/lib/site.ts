@@ -9,6 +9,7 @@ export const SITE = {
   social: {
     substack: 'https://substack.com/@sismaapp',
     instagram: 'https://www.instagram.com/sisma_io/',
+    threads: 'https://www.threads.com/@sisma_io',
     bluesky: 'https://bsky.app/profile/sisma.io',
   },
   // Shown in the privacy policy and terms (operator identity, postal address, contacts).
