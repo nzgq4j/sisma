@@ -15,7 +15,7 @@ const ORG_ID = `${SITE_URL}/#organization`, SITE_ID = `${SITE_URL}/#website`;
 export function siteGraph(): Thing[] {
   return [
     { '@type': 'Organization', '@id': ORG_ID, name: 'sisma', url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/icons/icon-512.png`, width: 512, height: 512 },
-      email: 'support@sisma.io' },
+      email: 'support@sisma.io', sameAs: Object.values(SITE.social) },
     { '@type': 'WebSite', '@id': SITE_ID, name: 'sisma', alternateName: 'sisma.io', url: SITE_URL, inLanguage: 'en', publisher: { '@id': ORG_ID },
       description: 'Live earthquakes worldwide on a map and 3D globe, with alerts, felt reports and the science behind them.' },
   ];

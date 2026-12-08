@@ -220,7 +220,7 @@ export function Dashboard() {
           {sel && <QuakeDetail q={sel} onClose={() => setDetailOpen(false)} />}
         </Sheet>
       </div>
-      <p className={styles.disclaimer}>{m.web.footer}</p>
+      <p className={styles.disclaimer}>{m.web.warning} <a href="/sources">{m.data_sources}</a></p>
     </div>
   );
 }

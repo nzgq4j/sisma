@@ -25,5 +25,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...TOPICS.map(t => page(`/help/${t.slug}`, 0.4, 'monthly')),
     page('/privacy', 0.2, 'yearly'),
     page('/terms', 0.2, 'yearly'),
+    page('/sources', 0.2, 'yearly'),
   ];
 }

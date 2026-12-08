@@ -56,7 +56,7 @@ export default function MePage() {
 
         <PlanCard onUpgrade={() => setSheet('paywall')} />
 
-        <p className={`${styles.disclaimer} ${styles.desktopOnly}`}>{m.web.footer} <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
+        <p className={`${styles.disclaimer} ${styles.desktopOnly}`}>{m.web.warning} <a href="/sources" className={styles.privacyLink}>{m.data_sources}</a> · <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
         <VersionLine className={`${styles.disclaimer} ${styles.version} ${styles.desktopOnly}`} />
       </div>
 
@@ -88,7 +88,7 @@ export default function MePage() {
         )}
         {!acct.user && acct.ready && <div className={styles.card}><HelpRow /></div>}
         <AdminLink />
-        <p className={`${styles.disclaimer} ${styles.phoneOnly}`}>{m.web.footer} <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
+        <p className={`${styles.disclaimer} ${styles.phoneOnly}`}>{m.web.warning} <a href="/sources" className={styles.privacyLink}>{m.data_sources}</a> · <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
         <VersionLine className={`${styles.disclaimer} ${styles.version} ${styles.phoneOnly}`} />
       </div>
 

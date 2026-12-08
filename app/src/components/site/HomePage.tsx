@@ -11,6 +11,7 @@ import science from '@/content/science.json';
 import { MAG_SCALE } from '@/lib/theme';
 import { PRICES, TRIAL_DAYS } from '@/lib/entitlements';
 import { SITE } from '@/lib/site';
+import { SocialLinks } from '@/components/site/Social';
 import type { InDepthTeasers } from '@/lib/library-teasers';
 
 const LOCALE_FLAGS = LOCALES as { code: Locale; name: string; flag?: string }[];
@@ -189,12 +190,20 @@ export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
       </main>
 
       <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <span className={styles.footerMark}>sisma<span>.io</span></span>
-          <p className={styles.footerText}>{w.footer}</p>
-          <Link href="/privacy" className={styles.footerLink}>{w.privacy}</Link>
-          <Link href="/terms" className={styles.footerLink}>{w.terms}</Link>
-          <Link href="/help" className={styles.footerLink}>{w.help}</Link>
+        <div className={`${styles.footerInner} ${styles.footerStack}`}>
+          <div className={styles.footerRow}>
+            <span className={styles.footerMark}>sisma<span>.io</span></span>
+            <SocialLinks label={w.follow} />
+          </div>
+          <div className={styles.footerRow}>
+            <p className={styles.footerText}>{w.warning}</p>
+            <span className={styles.footerLinks}>
+              <Link href="/sources" className={styles.footerLink}>{m.data_sources}</Link>
+              <Link href="/privacy" className={styles.footerLink}>{w.privacy}</Link>
+              <Link href="/terms" className={styles.footerLink}>{w.terms}</Link>
+              <Link href="/help" className={styles.footerLink}>{w.help}</Link>
+            </span>
+          </div>
         </div>
       </footer>
     </div>
