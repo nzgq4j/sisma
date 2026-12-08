@@ -68,15 +68,16 @@ export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
             <div className={styles.tag}><span className={styles.tagDot} />{t('app_tag')}</div>
             <h1 className={styles.h1}>{w.hero_h}</h1>
             <p className={styles.lead}>{w.hero_p}</p>
-            <div className={styles.ctaRow}>
+            {/* One row: Open the app, Google Play and Product Hunt, all the same height (they wrap on narrow screens). */}
+            <div className={`${styles.ctaRow} ${styles.heroCtas}`}>
               <Link href={SITE.appPath} className={styles.ctaPrimary}><span className={styles.ms} aria-hidden="true">open_in_new</span>{w.open_app}</Link>
               <a href={SITE.playUrl} className={styles.playBadge}>
                 {/* Google's official badge in the reader's language (public/badges/google-play/<locale>.png). */}
                 {/* eslint-disable-next-line @next/next/no-img-element -- small bundled PNG */}
-                <img src={`/badges/google-play/${locale}.png`} alt={w.play} width={181} height={54} />
+                <img src={`/badges/google-play/${locale}.png`} alt={w.play} width={141} height={42} />
               </a>
+              <PhBadge />
             </div>
-            <PhBadge />
             <div className={styles.magScale} aria-hidden="true">
               <span className={styles.magLabel} style={{ marginRight: 6 }}>M</span>
               {MAG_STEPS.map(c => <span key={c} className={styles.magBar} style={{ background: c }} />)}

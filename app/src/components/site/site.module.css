@@ -171,3 +171,11 @@
   .phCard { padding: 18px; }
   .site a.phCta { padding: 0 16px; font-size: 15px; }
 }
+/* Hero row: the three calls to action share one height so they fit on one line beside the phone preview. */
+.heroCtas { gap: 10px; align-items: center; }
+.heroCtas a.ctaPrimary { height: 42px; border-radius: 21px; padding: 0 18px; font-size: 15px; gap: 6px; }
+.heroCtas .ctaPrimary .ms { font-size: 19px; }
+.site .heroCtas a.playBadge { height: 42px; border-radius: 8px; }
+.heroCtas .playBadge img { height: 42px; }
+.site .heroCtas a.phBadge { align-self: center; border-radius: 8px; }
+.heroCtas .phBadge img { width: auto; height: 42px; }
