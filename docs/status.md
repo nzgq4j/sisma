@@ -61,7 +61,8 @@ native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native cr
 - sisma launches on Product Hunt on **Thursday 10 December 2026 at 12:01 AM Pacific** (`SITE.productHunt` in
   `lib/site.ts`). The launch page (text, gallery, links, first comment) is edited through the Product Hunt connector;
   changes to a scheduled launch can need the owner's confirmation.
-- The front page shows Product Hunt's badge under the hero buttons and a launch section after the features
+- The front page shows Product Hunt's badge in one row with the hero buttons (Open the app, Google Play; it wraps
+  below them on narrow screens) and a launch section after the features
   (`components/site/ProductHunt.tsx`). Until launch time the section gives the date in the reader's language; from then
   on it says sisma is on Product Hunt, without a new deployment. The badge image is served by Product Hunt (it changes
   after the launch), which is why the privacy policy lists Product Hunt. Remove both when the launch is no longer news.
