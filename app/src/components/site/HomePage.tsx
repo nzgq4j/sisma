@@ -1,6 +1,8 @@
 'use client';
 // Public overview website. Spec: design/Sisma Website.dc.html
 // (header, hero with live app, features, science, pricing (one yearly plan), languages, footer).
+// Added since: the Google Play badge and Product Hunt badge in the hero, the Product Hunt launch section after the
+// features (components/site/ProductHunt.tsx), In Depth, and the Google Play trademark line in the footer.
 import Link from 'next/link';
 import { useT, LOCALES, type Locale } from '@/i18n/I18nProvider';
 import { AppPreview } from '@/components/site/AppPreview';
@@ -12,6 +14,7 @@ import { MAG_SCALE } from '@/lib/theme';
 import { PRICES, TRIAL_DAYS } from '@/lib/entitlements';
 import { SITE } from '@/lib/site';
 import { SocialLinks } from '@/components/site/Social';
+import { PhBadge, PhLaunch } from '@/components/site/ProductHunt';
 import type { InDepthTeasers } from '@/lib/library-teasers';
 
 const LOCALE_FLAGS = LOCALES as { code: Locale; name: string; flag?: string }[];
@@ -67,8 +70,13 @@ export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
             <p className={styles.lead}>{w.hero_p}</p>
             <div className={styles.ctaRow}>
               <Link href={SITE.appPath} className={styles.ctaPrimary}><span className={styles.ms} aria-hidden="true">open_in_new</span>{w.open_app}</Link>
-              <a href={SITE.playUrl} className={styles.ctaSecondary}><span className={styles.ms} aria-hidden="true">android</span>{w.play}</a>
+              <a href={SITE.playUrl} className={styles.playBadge}>
+                {/* Google's official badge in the reader's language (public/badges/google-play/<locale>.png). */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- small bundled PNG */}
+                <img src={`/badges/google-play/${locale}.png`} alt={w.play} width={181} height={54} />
+              </a>
             </div>
+            <PhBadge />
             <div className={styles.magScale} aria-hidden="true">
               <span className={styles.magLabel} style={{ marginRight: 6 }}>M</span>
               {MAG_STEPS.map(c => <span key={c} className={styles.magBar} style={{ background: c }} />)}
@@ -92,6 +100,8 @@ export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
             </div>
           ))}
         </section>
+
+        <PhLaunch />
 
         <section id="science" className={styles.section}>
           <div className={styles.sectionHead}>
@@ -204,6 +214,7 @@ export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
               <Link href="/help" className={styles.footerLink}>{w.help}</Link>
             </span>
           </div>
+          <p className={styles.footerNote}>{w.play_tm}</p>
         </div>
       </footer>
     </div>

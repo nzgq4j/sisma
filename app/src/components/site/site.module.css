@@ -5,6 +5,8 @@
   --bg: #F6F4FC; --surface: #FFFFFF; --surface2: #EFECF8; --ink: #1B1530; --ink2: #5E587A; --line: #E4E0F0;
   --violet: #6C4BF4; --on-violet: #FFFFFF; --violet-soft: #ECE7FF; --violet-text: #5A38E0;
   --mint: #2CCB9A; --mint-soft: #D9F7EC; --mint-text: #0A7558; --warm-soft: #FFE9E1; --warm-text: #B3401F; --scrim: rgba(27, 21, 48, .42);
+  /* Product Hunt launch: Product Hunt's orange (#FF6154) for its logo, deeper shades where white text sits on it (WCAG AA). */
+  --ph-soft: #FFEDEA; --ph-line: #FFD3CD; --ph-text: #B8321F; --ph-deep: #CC3D26; --ph-deeper: #B3341F;
   color-scheme: light;
 }
 /* .lightVars carries the palette to pieces rendered outside .site (the language sheet is portalled to <body>). */
@@ -139,3 +141,33 @@
 .site a.followLink:hover { border-color: var(--violet); color: var(--ink); }
 .followLink svg { flex: none; }
 .footerText { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink2); max-width: 720px; }
+
+/* Google Play badge (Google's official artwork, never restyled) and Product Hunt launch */
+.site a.playBadge { display: inline-flex; align-items: center; height: 54px; border-radius: 10px; }
+.playBadge img { display: block; height: 54px; width: auto; }
+.site a.playBadge:focus-visible, .site a.phBadge:focus-visible, .site a.phCta:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+.site a.phBadge { display: inline-flex; align-self: flex-start; border-radius: 10px; transition: transform .15s ease, box-shadow .15s ease; }
+.phBadge img { display: block; width: 250px; height: 54px; }
+.site a.phBadge:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255, 97, 84, .22); }
+.phLaunch { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 28px 40px; align-items: center;
+  background: linear-gradient(135deg, var(--ph-soft) 0%, var(--surface) 70%); border: 1px solid var(--ph-line); border-radius: 32px; padding: clamp(24px, 4vw, 44px); }
+.phTag { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 14px; font-weight: 800; color: var(--ph-text);
+  background: var(--surface); border: 1px solid var(--ph-line); padding: 6px 12px 6px 8px; border-radius: 16px; }
+.phCard { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 20px;
+  box-shadow: 0 18px 48px rgba(27, 21, 48, .08); max-width: 500px; width: 100%; justify-self: center; box-sizing: border-box; }
+.phCardHead { display: flex; align-items: center; gap: 14px; }
+.phCardHead svg:first-child { border-radius: 16px; }
+.phCardText { flex: 1; min-width: 0; }
+.phName { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -.015em; }
+.phTagline { margin: 4px 0 0; font-size: 15px; line-height: 1.4; color: var(--ink2); }
+.site a.phCta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 22px; border-radius: 25px;
+  background: var(--ph-deep); color: #fff; font: 800 16px var(--font-figtree), Figtree, sans-serif; text-align: center; }
+.site a.phCta:hover { background: var(--ph-deeper); color: #fff; }
+.phCta .ms { font-size: 20px; }
+.footerNote { margin: 0; font-size: 12px; line-height: 1.5; color: var(--ink2); }
+/* Phones: less nesting padding so the button label stays on one line in every language. */
+@media (max-width: 480px) {
+  .phLaunch { padding: 22px 16px; border-radius: 28px; }
+  .phCard { padding: 18px; }
+  .site a.phCta { padding: 0 16px; font-size: 15px; }
+}
