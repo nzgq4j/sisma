@@ -47,8 +47,9 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #246 | Me: Follow sisma card (Substack, Instagram, Threads, Bluesky); Threads in the site footer |
 | #247 | Front page: Google's official Google Play badge in the reader's language (`public/badges/google-play/`), the Product Hunt badge and a Product Hunt launch section (`components/site/ProductHunt.tsx`); Google Play trademark line in the footer; Product Hunt added to the privacy policy's service providers |
 | #248 | Front page: Open the app, Google Play and Product Hunt in one row |
-| (this PR) | Map and Globe: choosing a Place in the filters zooms the map to its earthquakes and turns the globe to face them (as the desktop Overview already did); help updated in all 10 languages |
-| (this PR) | Me: Delete account moved to a Danger Zone section at the bottom of the page, below a dividing line (`acct.danger_zone`, 10 languages); help steps and the `me` / `delete` screenshots retaken in both themes and all languages |
+| #249 | Map and Globe: choosing a Place in the filters zooms the map to its earthquakes and turns the globe to face them (as the desktop Overview already did); help updated in all 10 languages |
+| #249 | Me: Delete account moved to a Danger Zone section at the bottom of the page, below a dividing line (`acct.danger_zone`, 10 languages); help steps and the `me` / `delete` screenshots retaken in both themes and all languages |
+| (this PR) | Me: the Danger Zone title is centred between red dashed lines (replaces the grey dividing line); `me` help screenshots retaken |
 
 **Android 1.4 (versionCode 7) is released** (sent for review on 6 Dec 2026), uploaded by hand in Play Console (release notes:
 `mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new
