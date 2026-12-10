@@ -11,7 +11,7 @@ import { geoEqualEarth, geoGraticule10, geoPath, type GeoProjection } from 'd3-g
 import type { Feature, LineString, Polygon } from 'geojson';
 import { LAND, SPHERE } from '@/lib/world-data';
 import { corridorRing, routeLine } from '@/lib/ribbon/geo';
-import { depthColour, markerRadius, type RibbonQuake } from '@/lib/ribbon/shared';
+import { quakeColour, markerRadius, type RibbonQuake } from '@/lib/ribbon/shared';
 import type { RibbonVolcano } from '@/lib/ribbon/volcanoes';
 import styles from './ribbon.module.css';
 
@@ -104,7 +104,7 @@ export default function RibbonMap({ view, corridor, quakes, volcanoes, selected,
       const xy = p([q.lon, q.lat]);
       if (!xy) continue;
       g.beginPath(); g.arc(xy[0], xy[1], Math.max(1.4, markerRadius(q.mag) * 0.55), 0, Math.PI * 2);
-      g.fillStyle = depthColour(q.depth); g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1;
+      g.fillStyle = quakeColour(q.mag); g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1;
     }
     for (const v of reported) {
       const xy = p([v.lon, v.lat]);

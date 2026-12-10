@@ -17,7 +17,7 @@ exaggerated relief), step 4 (a 3D view of a stretch of the ribbon), a share card
 | `app/src/lib/ribbon/route.json` | The reference route: 167 points, 39,460 km, each with its WGS84 distance along the route and its subregion. |
 | `app/src/lib/ribbon/transform.ts` | `toRibbon(lat, lon)` → distance along the route and signed distance from it; `fromRibbon(x, y)` reverses it; the corridor; the region layout. Server only. |
 | `app/src/lib/ribbon/feed.ts` | Reads the USGS summary feeds (GeoJSON + CSV) into ribbon earthquakes. Server only. |
-| `app/src/lib/ribbon/shared.ts` | Response format, depth colours, marker size and opacity, poll interval (shared by API and page). |
+| `app/src/lib/ribbon/shared.ts` | Response format, marker colour (magnitude) and depth classes, marker size and opacity, poll interval (shared by API and page). |
 | `app/src/app/api/science/ribbon/route.ts` | The API: plan check, hourly cached download per period, magnitude filter. |
 | `app/src/components/science/FireRibbon.tsx` | The page: controls, status, the plot, key, details, largest list, notes. |
 | `app/src/components/science/Ribbon3D.tsx` | The 3D view (Three.js, loaded only when someone opens it). |
@@ -136,12 +136,17 @@ inside; widening the far side to 900 km adds only 5. The 18 outside belong to ar
 
 ## Drawing
 
-- **Depth colours** (from the brief): 0–10 km red `#DE3B3B`, 10–35 orange `#FF8A2A`, 35–70 amber `#FFE066`, 70–150
+- **Colour: magnitude** (since 10 December 2026; `quakeColour` in `lib/ribbon/shared.ts`): the app's magnitude bands,
+  the `MAG_SCALE` fills the maps use in dark mode (every ribbon canvas is dark): below M3 mint `#86DCC4`, M3 yellow
+  `#F7CF4A`, M4 orange `#FFA94D`, M5 coral `#FF7A59`, M6 red `#EE4266`, M7+ magenta `#B5179E`. Size also shows
+  magnitude, and depth is the vertical position. Used by the profile, the 3D view, the ribbon's map, the lists, search,
+  the key and the share card.
+- **Depth colours** (from the brief; until 10 December 2026 they coloured the markers, now only the analysis's depth
+  distribution): 0–10 km red `#DE3B3B`, 10–35 orange `#FF8A2A`, 35–70 amber `#FFE066`, 70–150
   cyan `#2FC9D8`, 150–300 blue `#3D7BFF`, 300–500 violet `#B7A1FF`, over 500 deep purple `#A23FE0`. Checked with the
   dataviz palette validator on the panel colour `#0E1526`: colour-vision separation between neighbouring classes passes
   (worst ΔE 14.0, protanopia), normal-vision separation passes (worst 17.8), contrast passes. The lightness-band check
-  fails, as it must for seven fixed hues from red to purple; depth is also the vertical position, so colour is never the
-  only cue.
+  fails, as it must for seven fixed hues from red to purple.
 - **Size**: radius = 0.8 + 1.2 × 1.45^(M − 2.5) px, bounded to 1.5–11 px (M3 ≈ 2.2, M5 ≈ 3.8, M7 ≈ 7.2).
 - **Opacity**: 1 for the last 24 hours (the last hour in the 24-hour view), then fading linearly to 0.35 at the start
   of the period.
@@ -239,7 +244,7 @@ height (see Earthquakes); the chart draws both from one sea-level line and says 
 route, z = distance across it (700 km behind the arc to 400 km on the Pacific side, the earthquake corridor), y =
 height and depth. All three use the same scale (1 unit = 1 km), so the block is long and thin and nothing is stretched
 except land heights in *Exaggerated ×10* (the sea floor is never stretched). Earthquakes are spheres at their route position and reported depth (size
-from magnitude, colour from the depth classes, faded with age, as in the profile); volcanoes are cones at their
+from magnitude, colour from the magnitude bands, faded with age, as in the profile); volcanoes are cones at their
 catalogue summit elevation (land × the relief factor, submarine at true depth; at sea level when terrain is off). The depth grid has a line every
 100 km down to 700 km.
 
@@ -356,7 +361,7 @@ first published, and the cached pieces follow the catalogue within a week.
 **Map**: below the views, an Equal Earth map centred on 170° W and fitted to the route (world-atlas 1:110m land, the
 same outlines as the app's other maps). It shows the route, the stretch the ribbon is showing (the profile's visible
 range as it scrolls and zooms, or the 3D window) as an amber band covering the corridor (400 km on the Pacific side,
-700 km behind the arc) with the route through it in white, the earthquakes the views show (depth colours, at their
+700 km behind the arc) with the route through it in white, the earthquakes the views show (magnitude colours, at their
 catalogue latitude and longitude, so they sit where they really are, not on the route), and the volcanoes in this
 week's report (coloured triangles; plain in history mode, where they are not shown). A tap within 16 px selects the
 nearest reported volcano, else the nearest earthquake; the ribbon selects it too and moves to it. A selection made on
@@ -452,9 +457,9 @@ the page, so nothing new is requested and the sisma+ data goes only where the pe
 whole route as one ribbon folded into four rows (left to right, back, and so on, with arrows at the folds), from the
 southern Andes (top left) to New Zealand (bottom left): region names above each row; the highest ground near the route
 above the line and the deepest sea floor below it (both ×20, stated on the card); the period's earthquakes as glowing
-dots by depth class and magnitude, faded with age as on the page; the volcanoes in this week's Smithsonian / USGS report
+dots coloured and sized by magnitude (magnitude key in the footer), faded with age as on the page; the volcanoes in this week's Smithsonian / USGS report
 as coloured triangles; the largest earthquake ringed and labelled. Header: earthquake count, largest magnitude, number
-of reported volcanoes. Footer: depth key, how to read it, sources, and the "not an official warning service" line. The
+of reported volcanoes. Footer: magnitude colour key, how to read it, sources, and the "not an official warning service" line. The
 card always shows all three layers, whatever the page's layer switches.
 
 The post text (period, count, filter, largest event, hashtag, link to the page) and the image description (what the

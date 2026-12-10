@@ -2,6 +2,8 @@
 // the API (lib/ribbon/feed.ts) and the page (components/science/FireRibbon.tsx).
 
 export type Period = 'hour' | 'day' | 'week' | 'month';
+import { MAG_SCALE, magColor } from '@/lib/theme';
+
 export const PERIODS: Period[] = ['hour', 'day', 'week', 'month'];
 export const PERIOD_MS: Record<Period, number> = { hour: 3_600_000, day: 86_400_000, week: 7 * 86_400_000, month: 30 * 86_400_000 };
 /** Minimum magnitudes the page offers; 0 = every earthquake in the feed. */
@@ -56,7 +58,8 @@ export interface RibbonResponse {
 }
 
 /** Depth classes (upper bounds, km) and their colours, from the brief; checked for colour-vision separation on the
- * ribbon's dark panel (docs/fire-ribbon.md). Depth is also the vertical position, so colour is never the only cue. */
+ * ribbon's dark panel (docs/fire-ribbon.md). Used for the analysis's depth distribution; earthquake markers are coloured
+ * by magnitude (quakeColour). */
 export const DEPTH_BANDS: { max: number; color: string }[] = [
   { max: 10, color: '#DE3B3B' }, // red
   { max: 35, color: '#FF8A2A' }, // orange
@@ -68,6 +71,12 @@ export const DEPTH_BANDS: { max: number; color: string }[] = [
 ];
 export const depthBand = (km: number) => DEPTH_BANDS.findIndex(b => km < b.max);
 export const depthColour = (km: number) => DEPTH_BANDS[depthBand(km)].color;
+/** Earthquake marker colour on the ribbon (profile, 3D, map, lists, share card): the app's magnitude bands, as the
+ *  MAG_SCALE fills used by the maps in dark mode (every ribbon canvas is dark). Size shows magnitude too; depth is the
+ *  position, so colour is never the only cue. */
+export const quakeColour = (mag: number | null) => magColor(mag ?? 0).fill;
+/** The magnitude bands for keys, smallest first: colour and label (< M3, M3 … M6, M7+). */
+export const MAG_KEY = [...MAG_SCALE].reverse().map(([min, fill], i) => ({ color: fill, label: i === 0 ? '< M3' : min === 7 ? 'M7+' : `M${min}` }));
 
 /** Marker radius (CSS px) from magnitude: grows by 45% per magnitude unit, from 1.5 px (M2.5 and below) to 11 px. */
 export const markerRadius = (mag: number | null) => Math.max(1.5, Math.min(11, 0.8 + 1.2 * 1.45 ** ((mag ?? 0) - 2.5)));

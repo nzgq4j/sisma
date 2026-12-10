@@ -17,7 +17,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { useT } from '@/i18n/I18nProvider';
 import { useAccount } from '@/components/Account';
 import {
-  GRID_Y0_KM, GRID_Y1_KM, sceneZ, depthColour, markerRadius, markerOpacity, reliefHeight,
+  GRID_Y0_KM, GRID_Y1_KM, sceneZ, quakeColour, markerRadius, markerOpacity, reliefHeight,
   type Period, type RibbonQuake, type Terrain3DResponse,
 } from '@/lib/ribbon/shared';
 import type { RibbonVolcano } from '@/lib/ribbon/volcanoes';
@@ -320,7 +320,7 @@ export default function Ribbon3D({ centre, span, quakes, frame, volcanoes, showT
         const r = markerRadius(q.mag) * 4 * scale * (q.id === selected ? 1.7 : 1) * markRef.current;
         o.position.set(q.x - centre, -q.depth, Z(q.y)); o.scale.setScalar(r); o.updateMatrix();
         m.setMatrixAt(i, o.matrix);
-        c.set(q.id === selected ? '#FFFFFF' : depthColour(q.depth)).lerp(bg, 1 - markerOpacity(now - q.time, period));
+        c.set(q.id === selected ? '#FFFFFF' : quakeColour(q.mag)).lerp(bg, 1 - markerOpacity(now - q.time, period));
         m.setColorAt(i, c);
       });
       group.add(m); t.quakeMesh = m; t.quakeIds = inWindow.map(q => q.id);

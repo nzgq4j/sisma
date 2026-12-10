@@ -15,7 +15,7 @@ import { canShareNatively, shareFileNatively, shareTextNatively } from '@/lib/na
 import { postWithLink } from '@/lib/share-text';
 import { EARTHQUAKE_PATH } from '@/components/logo-path';
 import {
-  DEPTH_BANDS, depthColour, markerOpacity, markerRadius,
+  MAG_KEY, quakeColour, markerOpacity, markerRadius,
   type MinMag, type Period, type RibbonQuake, type RibbonResponse, type TerrainResponse,
 } from '@/lib/ribbon/shared';
 import type { RibbonVolcano } from '@/lib/ribbon/volcanoes';
@@ -177,11 +177,11 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
     g.restore();
   }
 
-  // Earthquakes: small first, so the large ones sit on top; each glows in its depth colour.
+  // Earthquakes: small first, so the large ones sit on top; each glows in its magnitude colour.
   const order = [...quakes].sort((p, q) => (p.mag ?? 0) - (q.mag ?? 0));
   for (const q of order) {
     const row = rows[rowOf(q.x, d.lengthKm)], x = sx(row, q.x), y = sea(row.r) + q.depth * kmPx, r = markerRadius(q.mag) * 1.35;
-    const col = depthColour(q.depth);
+    const col = quakeColour(q.mag);
     g.save(); g.globalAlpha = markerOpacity(a.now - q.time, a.period);
     g.shadowColor = col; g.shadowBlur = r * 2.2;
     g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = col; g.fill();
@@ -198,12 +198,12 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
     g.textBaseline = 'alphabetic';
   }
 
-  // Footer: depth key, how to read it, sources and the disclaimer.
+  // Footer: magnitude colour key, how to read it, sources and the disclaimer.
   let fy = ROWS_TOP + rows.length * PITCH + 12;
   g.font = `700 19px ${family}`;
-  const keyW = (W - PAD * 2) / DEPTH_BANDS.length;
-  DEPTH_BANDS.forEach((b, i) => {
-    const x = PAD + i * keyW, lab = i === DEPTH_BANDS.length - 1 ? `> ${fmt.depth(DEPTH_BANDS[i - 1].max)}` : `< ${fmt.depth(b.max)}`;
+  const keyW = (W - PAD * 2) / MAG_KEY.length;
+  MAG_KEY.forEach((b, i) => {
+    const x = PAD + i * keyW, lab = b.label;
     g.save(); g.shadowColor = b.color; g.shadowBlur = 10; g.fillStyle = b.color; g.beginPath(); g.arc(x + 9, fy, 8, 0, Math.PI * 2); g.fill(); g.restore();
     g.fillStyle = MUTED; g.textBaseline = 'middle'; fit(g, lab, keyW - 30, 19, 700, family); g.fillText(lab, x + 24, fy + 1);
   });
