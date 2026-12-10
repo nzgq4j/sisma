@@ -223,10 +223,12 @@ The trench is on the left (Pacific) side of the route except at Papua New Guinea
 lies on the other side.
 
 **Relief modes** (brief §5): *True scale* uses the depth axis's scale for heights too (1 km of height = 1 km of depth);
-*Exaggerated ×10* multiplies land heights (above sea level) by 10; the sea floor stays at true scale, like earthquake
-depths, so the stretch never draws an earthquake above the sea floor (`reliefHeight`, lib/ribbon/shared.ts; profile, 3D
-and share card, whose land factor is ×20). Until 10 December 2026 the sea floor was stretched too, which put shallow
-subduction earthquakes above a trench drawn 70 km deep. The factor is written on the chart ("Land ×10") and in the key.
+*Exaggerated ×10* multiplies heights by 10. In the profile that includes the sea floor, so the trenches show (at true
+scale a 7 km trench is about 3 px on the 700 km axis); the factor is written on the chart ("Heights ×10") and the key
+says heights and sea-floor depths are stretched. The 3D view and the share card (land ×20) stretch land only and keep
+the sea floor at true scale (`reliefHeight`, lib/ribbon/shared.ts), so a shallow earthquake is never drawn above a
+trench surface stretched to 70 km; their key line (key_relief_3d) says so. The profile went land-only too on
+10 December 2026 (#255) and had its sea floor stretch restored the same day, because the trenches disappeared.
 Earthquake depths always use the depth axis and are never adjusted for the terrain above them. Depth reference:
 terrain is relative to EGM2008; USGS depths may be relative to the geoid, mean sea level or the stations' average
 height (see Earthquakes); the chart draws both from one sea-level line and says so.

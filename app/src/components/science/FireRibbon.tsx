@@ -28,7 +28,7 @@ import {
 import { MAX_SPAN_DAYS, type DepthFilter } from '@/lib/ribbon/history';
 import type { RibbonVolcano, VolcanoResponse, VolcanoStatus } from '@/lib/ribbon/volcanoes';
 import {
-  DEPTH_BANDS, GROUPS, MIN_MAGS, PERIODS, PERIOD_MS, POLL_MS, RELIEF, STALE_MS, depthColour, fromRow, markerOpacity, markerRadius, reliefHeight,
+  DEPTH_BANDS, GROUPS, MIN_MAGS, PERIODS, PERIOD_MS, POLL_MS, RELIEF, STALE_MS, depthColour, fromRow, markerOpacity, markerRadius,
   type GroupId, type MinMag, type Period, type Relief, type RibbonQuake, type RibbonResponse, type TerrainResponse,
 } from '@/lib/ribbon/shared';
 
@@ -342,7 +342,7 @@ export function FireRibbonPage() {
               <div className={styles.dashSide}>
               <RibbonSearch open={searching} onClose={() => setSearching(false)} quakes={history ? hAll : liveQuakes} volcanoes={volcanoes}
                 onPickQuake={showQuake} onPickVolcano={showVolcano} when={when} />
-              <div className={styles.tile}><Key volcanoes={vst.s === 'ready'} terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]} /></div>
+              <div className={styles.tile}><Key volcanoes={vst.s === 'ready'} terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]} view={view} /></div>
               {quakes.length === 0 && <p className={data.status}>{k.none}</p>}
               {selected && <Detail q={selected} onClose={() => setSel(null)} when={when} />}
               {selectedV && <VolcanoDetail v={selectedV} onClose={() => setSelV(null)} />}
@@ -539,7 +539,7 @@ function Tri({ colour, size = 12 }: { colour: string; size?: number }) {
   return <svg width={size} height={size} viewBox="0 0 12 12" aria-hidden="true" className={styles.tri}><path d="M6 1 11 11H1Z" fill={colour} stroke="#0B1220" strokeWidth="1" /></svg>;
 }
 
-function Key({ volcanoes, terrain, relief }: { volcanoes: boolean; terrain: TerrainResponse | null; relief: number }) {
+function Key({ volcanoes, terrain, relief, view }: { volcanoes: boolean; terrain: TerrainResponse | null; relief: number; view: '2d' | '3d' }) {
   const { m, nf } = useT();
   const k = m.ribbon;
   const dist = useDistance();
@@ -577,7 +577,7 @@ function Key({ volcanoes, terrain, relief }: { volcanoes: boolean; terrain: Terr
           <span><i className={styles.seaSwatch} aria-hidden="true" />{k.key_sea.replace('{n}', dist.dist(terrain.params.trenchBandKm))}</span>
         </p>
       )}
-      <p className={styles.keyNote}>{k.key_age} {k.key_scale}{terrain ? ` ${relief === 1 ? k.key_relief_1 : k.key_relief_n.replace('{n}', nf.format(relief))}` : ''}</p>
+      <p className={styles.keyNote}>{k.key_age} {k.key_scale}{terrain ? ` ${relief === 1 ? k.key_relief_1 : (view === '3d' ? k.key_relief_3d : k.key_relief_n).replace('{n}', nf.format(relief))}` : ''}</p>
     </div>
   );
 }
@@ -771,9 +771,10 @@ function Plot({ d, quakes, volcanoes, terrain, relief, period, fresh, selected, 
     const kmPerPx = (xMax - xMin) / plotW;
     onView(xMin + scroll * kmPerPx, xMin + (scroll + Math.max(1, width - GUTTER - RIGHT_PAD)) * kmPerPx);
   }, [onView, width, plotW, scroll, xMin, xMax]);
-  /** Screen y of a height in metres (negative = below sea level), on the depth axis's scale: land × the relief factor,
-   * the sea floor at true scale (reliefHeight), so no earthquake is drawn above the sea floor by the stretch. */
-  const ey = useCallback((m: number) => TOP - (reliefHeight(m, relief) / 1000) * ((H - TOP - BOTTOM) / depthMax), [relief, depthMax]);
+  /** Screen y of a height in metres (negative = below sea level), on the depth axis's scale times the relief factor.
+   * The profile stretches the sea floor too, so the trenches show (at true scale a 7 km trench is about 3 px); the 3D
+   * view and the share card stretch land only (reliefHeight). The key says which. */
+  const ey = useCallback((m: number) => TOP - (m / 1000) * relief * ((H - TOP - BOTTOM) / depthMax), [relief, depthMax]);
   /** Highest ground (crest profile) at a route position, metres, or null. */
   const crestAt = useCallback((x: number) => {
     if (!terrain) return null;
