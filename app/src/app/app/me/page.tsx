@@ -88,7 +88,7 @@ export default function MePage() {
         <AdminLink />
         <p className={`${styles.disclaimer} ${styles.phoneOnly}`}>{m.web.warning} <a href="/sources" className={styles.privacyLink}>{m.data_sources}</a> · <a href="/privacy" className={styles.privacyLink}>{m.web.privacy}</a> · <a href="/terms" className={styles.privacyLink}>{m.web.terms}</a></p>
         <VersionLine className={`${styles.disclaimer} ${styles.version} ${styles.phoneOnly}`} />
-        {/* Danger Zone: deleting the account, last on the page below a dividing line, outlined in red. */}
+        {/* Danger Zone: deleting the account, last on the page; the title between red dashed lines, the card outlined in red. */}
         {acct.user && (
           <section className={styles.dangerZone} aria-labelledby="danger-zone">
             <h2 id="danger-zone" className={`${styles.sectionLabel} ${styles.dangerLabel}`}>{a.danger_zone}</h2>
