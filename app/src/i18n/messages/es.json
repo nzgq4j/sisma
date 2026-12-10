@@ -1068,8 +1068,6 @@
     "cam_top": "Desde arriba",
     "chart_label_3d": "Vista 3D de {n} sismos entre {a} y {b} a lo largo de la ruta, con relieve y profundidad.",
     "hint_3d": "Arrastra para girar, o para desplazar con Mover activado; pellizca o desplaza para acercar; toca un punto o triángulo para ver detalles.",
-    "drag_mode": "Arrastrar",
-    "drag_turn": "Girar",
     "drag_move": "Mover",
     "reset_view": "Restablecer vista",
     "prev": "Retroceder por la ruta",

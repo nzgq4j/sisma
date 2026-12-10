@@ -7,7 +7,9 @@
 // heights × the relief factor and the sea floor at true scale (reliefHeight); earthquakes sit at their own position across
 // the route and their reported depth (never exaggerated), so none is drawn above the sea floor by the stretch; volcanoes
 // at their catalogued summit height. Drag turns the block (Move: slides it; two fingers, right-drag and Shift-drag
-// always slide it); Reset view goes back to the camera's starting view. Cameras: oblique (perspective), section (orthographic,
+// always slide it). Each view starts framed on the window's earthquakes (lib/ribbon/frame.ts; the whole block when there
+// are fewer than 3) and Reset view goes back to that. The tools sit on the view: the three views, Move and Reset view at
+// the top left; search and full screen (when the page passes them) and the compass at the top right. Cameras: oblique (perspective), section (orthographic,
 // looking along the route: distance across vs depth) and top (orthographic, from above).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
@@ -19,6 +21,7 @@ import {
   type Period, type RibbonQuake, type Terrain3DResponse,
 } from '@/lib/ribbon/shared';
 import type { RibbonVolcano } from '@/lib/ribbon/volcanoes';
+import { frameBox, type FrameBox } from '@/lib/ribbon/frame';
 import styles from './ribbon.module.css';
 
 export type Camera3D = 'oblique' | 'section' | 'top';
@@ -72,22 +75,49 @@ function useTerrainWindow(x0: number, x1: number) {
   return st?.key === key ? st : null;
 }
 
-export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain, relief, camera, period, now, selected, selectedV, onSelect, onSelectV, labels }: {
-  centre: number; span: number; quakes: RibbonQuake[]; volcanoes: RibbonVolcano[]; showTerrain: boolean; relief: number;
-  camera: Camera3D; period: Period; now: number; selected: string | null; selectedV: number | null;
+const CAM_ICON: Record<Camera3D, string> = { oblique: 'view_in_ar', section: 'layers', top: 'map' };
+
+/** Multiplies the size of every instance (earthquake spheres, volcano cones) by k, keeping their positions. */
+function rescaleInstances(m: THREE.InstancedMesh | null, k: number) {
+  if (!m) return;
+  const mat = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3();
+  for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, mat); mat.decompose(p, q, s); m.setMatrixAt(i, mat.compose(p, q, s.multiplyScalar(k))); }
+  m.instanceMatrix.needsUpdate = true;
+  m.computeBoundingSphere();
+}
+
+/** Which labels a view shows: depth labels would all fall on one spot from above, region names on one spot along the
+ *  route in the cross-section, and over the earthquakes from above, so those two show them only in the angled view. */
+function labelVisible(o: THREE.Object3D, cam: Camera3D) {
+  if (o.userData.depthLabel) return cam !== 'top';
+  if (o.userData.regionLabel) return cam === 'oblique';
+  return true;
+}
+
+export default function Ribbon3D({ centre, span, quakes, frame, volcanoes, showTerrain, relief, camera, onCamera, period, now, selected, selectedV, onSelect, onSelectV, tools, labels }: {
+  centre: number; span: number; quakes: RibbonQuake[];
+  /** The earthquakes to frame when a view starts or is reset (in history: all of the period's, not only those shown yet). */
+  frame: RibbonQuake[];
+  volcanoes: RibbonVolcano[]; showTerrain: boolean; relief: number;
+  camera: Camera3D; onCamera: (c: Camera3D) => void; period: Period; now: number; selected: string | null; selectedV: number | null;
   onSelect: (id: string | null) => void; onSelectV: (n: number | null) => void;
+  /** Search and full screen on the view (top right); null when the page shows them elsewhere (full screen's bar). */
+  tools: { onSearch: () => void; onFull: () => void } | null;
   labels: { pacific: string; behind: string; depth: string; km: string; loading: string; unavailable: string; noWebgl: string; north: string; compass: string;
-    turn: string; move: string; dragMode: string; reset: string; regions: { name: string; x0: number; x1: number }[] };
+    move: string; reset: string; camera: string; cams: Record<Camera3D, string>; search: string; full: string;
+    regions: { name: string; x0: number; x1: number }[] };
 }) {
   const { nf } = useT();
   const host = useRef<HTMLDivElement>(null);
   const x0 = centre - span / 2, x1 = centre + span / 2;
   const terrain = useTerrainWindow(x0, x1);
-  // What a one-finger / left-button drag does: turn the block or slide it. From above there is nothing to turn.
-  const [drag, setDrag] = useState<'turn' | 'move'>('turn');
-  const dragMode = camera === 'top' ? 'move' : drag;
+  // What a one-finger / left-button drag does: turn the block, or slide it with Move on. From above there is nothing to turn.
+  const [moveOn, setMoveOn] = useState(false);
+  const dragMode = camera === 'top' || moveOn ? 'move' : 'turn';
   const [resetN, setResetN] = useState(0);
   const camRef = useRef<Camera3D>(camera);
+  // Size of markers and labels in the flat views, so framing them closer doesn't blow them up (1 = as in the whole block).
+  const markRef = useRef(1);
   // Compass: true north at the window's centre (from the terrain API) as a scene direction (X along, Z = Z(left)),
   // turned to the screen after every frame.
   const northRef = useRef<THREE.Vector3 | null>(null);
@@ -197,7 +227,7 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
     });
     const W = x1 - x0, zA = Z(GRID_Y0_KM), zB = Z(GRID_Y1_KM); // zA: behind the arc (+Z), zB: Pacific side (-Z)
     const scale = W / 1600; // marker sizes follow the window's width
-    const ls = scale * 1.6; // label size
+    const ls = scale * 1.6 * markRef.current; // label size
 
     // The subsurface volume: edges, depth grid every 100 km on the back and end walls, labels.
     const lines: number[] = [];
@@ -216,15 +246,14 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
     world.add(lg(lines, 0xbecde6, 0.35), lg(grid, 0xbecde6, 0.14));
     for (let d = 100; d <= DEPTH_KM; d += 200) { const s = label(`${nf.format(d)} ${labels.km}`, 28 * ls); s.position.set(-W / 2 - 40 * scale, -d, zB); s.userData.depthLabel = true; world.add(s); }
     const dl = label(labels.depth, 30 * ls); dl.position.set(-W / 2 - 40 * scale, -DEPTH_KM - 60 * scale, zB); dl.userData.depthLabel = true; world.add(dl);
-    // Depth labels are hidden from above, where they would all fall on one spot.
-    world.children.forEach(o => { if (o.userData.depthLabel) o.visible = camRef.current !== 'top'; });
     const lp = label(labels.pacific, 32 * ls, 'rgba(120,190,240,0.95)'); lp.position.set(0, 60 * scale, zB - 30 * scale); world.add(lp);
     const lb = label(labels.behind, 32 * ls, 'rgba(230,190,150,0.95)'); lb.position.set(0, 60 * scale, zA + 30 * scale); world.add(lb);
     for (const r of labels.regions) {
       const a = Math.max(r.x0, x0), b = Math.min(r.x1, x1);
       if (b - a < W * 0.08) continue;
-      const s = label(r.name, 34 * ls); s.position.set((a + b) / 2 - centre, 140 * scale, 0); world.add(s);
+      const s = label(r.name, 34 * ls); s.position.set((a + b) / 2 - centre, 140 * scale, 0); s.userData.regionLabel = true; world.add(s);
     }
+    world.children.forEach(o => { o.visible = labelVisible(o, camRef.current); });
     // The route line at sea level.
     world.add(lg([-W / 2, 0.5, 0, W / 2, 0.5, 0], 0xffaa6e, 0.7));
 
@@ -262,7 +291,7 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
       const colours: Record<string, string> = { catalogued: '#E9EDF5', other: '#E9EDF5', new_unrest: '#FFC233', new_eruptive: '#FF8A2A', continuing: '#FF4040', unknown: '#7D879B' };
       volcsIn.forEach((v, i) => {
         o.position.set(v.x - centre, showTerrain ? reliefHeight(v.elevation ?? 0, relief) / 1000 : 0, Z(v.y));
-        o.scale.setScalar(v.n === selectedV ? 1.5 : v.status === 'catalogued' || v.status === 'unknown' ? 0.7 : 1); o.updateMatrix();
+        o.scale.setScalar((v.n === selectedV ? 1.5 : v.status === 'catalogued' || v.status === 'unknown' ? 0.7 : 1) * markRef.current); o.updateMatrix();
         m.setMatrixAt(i, o.matrix);
         m.setColorAt(i, c.set(v.n === selectedV ? '#FFFFFF' : colours[v.status]));
       });
@@ -288,7 +317,7 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
       const m = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), new THREE.MeshStandardMaterial({ roughness: 0.5, emissiveIntensity: 0.35 }), inWindow.length);
       const o = new THREE.Object3D(), c = new THREE.Color(), bg = new THREE.Color(BG);
       inWindow.forEach((q, i) => {
-        const r = markerRadius(q.mag) * 4 * scale * (q.id === selected ? 1.7 : 1);
+        const r = markerRadius(q.mag) * 4 * scale * (q.id === selected ? 1.7 : 1) * markRef.current;
         o.position.set(q.x - centre, -q.depth, Z(q.y)); o.scale.setScalar(r); o.updateMatrix();
         m.setMatrixAt(i, o.matrix);
         c.set(q.id === selected ? '#FFFFFF' : depthColour(q.depth)).lerp(bg, 1 - markerOpacity(now - q.time, period));
@@ -299,34 +328,74 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
     t.render();
   }, [inWindow, selected, centre, x0, x1, period, now]);
 
-  // Camera: set when the mode or window changes, or on Reset view (the person can then turn, slide and zoom freely).
+  // The box to frame: the earthquakes in the window, up to the exaggerated land, volcanoes and region labels.
+  const box = useMemo<FrameBox | null>(() => {
+    const W = x1 - x0, scale = W / 1600;
+    return frameBox(frame, x0, x1, Math.max(3 * relief + 34 * scale, 150 * scale));
+  }, [frame, x0, x1, relief]);
+  const boxRef = useRef(box);
+  useEffect(() => { boxRef.current = box; }, [box]);
+  const framed = box !== null;
+
+  // Camera: set when the view or window changes, when earthquakes first arrive, or on Reset view (the person can then
+  // turn, slide and zoom freely; new data later doesn't move the camera).
   useEffect(() => {
     const t = three.current;
     if (!t) return;
     const W = x1 - x0, el = host.current!;
     const aspect = el.clientWidth / Math.max(1, el.clientHeight);
-    const midZ = Z((GRID_Y0_KM + GRID_Y1_KM) / 2), midY = -DEPTH_KM / 2 + 60;
+    const b = boxRef.current ?? { x0: -W / 2, x1: W / 2, y0: -DEPTH_KM, y1: 60, z0: Z(GRID_Y1_KM), z1: Z(GRID_Y0_KM) };
+    const lo = { x: Math.min(b.x0, b.x1), z: Math.min(b.z0, b.z1) }, hi = { x: Math.max(b.x0, b.x1), z: Math.max(b.z0, b.z1) };
+    const cx = (lo.x + hi.x) / 2, cy = (b.y0 + b.y1) / 2, cz = (lo.z + hi.z) / 2;
+    // Stop any glide left over from a drag, so the view lands exactly where it is set.
+    t.controls.enableDamping = false; t.controls.update(); t.controls.enableDamping = true;
+    const fullZ = Math.abs(Z(GRID_Y0_KM) - Z(GRID_Y1_KM));
+    let mark = 1;
     if (camera === 'oblique') {
       t.controls.object = t.persp;
-      // From behind the arc, so the route runs left to right as in the profile, with the Pacific side beyond.
-      t.persp.position.set(-W * 0.15, W * 0.28, Z(GRID_Y0_KM) + W * 0.95);
-      t.controls.target.set(0, midY, midZ);
+      // From behind the arc and above, so the route runs left to right as in the profile, with the Pacific side beyond;
+      // as close as fits every corner of the box on screen.
+      const target = new THREE.Vector3(cx, cy, cz);
+      const dir = new THREE.Vector3(-0.15, 0.34, 1).normalize();
+      const fwd = dir.clone().negate(), right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();
+      const up = new THREE.Vector3().crossVectors(right, fwd);
+      const tanV = Math.tan(THREE.MathUtils.degToRad(t.persp.fov / 2)), tanH = tanV * aspect;
+      let dist = 0;
+      for (const x of [lo.x, hi.x]) for (const y of [b.y0, b.y1]) for (const z of [lo.z, hi.z]) {
+        const rel = new THREE.Vector3(x, y, z).sub(target);
+        const along = rel.dot(fwd);
+        dist = Math.max(dist, Math.abs(rel.dot(right)) / tanH - along, Math.abs(rel.dot(up)) / tanV - along);
+      }
+      t.persp.position.copy(target).addScaledVector(dir, dist * 1.08);
+      t.controls.target.copy(target);
       t.controls.enableRotate = true;
     } else {
       t.controls.object = t.ortho;
-      const half = camera === 'section' ? Math.max(DEPTH_KM * 0.65, ((GRID_Y1_KM - GRID_Y0_KM) * 0.8) / aspect) : Math.max(W * 0.55 / aspect, (GRID_Y1_KM - GRID_Y0_KM) * 0.6);
+      const half = camera === 'section'
+        ? Math.max((b.y1 - b.y0) / 2, (hi.z - lo.z) / 2 / aspect) * 1.1 // across (z) by depth (y), looking along the route
+        : Math.max((hi.z - lo.z) / 2, (hi.x - lo.x) / 2 / aspect) * 1.1; // along (x) by across (z), from above
+      const whole = camera === 'section'
+        ? Math.max((60 + DEPTH_KM) / 2, fullZ / 2 / aspect) * 1.1
+        : Math.max(fullZ / 2, W / 2 / aspect) * 1.1;
+      mark = Math.min(1, Math.max(0.35, half / whole)); // markers keep about the size they have in the whole block
       t.ortho.userData.halfH = half;
       t.ortho.left = -half * aspect; t.ortho.right = half * aspect; t.ortho.top = half; t.ortho.bottom = -half; t.ortho.zoom = 1;
-      if (camera === 'section') { t.ortho.position.set(-W, midY, midZ); t.ortho.up.set(0, 1, 0); t.controls.target.set(0, midY, midZ); }
-      else { t.ortho.position.set(0, 3000, midZ); t.ortho.up.set(0, 0, -1); t.controls.target.set(0, 0, midZ); }
+      if (camera === 'section') { t.ortho.position.set(-W, cy, cz); t.ortho.up.set(0, 1, 0); t.controls.target.set(0, cy, cz); }
+      else { t.ortho.position.set(cx, 3000, cz); t.ortho.up.set(0, 0, -1); t.controls.target.set(cx, 0, cz); }
       t.ortho.updateProjectionMatrix();
       t.controls.enableRotate = camera !== 'top';
     }
     camRef.current = camera;
-    t.world.children.forEach(o => { if (o.userData.depthLabel) o.visible = camera !== 'top'; });
+    if (mark !== markRef.current) {
+      const k = mark / markRef.current;
+      markRef.current = mark;
+      rescaleInstances(t.quakeMesh, k); rescaleInstances(t.volcMesh, k);
+      t.world.children.forEach(o => { if (o instanceof THREE.Sprite) o.scale.multiplyScalar(k); });
+    }
+    t.world.children.forEach(o => { o.visible = labelVisible(o, camera); });
     t.controls.update();
     t.render();
-  }, [camera, x0, x1, resetN]);
+  }, [camera, x0, x1, resetN, framed]);
 
   // Drag: one finger / the left button turns or slides as chosen; two fingers, the right button and Shift-drag slide
   // when turning (OrbitControls), and the right button turns when sliding.
@@ -367,18 +436,32 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
     <div className={styles.view3d}>
       <div ref={host} className={styles.host3d} />
       <div className={styles.tools3d}>
-        <div className={styles.dragSeg} role="radiogroup" aria-label={labels.dragMode}>
-          {(['turn', 'move'] as const).map(d => (
-            <button key={d} type="button" role="radio" aria-checked={dragMode === d} disabled={d === 'turn' && camera === 'top'}
-              onClick={() => setDrag(d)} title={labels[d]}>
-              <span className="ms" aria-hidden="true">{d === 'turn' ? '3d_rotation' : 'pan_tool'}</span>{labels[d]}
+        <div className={styles.camSeg3d} role="tablist" aria-label={labels.camera}>
+          {(['oblique', 'section', 'top'] as const).map(c => (
+            <button key={c} type="button" role="tab" aria-selected={camera === c} onClick={() => onCamera(c)} aria-label={labels.cams[c]} title={labels.cams[c]}>
+              <span className="ms" aria-hidden="true">{CAM_ICON[c]}</span><span className={styles.toolText}>{labels.cams[c]}</span>
             </button>
           ))}
         </div>
-        <button type="button" className={styles.reset3d} onClick={() => setResetN(n => n + 1)} aria-label={labels.reset} title={labels.reset}>
+        <button type="button" className={styles.tool3d} aria-pressed={dragMode === 'move'} disabled={camera === 'top'}
+          onClick={() => setMoveOn(v => !v)} aria-label={labels.move} title={labels.move}>
+          <span className="ms" aria-hidden="true">pan_tool</span><span className={styles.toolText}>{labels.move}</span>
+        </button>
+        <button type="button" className={styles.tool3d} onClick={() => setResetN(n => n + 1)} aria-label={labels.reset} title={labels.reset}>
           <span className="ms" aria-hidden="true">center_focus_strong</span>
         </button>
       </div>
+      <div className={styles.toolsRight3d}>
+        {tools && (
+          <div className={styles.toolPair}>
+            <button type="button" className={styles.tool3d} onClick={tools.onSearch} aria-label={labels.search} title={labels.search} aria-haspopup="dialog">
+              <span className="ms" aria-hidden="true">search</span>
+            </button>
+            <button type="button" className={styles.tool3d} onClick={tools.onFull} aria-label={labels.full} title={labels.full} aria-pressed={false}>
+              <span className="ms" aria-hidden="true">open_in_full</span>
+            </button>
+          </div>
+        )}
       <div className={styles.compass} role="img" aria-label={labels.compass} style={{ visibility: 'hidden' }}>
         <svg ref={needleRef} viewBox="0 0 56 56" aria-hidden="true">
           <path d="M28 14 32 28H24Z" fill="#FF5A4A" />
@@ -386,6 +469,7 @@ export default function Ribbon3D({ centre, span, quakes, volcanoes, showTerrain,
           <circle cx="28" cy="28" r="2.2" fill="#0B1220" />
         </svg>
         <span ref={nRef} aria-hidden="true">{labels.north}</span>
+      </div>
       </div>
       {showTerrain && !terrain && <p className={styles.overlay3d}>{labels.loading}</p>}
       {showTerrain && terrain?.failed && <p className={styles.overlay3d} role="alert">{labels.unavailable}</p>}

@@ -1068,8 +1068,6 @@
     "cam_top": "From above",
     "chart_label_3d": "3D view of {n} earthquakes between {a} and {b} along the route, with terrain and depth.",
     "hint_3d": "Drag to turn, or to slide with Move on; pinch or scroll to zoom; tap a dot or triangle for details.",
-    "drag_mode": "Dragging",
-    "drag_turn": "Turn",
     "drag_move": "Move",
     "reset_view": "Reset view",
     "prev": "Move back along the route",

@@ -134,6 +134,13 @@ function useRibbon(enabled: boolean, period: Period, min: MinMag) {
   return st;
 }
 
+const WIDE_QUERY = '(min-width: 1280px)';
+function subscribeWide(cb: () => void) {
+  const mq = window.matchMedia(WIDE_QUERY);
+  mq.addEventListener('change', cb);
+  return () => mq.removeEventListener('change', cb);
+}
+
 export function FireRibbonPage() {
   const { m, t, nf, locale } = useT();
   const k = m.ribbon;
@@ -158,6 +165,11 @@ export function FireRibbonPage() {
   const [aPicker, setAPicker] = useState(false);
   const [choice, setChoice] = useState<null | 'time' | 'mag' | 'info'>(null);
   const [full, setFull] = useState(false);
+  const openSearch = useCallback(() => setSearching(true), []);
+  const enterFull = useCallback(() => setFull(true), []);
+  // Wide screens (the dashboard layout, from 1280 px): the Controls card is docked in the right column instead of
+  // floating over the views.
+  const docked = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE_QUERY).matches, () => false);
   // "About this view" (the notes and sources), in a sheet opened by the ⓘ button beside the title.
   const [about, setAbout] = useState(false);
   // The stretch the profile shows (reported by it), for the linked map.
@@ -284,107 +296,10 @@ export function FireRibbonPage() {
     </>
   ) : null;
 
-  return (
-    <div className={`${data.page} ${styles.page}`} style={plus ? { paddingBottom: PANEL_PEEK + 24 } : undefined}>
-      <div className={styles.titleRow}>
-        <h1 className={data.h1}>{k.h1} <span className={data.badge}>{k.plus}</span></h1>
-        <button type="button" className={styles.iconBtn} onClick={() => setAbout(true)} aria-label={k.notes_h} aria-haspopup="dialog">
-          <span className="ms" aria-hidden="true">info</span>
-        </button>
-      </div>
-      <Sheet open={about} onClose={() => setAbout(false)} title={k.notes_h}>
-        <ul className={data.notes}>{[k.note_1, k.note_2, k.note_6, k.note_7, k.note_8, k.note_9, k.note_3, k.note_4, k.note_5].map(n => <li key={n}>{n}</li>)}</ul>
-        <p className={styles.source}>{k.source}</p>
-      </Sheet>
-      <p className={data.lead}>{k.lead}</p>
-      {!plus && locked}
-      {plus && (
-        <section className={`${data.card} ${styles.card} ${styles.dashSection}`}>
-          {st.s === 'loading' && <p className={data.status}>{k.loading}</p>}
-          {st.s === 'error' && <p className={data.status} role="alert">{k.error}</p>}
-          {st.s === 'ready' && (
-            <div className={styles.dash}>
-              {/* Wide screens (styles.dash): the ribbon view across the top, the map and analysis below on the left, the
-                  key, the selection and the lists on the right. Narrower screens: one column, as before. */}
-              <div className={`${styles.dashTop} ${styles.tile}`}>
-              {history && hst.s === 'ready' && (
-                <Player from={hst.d.from} to={hst.d.to} head={pb.head} setHead={pb.setHead} playing={pb.playing} play={pb.play} pause={pb.pause}
-                  speed={pb.speed} setSpeed={pb.setSpeed} trail={trail} setTrail={setTrail} shown={hShown.length} total={hAll.length} when={when} onInfo={() => setChoice('info')} />
-              )}
-              <div className={full ? styles.full : styles.viewArea} role={full ? 'dialog' : undefined} aria-modal={full || undefined} aria-label={full ? k.h1 : undefined}>
-              <div className={styles.viewBar}>
-                {full ? viewSeg : <span className={styles.viewLabel}>{k[`view_${view}`]}</span>}
-                <button type="button" className={styles.iconBtn} onClick={() => setSearching(true)} aria-label={k.search} aria-haspopup="dialog">
-                  <span className="ms" aria-hidden="true">search</span>
-                </button>
-                <button type="button" className={styles.iconBtn} onClick={() => setFull(f => !f)} aria-label={full ? k.full_exit : k.full_enter} aria-pressed={full}>
-                  <span className="ms" aria-hidden="true">{full ? 'close_fullscreen' : 'open_in_full'}</span>
-                </button>
-              </div>
-              <div className={history ? styles.historyFrame : undefined}>
-              {view === '2d' ? (
-                <Plot d={st.d} quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []} period={fadePeriod} fresh={history ? NO_IDS : st.fresh}
-                  terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]}
-                  selected={sel} selectedV={selV} onSelect={pickQuake} onSelectV={pickVolcano} jump={jump} now={fadeNow} onView={onView} />
-              ) : (
-                <View3D d={st.d} win={win3}
-                  setWin={setWin} cam={cam} setCam={setCam} quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []}
-                  showTerrain={show.terrain} relief={RELIEF[relief]} period={fadePeriod} now={fadeNow} selected={sel} selectedV={selV}
-                  onSelect={pickQuake} onSelectV={pickVolcano} />
-              )}
-              </div>
-              {full && mapAndAnalysis}
-              </div>
-              </div>
-              <div className={styles.dashMain}>
-                {!full && mapAndAnalysis}
-              </div>
-              <div className={styles.dashSide}>
-              <RibbonSearch open={searching} onClose={() => setSearching(false)} quakes={history ? hAll : liveQuakes} volcanoes={volcanoes}
-                onPickQuake={showQuake} onPickVolcano={showVolcano} when={when} />
-              <div className={styles.tile}><Key volcanoes={vst.s === 'ready'} terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]} view={view} /></div>
-              {quakes.length === 0 && <p className={data.status}>{k.none}</p>}
-              {selected && <Detail q={selected} onClose={() => setSel(null)} when={when} />}
-              {selectedV && <VolcanoDetail v={selectedV} onClose={() => setSelV(null)} />}
-              {active.length > 0 && (
-                <div className={`${styles.largest} ${styles.tile}`}>
-                  <h2>{k.active_h}</h2>
-                  <ul>
-                    {active.map(v => (
-                      <li key={v.n}>
-                        <button type="button" aria-pressed={v.n === selV} onClick={() => { pickVolcano(v.n); setShow(x => ({ ...x, volcanoes: true })); goTo(v.x - 400, v.x + 400); }}>
-                          <Tri colour={VOLCANO_COLOURS[v.status]} />
-                          <b>{v.name}</b>
-                          <span>{k[`st_${v.status}`]}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {largest.length > 0 && (
-                <div className={`${styles.largest} ${styles.tile}`}>
-                  <h2>{k.largest}</h2>
-                  <ul>
-                    {largest.map(q => (
-                      <li key={q.id}>
-                        <button type="button" aria-pressed={q.id === sel} onClick={() => { pickQuake(q.id); setShow(x => ({ ...x, quakes: true })); goTo(q.x - 400, q.x + 400); }}>
-                          <i style={{ background: depthColour(q.depth) }} aria-hidden="true" />
-                          <b>M{q.mag !== null ? mag1.format(q.mag) : '–'}</b>
-                          <span>{q.place ?? k.regions[GROUPS[q.from]]}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              </div>
-            </div>
-          )}
-        </section>
-      )}
-      {plus && (
-        <PullPanel fixed className={styles.ribbonPanel} label={k.panel} icon="tune" title={k.panel}
+  // The Controls card: floating at the bottom (phones, tablets, narrower desktops) or docked in the right column.
+  const dock = docked && st.s === 'ready';
+  const controls = (
+        <PullPanel fixed={!dock} docked={dock} className={styles.ribbonPanel} label={k.panel} icon="tune" title={k.panel}
           count={t('count', { n: quakes.length })} line={panelLine} expand={m.map.expand} collapse={m.map.collapse}
           snap={panel} onSnap={setPanel} outside={st.s === 'ready' ? <>
             <Sheet open={choice === 'time'} onClose={() => setChoice(null)} title={k.period}>
@@ -496,7 +411,110 @@ export function FireRibbonPage() {
           )}
           </div>
         </PullPanel>
+  );
+
+  return (
+    <div className={`${data.page} ${styles.page}`} style={plus && !dock ? { paddingBottom: PANEL_PEEK + 24 } : undefined}>
+      <div className={styles.titleRow}>
+        <h1 className={data.h1}>{k.h1} <span className={data.badge}>{k.plus}</span></h1>
+        <button type="button" className={styles.iconBtn} onClick={() => setAbout(true)} aria-label={k.notes_h} aria-haspopup="dialog">
+          <span className="ms" aria-hidden="true">info</span>
+        </button>
+      </div>
+      <Sheet open={about} onClose={() => setAbout(false)} title={k.notes_h}>
+        <ul className={data.notes}>{[k.note_1, k.note_2, k.note_6, k.note_7, k.note_8, k.note_9, k.note_3, k.note_4, k.note_5].map(n => <li key={n}>{n}</li>)}</ul>
+        <p className={styles.source}>{k.source}</p>
+      </Sheet>
+      <p className={data.lead}>{k.lead}</p>
+      {!plus && locked}
+      {plus && (
+        <section className={`${data.card} ${styles.card} ${styles.dashSection}`}>
+          {st.s === 'loading' && <p className={data.status}>{k.loading}</p>}
+          {st.s === 'error' && <p className={data.status} role="alert">{k.error}</p>}
+          {st.s === 'ready' && (
+            <div className={styles.dash}>
+              {/* Wide screens (styles.dash): the ribbon view across the top, the map and analysis below on the left, the
+                  key, the selection and the lists on the right. Narrower screens: one column, as before. */}
+              <div className={`${styles.dashTop} ${styles.tile}`}>
+              {history && hst.s === 'ready' && (
+                <Player from={hst.d.from} to={hst.d.to} head={pb.head} setHead={pb.setHead} playing={pb.playing} play={pb.play} pause={pb.pause}
+                  speed={pb.speed} setSpeed={pb.setSpeed} trail={trail} setTrail={setTrail} shown={hShown.length} total={hAll.length} when={when} onInfo={() => setChoice('info')} />
+              )}
+              <div className={full ? styles.full : styles.viewArea} role={full ? 'dialog' : undefined} aria-modal={full || undefined} aria-label={full ? k.h1 : undefined}>
+              {(view === '2d' || full) && <div className={styles.viewBar}>
+                {full ? viewSeg : <span className={styles.viewLabel}>{k[`view_${view}`]}</span>}
+                <button type="button" className={styles.iconBtn} onClick={() => setSearching(true)} aria-label={k.search} aria-haspopup="dialog">
+                  <span className="ms" aria-hidden="true">search</span>
+                </button>
+                <button type="button" className={styles.iconBtn} onClick={() => setFull(f => !f)} aria-label={full ? k.full_exit : k.full_enter} aria-pressed={full}>
+                  <span className="ms" aria-hidden="true">{full ? 'close_fullscreen' : 'open_in_full'}</span>
+                </button>
+              </div>}
+              <div className={history ? styles.historyFrame : undefined}>
+              {view === '2d' ? (
+                <Plot d={st.d} quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []} period={fadePeriod} fresh={history ? NO_IDS : st.fresh}
+                  terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]}
+                  selected={sel} selectedV={selV} onSelect={pickQuake} onSelectV={pickVolcano} jump={jump} now={fadeNow} onView={onView} />
+              ) : (
+                <View3D d={st.d} win={win3}
+                  setWin={setWin} cam={cam} setCam={setCam} quakes={show.quakes ? quakes : NO_QUAKES} volcanoes={show.volcanoes ? drawnVolcanoes : []}
+                  frame={show.quakes ? (history ? hAll : quakes) : NO_QUAKES}
+                  showTerrain={show.terrain} relief={RELIEF[relief]} period={fadePeriod} now={fadeNow} selected={sel} selectedV={selV}
+                  onSelect={pickQuake} onSelectV={pickVolcano} tools={full ? null : { onSearch: openSearch, onFull: enterFull }} />
+              )}
+              </div>
+              {full && mapAndAnalysis}
+              </div>
+              </div>
+              <div className={styles.dashMain}>
+                {!full && mapAndAnalysis}
+              </div>
+              <div className={styles.dashSide}>
+              {dock && controls}
+              <RibbonSearch open={searching} onClose={() => setSearching(false)} quakes={history ? hAll : liveQuakes} volcanoes={volcanoes}
+                onPickQuake={showQuake} onPickVolcano={showVolcano} when={when} />
+              <div className={styles.tile}><Key volcanoes={vst.s === 'ready'} terrain={show.terrain && tst.s === 'ready' ? tst.d : null} relief={RELIEF[relief]} view={view} /></div>
+              {quakes.length === 0 && <p className={data.status}>{k.none}</p>}
+              {selected && <Detail q={selected} onClose={() => setSel(null)} when={when} />}
+              {selectedV && <VolcanoDetail v={selectedV} onClose={() => setSelV(null)} />}
+              {active.length > 0 && (
+                <div className={`${styles.largest} ${styles.tile}`}>
+                  <h2>{k.active_h}</h2>
+                  <ul>
+                    {active.map(v => (
+                      <li key={v.n}>
+                        <button type="button" aria-pressed={v.n === selV} onClick={() => { pickVolcano(v.n); setShow(x => ({ ...x, volcanoes: true })); goTo(v.x - 400, v.x + 400); }}>
+                          <Tri colour={VOLCANO_COLOURS[v.status]} />
+                          <b>{v.name}</b>
+                          <span>{k[`st_${v.status}`]}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {largest.length > 0 && (
+                <div className={`${styles.largest} ${styles.tile}`}>
+                  <h2>{k.largest}</h2>
+                  <ul>
+                    {largest.map(q => (
+                      <li key={q.id}>
+                        <button type="button" aria-pressed={q.id === sel} onClick={() => { pickQuake(q.id); setShow(x => ({ ...x, quakes: true })); goTo(q.x - 400, q.x + 400); }}>
+                          <i style={{ background: depthColour(q.depth) }} aria-hidden="true" />
+                          <b>M{q.mag !== null ? mag1.format(q.mag) : '–'}</b>
+                          <span>{q.place ?? k.regions[GROUPS[q.from]]}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              </div>
+            </div>
+          )}
+        </section>
       )}
+      {plus && !dock && controls}
     </div>
   );
 }
@@ -689,9 +707,10 @@ function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }
 
 // ——— The 3D view ———
 
-function View3D({ d, win, setWin, cam, setCam, quakes, volcanoes, showTerrain, relief, period, now, selected, selectedV, onSelect, onSelectV }: {
+function View3D({ d, win, setWin, cam, setCam, quakes, frame, volcanoes, showTerrain, relief, period, now, selected, selectedV, onSelect, onSelectV, tools }: {
   d: RibbonResponse; win: { centre: number; span: number }; setWin: (w: { centre: number; span: number }) => void;
-  cam: Camera3D; setCam: (c: Camera3D) => void; quakes: RibbonQuake[]; volcanoes: RibbonVolcano[]; showTerrain: boolean; relief: number;
+  cam: Camera3D; setCam: (c: Camera3D) => void; quakes: RibbonQuake[]; frame: RibbonQuake[]; volcanoes: RibbonVolcano[]; showTerrain: boolean; relief: number;
+  tools: { onSearch: () => void; onFull: () => void } | null;
   period: Period; now: number; selected: string | null; selectedV: number | null; onSelect: (id: string | null) => void; onSelectV: (n: number | null) => void;
 }) {
   const { m, nf } = useT();
@@ -702,19 +721,14 @@ function View3D({ d, win, setWin, cam, setCam, quakes, volcanoes, showTerrain, r
   const si = SPANS.indexOf(win.span);
   const labels = useMemo(() => ({
     pacific: k.pacific, behind: k.behind, depth: k.depth_axis, km: 'km', loading: k.t3d_loading, unavailable: k.t3d_unavailable, noWebgl: k.no_webgl, north: k.north, compass: k.compass,
-    turn: k.drag_turn, move: k.drag_move, dragMode: k.drag_mode, reset: k.reset_view,
+    move: k.drag_move, reset: k.reset_view, camera: k.camera, cams: { oblique: k.cam_oblique, section: k.cam_section, top: k.cam_top }, search: k.search, full: k.full_enter,
     regions: d.regions.map(r => ({ name: k.regions[r.group], x0: r.x0, x1: r.x1 })),
   }), [k, d.regions]);
   const inView = quakes.filter(q => q.x >= win.centre - win.span / 2 && q.x <= win.centre + win.span / 2).length;
   return (
     <div className={styles.plotWrap}>
-      <div className={`${data.seg} ${styles.camSeg}`} role="tablist" aria-label={k.camera}>
-        {(['oblique', 'section', 'top'] as const).map(c => (
-          <button key={c} type="button" role="tab" aria-selected={cam === c} onClick={() => setCam(c)}>{k[`cam_${c}`]}</button>
-        ))}
-      </div>
       <div role="figure" aria-label={k.chart_label_3d.replace('{n}', nf.format(inView)).replace('{a}', dist.dist(Math.max(0, win.centre - win.span / 2))).replace('{b}', dist.dist(Math.min(d.lengthKm, win.centre + win.span / 2)))}>
-        <Ribbon3D centre={win.centre} span={win.span} quakes={quakes} volcanoes={volcanoes} showTerrain={showTerrain} relief={relief} camera={cam}
+        <Ribbon3D centre={win.centre} span={win.span} quakes={quakes} frame={frame} volcanoes={volcanoes} showTerrain={showTerrain} relief={relief} camera={cam} onCamera={setCam} tools={tools}
           period={period} now={now} selected={selected} selectedV={selectedV} onSelect={onSelect} onSelectV={onSelectV} labels={labels} />
       </div>
       <p className={styles.hint3d}>{k.hint_3d}</p>

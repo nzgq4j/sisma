@@ -1068,8 +1068,6 @@
     "cam_top": "Dari atas",
     "chart_label_3d": "Tampilan 3D {n} gempa antara {a} dan {b} di sepanjang rute, dengan medan dan kedalaman.",
     "hint_3d": "Seret untuk memutar, atau untuk menggeser saat Geser aktif; cubit atau gulir untuk memperbesar; ketuk titik atau segitiga untuk detail.",
-    "drag_mode": "Menyeret",
-    "drag_turn": "Putar",
     "drag_move": "Geser",
     "reset_view": "Atur ulang tampilan",
     "prev": "Mundur di sepanjang rute",

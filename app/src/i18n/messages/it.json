@@ -1068,8 +1068,6 @@
     "cam_top": "Dall’alto",
     "chart_label_3d": "Vista 3D di {n} terremoti tra {a} e {b} lungo il percorso, con rilievo e profondità.",
     "hint_3d": "Trascina per ruotare, o per spostare con Sposta attivo; pizzica o scorri per lo zoom; tocca un punto o un triangolo per i dettagli.",
-    "drag_mode": "Trascinamento",
-    "drag_turn": "Ruota",
     "drag_move": "Sposta",
     "reset_view": "Ripristina vista",
     "prev": "Indietro lungo il percorso",
