@@ -28,7 +28,7 @@ import {
 import { MAX_SPAN_DAYS, type DepthFilter } from '@/lib/ribbon/history';
 import type { RibbonVolcano, VolcanoResponse, VolcanoStatus } from '@/lib/ribbon/volcanoes';
 import {
-  DEPTH_BANDS, GROUPS, MIN_MAGS, PERIODS, PERIOD_MS, POLL_MS, RELIEF, STALE_MS, depthColour, fromRow, markerOpacity, markerRadius,
+  DEPTH_BANDS, GROUPS, MIN_MAGS, PERIODS, PERIOD_MS, POLL_MS, RELIEF, STALE_MS, depthColour, fromRow, markerOpacity, markerRadius, reliefHeight,
   type GroupId, type MinMag, type Period, type Relief, type RibbonQuake, type RibbonResponse, type TerrainResponse,
 } from '@/lib/ribbon/shared';
 
@@ -506,24 +506,30 @@ function Status({ d, okAt, failedAt, fresh, when, ago, now, vst, tst }: {
 }) {
   const { m, nf } = useT();
   const k = m.ribbon;
+  const [open, setOpen] = useState(false);
   const published = d.generated ?? d.retrieved;
   const stale = failedAt !== null || now - published > STALE_MS;
+  // The state (up to date / not updated) stays in view with problems; when the data was published and checked, the
+  // counts and the volcano report are behind the info button, in a sheet.
   return (
     <div className={styles.status} aria-live="polite">
-      <p>
+      <p className={styles.statusLine}>
         <span className={stale ? styles.stale : styles.fresh}><i aria-hidden="true" />{stale ? k.stale : k.fresh}</span>
-        {' · '}{k.published.replace('{time}', when.format(published)).replace('{age}', ago(published))}
-        {' · '}{k.checked.replace('{time}', when.format(okAt))}
+        {fresh > 0 && <span>{k.new.replace('{n}', nf.format(fresh))}</span>}
+        <button type="button" className={styles.dataBtn} onClick={() => setOpen(true)} aria-label={k.data_info} aria-haspopup="dialog">
+          <span className="ms" aria-hidden="true">info</span>
+        </button>
       </p>
       {failedAt !== null && <p role="alert">{k.refresh_failed}</p>}
-      <p>
-        {k.count.replace('{n}', nf.format(d.rows.length)).replace('{m}', nf.format(d.counts.feed))}
-        {fresh > 0 && <> · {k.new.replace('{n}', nf.format(fresh))}</>}
-        {' · '}{k.hourly}
-      </p>
       {vst.s === 'error' && <p>{k.v_unavailable}</p>}
       {tst.s === 'error' && <p>{k.t_unavailable}</p>}
-      {vst.s === 'ready' && <p>{vst.d.report ? k.v_report.replace('{time}', when.format(vst.d.report.published ?? vst.d.report.retrieved)) : k.v_report_missing}</p>}
+      <Sheet open={open} onClose={() => setOpen(false)} title={k.data_info}>
+        <div className={styles.dataInfo}>
+          <p>{k.published.replace('{time}', when.format(published)).replace('{age}', ago(published))} · {k.checked.replace('{time}', when.format(okAt))}</p>
+          <p>{k.count.replace('{n}', nf.format(d.rows.length)).replace('{m}', nf.format(d.counts.feed))} · {k.hourly}</p>
+          {vst.s === 'ready' && <p>{vst.d.report ? k.v_report.replace('{time}', when.format(vst.d.report.published ?? vst.d.report.retrieved)) : k.v_report_missing}</p>}
+        </div>
+      </Sheet>
     </div>
   );
 }
@@ -696,6 +702,7 @@ function View3D({ d, win, setWin, cam, setCam, quakes, volcanoes, showTerrain, r
   const si = SPANS.indexOf(win.span);
   const labels = useMemo(() => ({
     pacific: k.pacific, behind: k.behind, depth: k.depth_axis, km: 'km', loading: k.t3d_loading, unavailable: k.t3d_unavailable, noWebgl: k.no_webgl, north: k.north, compass: k.compass,
+    turn: k.drag_turn, move: k.drag_move, dragMode: k.drag_mode, reset: k.reset_view,
     regions: d.regions.map(r => ({ name: k.regions[r.group], x0: r.x0, x1: r.x1 })),
   }), [k, d.regions]);
   const inView = quakes.filter(q => q.x >= win.centre - win.span / 2 && q.x <= win.centre + win.span / 2).length;
@@ -764,8 +771,9 @@ function Plot({ d, quakes, volcanoes, terrain, relief, period, fresh, selected, 
     const kmPerPx = (xMax - xMin) / plotW;
     onView(xMin + scroll * kmPerPx, xMin + (scroll + Math.max(1, width - GUTTER - RIGHT_PAD)) * kmPerPx);
   }, [onView, width, plotW, scroll, xMin, xMax]);
-  /** Screen y of a height in metres (negative = below sea level), on the depth axis's scale times the relief factor. */
-  const ey = useCallback((m: number) => TOP - (m / 1000) * relief * ((H - TOP - BOTTOM) / depthMax), [relief, depthMax]);
+  /** Screen y of a height in metres (negative = below sea level), on the depth axis's scale: land × the relief factor,
+   * the sea floor at true scale (reliefHeight), so no earthquake is drawn above the sea floor by the stretch. */
+  const ey = useCallback((m: number) => TOP - (reliefHeight(m, relief) / 1000) * ((H - TOP - BOTTOM) / depthMax), [relief, depthMax]);
   /** Highest ground (crest profile) at a route position, metres, or null. */
   const crestAt = useCallback((x: number) => {
     if (!terrain) return null;

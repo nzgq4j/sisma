@@ -93,7 +93,7 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
   // The folded ribbon.
   const rows = cardRows(d.lengthKm), len = d.lengthKm / rows.length;
   const depthMax = Math.max(700, ...quakes.map(q => q.depth));
-  const kmPx = DEPTH_PX / depthMax, hPx = kmPx * CARD_RELIEF; // px per km of depth; px per km of height (× relief)
+  const kmPx = DEPTH_PX / depthMax, hPx = kmPx * CARD_RELIEF; // px per km of depth (and of sea floor); px per km of land height (× relief)
   const sea = (r: number) => ROWS_TOP + r * PITCH + BAND + ABOVE;
   const sx = (row: (typeof rows)[number], x: number) => PLOT_L + Math.max(0, Math.min(1, row.px(x))) * PLOT_W;
   const routeAt = (row: (typeof rows)[number], i: number) => row.x0 + (row.rev ? 1 - (i + 0.5) / PLOT_W : (i + 0.5) / PLOT_W) * len;
@@ -105,7 +105,8 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
     g.strokeStyle = FAINT; g.lineWidth = 1;
     for (let z = 100; z <= depthMax; z += 100) { const y = Math.round(y0 + z * kmPx) + 0.5; g.beginPath(); g.moveTo(PLOT_L, y); g.lineTo(PLOT_R, y); g.stroke(); }
     if (terrain) {
-      // Sea floor (deepest within 400 km) and highest ground near the route, one value per pixel column.
+      // Sea floor (deepest within 400 km, at true scale like earthquake depths) and highest ground near the route
+      // (× CARD_RELIEF), one value per pixel column.
       const sea0: number[] = [], land: number[] = [];
       for (let i = 0; i < PLOT_W; i++) {
         const x = routeAt(row, i), lo = x - kmPerPx / 2, hi = x + kmPerPx / 2;
@@ -115,9 +116,9 @@ export function drawRibbonCard(c: HTMLCanvasElement, a: {
         land.push(mx); sea0.push(mn);
       }
       g.beginPath(); g.moveTo(PLOT_L, y0);
-      sea0.forEach((v, i) => g.lineTo(PLOT_L + i + 0.5, y0 + (Number.isFinite(v) ? Math.max(0, -v / 1000) * hPx : 0)));
+      sea0.forEach((v, i) => g.lineTo(PLOT_L + i + 0.5, y0 + (Number.isFinite(v) ? Math.max(0, -v / 1000) * kmPx : 0)));
       g.lineTo(PLOT_R, y0); g.closePath(); g.fillStyle = SEA; g.fill();
-      g.beginPath(); sea0.forEach((v, i) => { const y = y0 + (Number.isFinite(v) ? Math.max(0, -v / 1000) * hPx : 0); if (i) g.lineTo(PLOT_L + i + 0.5, y); else g.moveTo(PLOT_L, y); });
+      g.beginPath(); sea0.forEach((v, i) => { const y = y0 + (Number.isFinite(v) ? Math.max(0, -v / 1000) * kmPx : 0); if (i) g.lineTo(PLOT_L + i + 0.5, y); else g.moveTo(PLOT_L, y); });
       g.strokeStyle = TRENCH; g.globalAlpha = 0.55; g.lineWidth = 1.5; g.stroke(); g.globalAlpha = 1;
       const lg = g.createLinearGradient(0, y0 - 7 * hPx, 0, y0);
       lg.addColorStop(0, LAND_TOP); lg.addColorStop(1, LAND);
