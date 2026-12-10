@@ -91,9 +91,15 @@ export interface TerrainResponse {
     trenchFullKm?: [number, number][] };
   crest: (number | null)[]; trench: (number | null)[]; trenchY: (number | null)[];
 }
-/** Relief modes: the same vertical scale as earthquake depth, or heights exaggerated (earthquake depths never are). */
+/** Relief modes: the same vertical scale as earthquake depth, or land heights exaggerated (the sea floor and earthquake
+ * depths never are, so an earthquake is never drawn above the sea floor because of the stretch). */
 export const RELIEF = { scientific: 1, enhanced: 10 } as const;
 export type Relief = keyof typeof RELIEF;
+
+/** A terrain height (m) as drawn: land above sea level × the relief factor, the sea floor at true scale. */
+export function reliefHeight(m: number, relief: number): number {
+  return m > 0 ? m * relief : m;
+}
 
 /** A window of the 3D terrain grid (GET /api/science/ribbon/terrain3d): mean ETOPO 2022 height (m, EGM2008) per
  * 10 km × 10 km cell. rows[i] is x = (x0bin + i) · stepKm along the route; rows[i][j] is y = y0Km + j · stepKm across

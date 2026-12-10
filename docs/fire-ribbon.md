@@ -223,7 +223,10 @@ The trench is on the left (Pacific) side of the route except at Papua New Guinea
 lies on the other side.
 
 **Relief modes** (brief §5): *True scale* uses the depth axis's scale for heights too (1 km of height = 1 km of depth);
-*Exaggerated ×10* multiplies heights and sea-floor depths by 10. The factor is written on the chart and in the key.
+*Exaggerated ×10* multiplies land heights (above sea level) by 10; the sea floor stays at true scale, like earthquake
+depths, so the stretch never draws an earthquake above the sea floor (`reliefHeight`, lib/ribbon/shared.ts; profile, 3D
+and share card, whose land factor is ×20). Until 10 December 2026 the sea floor was stretched too, which put shallow
+subduction earthquakes above a trench drawn 70 km deep. The factor is written on the chart ("Land ×10") and in the key.
 Earthquake depths always use the depth axis and are never adjusted for the terrain above them. Depth reference:
 terrain is relative to EGM2008; USGS depths may be relative to the geoid, mean sea level or the stations' average
 height (see Earthquakes); the chart draws both from one sea-level line and says so.
@@ -233,9 +236,9 @@ height (see Earthquakes); the chart draws both from one sea-level line and says 
 **What it shows**: one stretch of the ribbon (800, 1,600 or 3,200 km of route) as a block: x = distance along the
 route, z = distance across it (700 km behind the arc to 400 km on the Pacific side, the earthquake corridor), y =
 height and depth. All three use the same scale (1 unit = 1 km), so the block is long and thin and nothing is stretched
-except terrain heights in *Exaggerated ×10*. Earthquakes are spheres at their route position and reported depth (size
+except land heights in *Exaggerated ×10* (the sea floor is never stretched). Earthquakes are spheres at their route position and reported depth (size
 from magnitude, colour from the depth classes, faded with age, as in the profile); volcanoes are cones at their
-catalogue summit elevation × the relief factor (at sea level when terrain is off). The depth grid has a line every
+catalogue summit elevation (land × the relief factor, submarine at true depth; at sea level when terrain is off). The depth grid has a line every
 100 km down to 700 km.
 
 **Compass**: a compass in the top right corner points to true north at the middle of the window, turned to match
@@ -250,7 +253,10 @@ with the Pacific side beyond), *Cross-section* (orthographic, looking along the 
 behind the arc on the right, as seen facing the direction of travel) and *From above* (orthographic: a map turned so the
 route runs left to right, which puts the Pacific side at the top). The scene places the left of the route (+y) at −Z,
 because Three.js is right-handed; until 27 November 2026 it was at +Z, which drew every window as a mirror image (for
-example the Pacific east of the Andes). Drag to turn (not from above), pinch or scroll to zoom, two-finger drag to pan.
+example the Pacific east of the Andes). Drag to turn, pinch or scroll to zoom. **Turn / Move** (top left of the view) sets what a one-finger or left-button
+drag does; with Move it slides the block (From above it always slides, Turn is disabled there). Two fingers, the right
+button and Shift-drag slide it in Turn mode too; in Move mode the right button turns. **Reset view** (beside it) puts
+the camera back where the chosen view starts.
 Tapping a sphere or cone opens the same detail card as the profile. ◀ ▶ move half a window along the route; the region
 picker and the lists move both views.
 
@@ -412,6 +418,11 @@ the play and info buttons are smaller. The play controls in history mode, search
   networks (western US, Alaska) than at sea.
 
 ## Share card
+
+**Status line** (in the Controls card): "Up to date" or "Not updated", new earthquakes since the last check, and an ⓘ
+button that opens *Data details* (a Sheet): when USGS published the feed and when sisma checked it, the earthquakes on
+the ribbon and in the feed, the hourly check, and the date of the volcano report. Problems (refresh failed, volcanoes or
+terrain unavailable) stay on the line itself.
 
 **Share** (under the status line) opens a sheet with a 1080 × 1350 PNG drawn in the browser from the data already on
 the page, so nothing new is requested and the sisma+ data goes only where the person shares it. The card shows the

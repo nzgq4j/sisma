@@ -5,6 +5,13 @@
 .status { display: flex; flex-direction: column; gap: 2px; font-size: 12px; font-weight: 600; color: var(--ink2); }
 .status p { margin: 0; text-wrap: pretty; }
 .fresh, .stale { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.statusLine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+/* The info button after the state: a 44 px target around a small icon, pulled in so the line keeps its height. */
+.dataBtn { flex: none; width: 44px; height: 44px; margin: -12px -10px -12px -12px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: var(--ink2); cursor: pointer; }
+.dataBtn :global(.ms) { font-size: 20px; }
+@media (hover: hover) { .dataBtn:hover { color: var(--ink); } }
+.dataInfo { display: flex; flex-direction: column; gap: 10px; padding: 0 4px 8px; font-size: 15px; line-height: 1.45; color: var(--ink); }
+.dataInfo p { margin: 0; text-wrap: pretty; }
 .fresh { color: var(--mint-text); }
 .stale { color: var(--warm-text); }
 .fresh i, .stale i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -78,6 +85,16 @@
 .shareBtn { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .shareBtn :global(.ms) { font-size: 20px; color: var(--violet-text); }
 .shareBtn:hover { border-color: var(--violet); }
+/* 3D tools, top left (the compass is top right): Turn / Move for a one-finger or left-button drag, and Reset view. */
+.tools3d { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; align-items: center; }
+.dragSeg { display: flex; padding: 0; border-radius: 24px; background: rgba(11, 18, 32, .82); border: 1px solid rgba(190, 205, 230, .35); }
+.dragSeg button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px 0 9px; border: 0; border-radius: 22px; background: transparent; color: #C9D4E6; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.dragSeg button :global(.ms) { font-size: 18px; }
+.dragSeg button[aria-checked='true'] { background: #E6EDF8; color: #0B1220; }
+.dragSeg button:disabled { opacity: .4; cursor: default; }
+.reset3d { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(190, 205, 230, .35); background: rgba(11, 18, 32, .82); color: #E6EDF8; cursor: pointer; }
+.reset3d :global(.ms) { font-size: 22px; }
+@media (hover: hover) { .dragSeg button:not(:disabled):not([aria-checked='true']):hover, .reset3d:hover { color: #FFFFFF; background-color: rgba(60, 72, 96, .9); } }
 .compass { position: absolute; top: 10px; right: 10px; width: 56px; height: 56px; border-radius: 50%; background: rgba(11, 18, 32, .82); border: 1px solid rgba(190, 205, 230, .35); pointer-events: none; }
 .compass svg { position: absolute; inset: 0; width: 56px; height: 56px; }
 .compass span { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; line-height: 1; color: #FF8A7E; }
