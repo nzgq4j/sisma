@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Cancella filtri</Ui> ripristina tutto.</li>
           </ul>
           <p>In <strong>Livelli</strong> puoi mostrare i <strong>confini delle placche</strong> tettoniche. Il pannello mostra anche la legenda della magnitudo.</p>
-          <Callout><p>Scegliere una regione fa anche zoom della mappa su di essa e gira il globo verso di essa.</p></Callout>
+          <Callout><p>Scegliere una regione o un luogo fa anche zoom della mappa su quella zona e gira il globo verso di essa.</p></Callout>
         </div>
         <Shot src="filters" alt="Pannello dei filtri aperto: periodo, magnitudo, regione e luogo" caption="Il pannello dei filtri" />
       </div>

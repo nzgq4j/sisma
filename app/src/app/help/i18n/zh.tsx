@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>清除筛选</Ui>会恢复所有设置。</li>
           </ul>
           <p>在<strong>图层</strong>中可以显示构造<strong>板块边界</strong>。面板中还显示震级图例。</p>
-          <Callout><p>选择一个地区后，地图也会缩放到该地区，地球也会转向它。</p></Callout>
+          <Callout><p>选择一个地区或地点后，地图也会缩放到那里，地球也会转向它。</p></Callout>
         </div>
         <Shot src="filters" alt="打开的筛选面板：时间范围、震级、地区和地点" caption="筛选面板" />
       </div>

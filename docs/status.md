@@ -1,6 +1,6 @@
 # Project status and handoff
 
-Last updated: 8 December 2026. Read this after CLAUDE.md and README.md: it says where the project stands, what changed
+Last updated: 10 December 2026. Read this after CLAUDE.md and README.md: it says where the project stands, what changed
 recently, what is still open, and how work is done here. Update it when something here stops being true.
 
 ## Where things stand
@@ -45,7 +45,9 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #244 | Front page: In Depth section with the newest articles |
 | #245 | Website: social links in the footer; data sources on their own page (`/sources`) |
 | #246 | Me: Follow sisma card (Substack, Instagram, Threads, Bluesky); Threads in the site footer |
-| (this PR) | Front page: Google's official Google Play badge in the reader's language (`public/badges/google-play/`), the Product Hunt badge and a Product Hunt launch section (`components/site/ProductHunt.tsx`); Google Play trademark line in the footer; Product Hunt added to the privacy policy's service providers |
+| #247 | Front page: Google's official Google Play badge in the reader's language (`public/badges/google-play/`), the Product Hunt badge and a Product Hunt launch section (`components/site/ProductHunt.tsx`); Google Play trademark line in the footer; Product Hunt added to the privacy policy's service providers |
+| #248 | Front page: Open the app, Google Play and Product Hunt in one row |
+| (this PR) | Map and Globe: choosing a Place in the filters zooms the map to its earthquakes and turns the globe to face them (as the desktop Overview already did); help updated in all 10 languages |
 
 **Android 1.4 (versionCode 7) is released** (sent for review on 6 Dec 2026), uploaded by hand in Play Console (release notes:
 `mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new

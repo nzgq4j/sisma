@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Limpar filtros</Ui> volta tudo ao padrão.</li>
           </ul>
           <p>Em <strong>Camadas</strong> você pode mostrar os <strong>limites das placas</strong> tectônicas. O painel também mostra a legenda de magnitude.</p>
-          <Callout><p>Escolher uma região também aproxima o mapa dela e gira o globo para mostrá-la de frente.</p></Callout>
+          <Callout><p>Escolher uma região ou um local também aproxima o mapa dessa área e gira o globo para mostrá-la de frente.</p></Callout>
         </div>
         <Shot src="filters" alt="Painel de filtros aberto: período, magnitude, região e local" caption="O painel de filtros" />
       </div>

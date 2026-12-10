@@ -1,7 +1,7 @@
 'use client';
 // Globe tab. Spec: design/SismaApp.dc.html (isGlobe block + initGlobe): +/− zoom, tap a quake for the selected-quake
-// card. Filters, the Depth / Plates / Spin layers and the legend live in the pull-up filter panel; choosing a world
-// region there turns the globe to face it (and stops the spin unless the user turned it on). The Spin switch is on by
+// card. Filters, the Depth / Plates / Spin layers and the legend live in the pull-up filter panel; choosing a place
+// or a world region there turns the globe to face it (and stops the spin unless the user turned it on). The Spin switch is on by
 // default and remembered on the device once changed (sisma.globeSpin). My location (under −) turns to the device
 // position and zooms in (stopping the spin for this visit only); the location chosen in Me stays as it is.
 import { useRef, useState, useSyncExternalStore } from 'react';
@@ -12,6 +12,7 @@ import { Globe, type GlobeHandle } from '@/components/Globe';
 import { Legend, LocateNote, Selection, useLocateHere } from '@/components/stage/StageParts';
 import { FilterPanel, LayerToggle } from '@/components/stage/FilterPanel';
 import { REGION_VIEW } from '@/lib/world-regions';
+import { fitArea } from '@/lib/map-fit';
 import styles from '@/components/stage/stage.module.css';
 
 const RM = '(prefers-reduced-motion: reduce)';
@@ -29,14 +30,17 @@ export default function GlobePage() {
   const { locations, active } = useApp();
   const locate = useLocateHere();
   const device = locations.find(l => l.fromDevice) ?? null;
-  const { mapList: list, loaded, worldReg } = useQuakeData();
+  const { mapList: list, loaded, worldReg, region } = useQuakeData();
   const reducedMotion = useSyncExternalStore(subscribeRM, () => matchMedia(RM).matches, () => false);
   const globe = useRef<GlobeHandle>(null);
   const [depth, setDepth] = useState(false);
   const [plates, setPlates] = useState(false);
   const savedSpin = useSyncExternalStore(subscribeSpin, readSpin, () => null);
   const [spinPref, setSpin] = useState<boolean | null>(null); // this visit only (My location stops the spin)
-  const regionView = worldReg ? REGION_VIEW[worldReg] ?? (worldReg === 'polar' ? { lat: -75, lon: 0 } : null) : null;
+  // A chosen place (the Place filter) turns the globe to face its earthquakes; otherwise a chosen world region.
+  const placeArea = region !== 'all' ? fitArea(list) : null;
+  const regionView = placeArea ?? (worldReg ? REGION_VIEW[worldReg] ?? (worldReg === 'polar' ? { lat: -75, lon: 0 } : null) : null);
+  const viewKey = placeArea ? `place:${worldReg ?? ''}|${region}` : `wr:${worldReg}`;
   // Spins by default unless the user prefers reduced motion or a region is chosen (the spin would turn it away); the
   // switch, once changed, is kept on the device and wins over the default.
   const spin = spinPref ?? savedSpin ?? (!reducedMotion && !regionView);
@@ -48,7 +52,7 @@ export default function GlobePage() {
     <div className={`${styles.stage} ${styles.globeStage}`}>
       <Globe ref={globe} quakes={list} center={locations[active]} selectedId={selId} onSelect={q => { setSelId(q?.id ?? null); setSheet(false); }}
         depthMode={depth} plates={plates} spin={spin} label={t('count', { n: list.length })}
-        focus={regionView ? { key: `wr:${worldReg}`, lat: regionView.lat, lon: regionView.lon } : null} here={device} />
+        focus={regionView ? { key: viewKey, lat: regionView.lat, lon: regionView.lon } : null} here={device} />
       <div className={styles.zoomPill} data-map-overlay="">
         <button type="button" onClick={() => globe.current?.zoomBy(1.6)} aria-label={m.dash.zoom_in} title={m.dash.zoom_in}><span className="ms">add</span></button>
         <hr />

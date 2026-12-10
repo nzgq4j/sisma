@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Hapus filter</Ui> mengembalikan semuanya.</li>
           </ul>
           <p>Di bagian <strong>Lapisan</strong> Anda bisa menampilkan <strong>batas lempeng</strong> tektonik. Panel ini juga menampilkan legenda magnitudo.</p>
-          <Callout><p>Memilih wilayah juga memperbesar peta ke wilayah itu dan memutar globe agar menghadapnya.</p></Callout>
+          <Callout><p>Memilih wilayah atau tempat juga memperbesar peta ke sana dan memutar globe agar menghadapnya.</p></Callout>
         </div>
         <Shot src="filters" alt="Panel filter terbuka: rentang waktu, magnitudo, wilayah, dan tempat" caption="Panel filter" />
       </div>

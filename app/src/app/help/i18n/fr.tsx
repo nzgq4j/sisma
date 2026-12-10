@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Effacer les filtres</Ui> rétablit tout.</li>
           </ul>
           <p>Sous <strong>Calques</strong>, vous pouvez afficher les <strong>limites des plaques</strong> tectoniques. Le panneau affiche aussi la légende des magnitudes.</p>
-          <Callout><p>Choisir une région zoome aussi la carte sur elle et tourne le globe pour lui faire face.</p></Callout>
+          <Callout><p>Choisir une région ou un lieu zoome aussi la carte sur cette zone et tourne le globe pour lui faire face.</p></Callout>
         </div>
         <Shot src="filters" alt="Panneau des filtres ouvert : période, magnitude, région et lieu" caption="Le panneau des filtres" />
       </div>

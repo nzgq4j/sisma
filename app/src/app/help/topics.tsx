@@ -144,7 +144,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Clear filters</Ui> puts everything back.</li>
           </ul>
           <p>Under <strong>Layers</strong> you can show tectonic <strong>plate boundaries</strong>. The panel also shows the magnitude legend.</p>
-          <Callout><p>Choosing a region also zooms the map to it and turns the globe to face it.</p></Callout>
+          <Callout><p>Choosing a region or a place also zooms the map to it and turns the globe to face it.</p></Callout>
         </div>
         <Shot src="filters" alt="Filters panel open: time range, magnitude, region and place" caption="The filters panel" />
       </div>

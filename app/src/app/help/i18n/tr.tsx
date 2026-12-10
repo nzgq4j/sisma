@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Filtreleri temizle</Ui> her şeyi eski haline getirir.</li>
           </ul>
           <p><strong>Katmanlar</strong> altında tektonik <strong>levha sınırlarını</strong> gösterebilirsin. Panelde büyüklük açıklaması da bulunur.</p>
-          <Callout><p>Bir bölge seçmek haritayı o bölgeye yakınlaştırır ve küreyi de ona doğru çevirir.</p></Callout>
+          <Callout><p>Bir bölge ya da yer seçmek haritayı oraya yakınlaştırır ve küreyi de ona doğru çevirir.</p></Callout>
         </div>
         <Shot src="filters" alt="Açık filtre paneli: zaman aralığı, büyüklük, bölge ve yer" caption="Filtre paneli" />
       </div>

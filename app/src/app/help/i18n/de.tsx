@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Filter zurücksetzen</Ui> stellt alles wieder her.</li>
           </ul>
           <p>Unter <strong>Ebenen</strong> kannst du tektonische <strong>Plattengrenzen</strong> einblenden. Das Feld zeigt außerdem die Magnitudenlegende.</p>
-          <Callout><p>Wenn du eine Region wählst, zoomt die Karte auch dorthin und der Globus dreht sich zu ihr.</p></Callout>
+          <Callout><p>Wenn du eine Region oder einen Ort wählst, zoomt die Karte auch dorthin und der Globus dreht sich dorthin.</p></Callout>
         </div>
         <Shot src="filters" alt="Geöffnetes Filterfeld: Zeitraum, Magnitude, Region und Ort" caption="Das Filterfeld" />
       </div>

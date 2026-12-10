@@ -75,7 +75,8 @@ Rename app/src/app/app/science/-slug-/ to app/src/app/app/science/[slug]/ (the e
    GET /api/felt-map heatmap in Show region (lib/feltmap.ts; 180 s window, ≥ 3 people per ~10 km cell; Me toggle)
 4. Map tab (done): d3-geo Mercator rotated to the user's longitude, d3-zoom, plate boundaries toggle — components/dash/WorldMap.tsx
    Filters + layers + legend in a pull-up panel (components/stage/FilterPanel.tsx, peek / half / full like polar lights);
-   choosing a world region zooms the map (lib/world-regions.ts REGION_VIEW) and turns the Globe to face it
+   choosing a world region zooms the map (lib/world-regions.ts REGION_VIEW) and turns the Globe to face it; choosing a
+   Place zooms the map to its earthquakes (lib/map-fit.ts fitArea) and turns the Globe to face them
    Region view (/app/map?focus=<id>): ~7.5° across the shorter side, pulsing focus marker, callouts for nearby events,
    top card = Back to world map + Layers only; the felt legend (totals + intensity scale) is on the event's full card (Details),
    1:50m coastlines when zoomed in; city names from web zoom 4 (lib/cities.ts, public/data/cities.json from Natural Earth

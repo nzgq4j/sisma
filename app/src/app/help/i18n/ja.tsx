@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>フィルターをクリア</Ui>ですべて元に戻ります。</li>
           </ul>
           <p><strong>レイヤー</strong>では、<strong>プレート境界</strong>を表示できます。パネルにはマグニチュードの凡例も表示されます。</p>
-          <Callout><p>地域を選ぶと、地図がその地域にズームし、地球儀もその方向を向きます。</p></Callout>
+          <Callout><p>地域や場所を選ぶと、地図がそこにズームし、地球儀もその方向を向きます。</p></Callout>
         </div>
         <Shot src="filters" alt="フィルターパネルを開いたところ：期間、マグニチュード、地域、場所" caption="フィルターパネル" />
       </div>

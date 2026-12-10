@@ -1,7 +1,7 @@
 'use client';
 // Map tab. Spec: design/SismaApp.dc.html (isMap block + drawMap): Mercator rotated to the user's longitude,
 // zoom 1–40, tap a pin for the selected-quake card. Filters, layers and the legend live in the pull-up filter panel;
-// choosing a world region there zooms the map to that region.
+// choosing a place there zooms the map to its earthquakes, a world region to that region.
 // /app/map?focus=<quake id> ("Show region") zooms to ~7.5° across the shorter side of the view around that quake,
 // marks it as the event in focus (pulsing marker, summary card below) and draws its felt reports. Tapping a nearby
 // event there opens a callout on the map; tapping the callout makes that event the focus. The Layers button beside
@@ -31,6 +31,7 @@ import { Legend, LocateNote, Selection, useLocateHere } from '@/components/stage
 import { FilterPanel, LayerToggle } from '@/components/stage/FilterPanel';
 import { Sheet } from '@/components/Sheet';
 import { REGION_SPAN, REGION_VIEW } from '@/lib/world-regions';
+import { fitArea } from '@/lib/map-fit';
 import { FELT_NEUTRAL, MMI_COLORS, ROMAN } from '@/lib/theme';
 import { feltGrid } from '@/lib/felt-grid';
 import { readFeltOn, writeFeltOn } from '@/lib/felt-pref';
@@ -52,7 +53,7 @@ function MapView() {
   const { locations, active } = useApp();
   const locate = useLocateHere();
   const device = locations.find(l => l.fromDevice) ?? null;
-  const { mapList: list, all, loaded, worldReg } = useQuakeData();
+  const { mapList: list, all, loaded, worldReg, region } = useQuakeData();
   const [plates, setPlates] = useState(false);
   // Felt maps (all felt layers together) shown in the region view: one switch in the Layers sheet, kept on this device.
   const [feltOn, setFeltOnState] = useState(true);
@@ -67,8 +68,10 @@ function MapView() {
   const [picked, setPicked] = useState<string | null>(null);
   const [sheet, setSheet] = useState(false);
   const focusQuake = focusId ? all.find(q => hasId(q, focusId)) ?? null : null;
-  // A chosen world region frames the map on it (the event in focus of "Show region" comes first).
+  // A chosen place (the Place filter) frames the map on its earthquakes; otherwise a chosen world region frames it on
+  // that region (the event in focus of "Show region" comes first). A place inside a region is the narrower view.
   const regionView = worldReg ? REGION_VIEW[worldReg] : null;
+  const placeArea = region !== 'all' ? fitArea(list) : null;
   // In the region view the card below always shows the event in focus; other events open a callout instead.
   const selId = focusQuake ? focusQuake.id : picked;
   const sel = list.find(q => q.id === selId) ?? all.find(q => q.id === selId) ?? null;
@@ -178,6 +181,7 @@ function MapView() {
         popup={calloutQuake ? { id: calloutQuake.id, content: <NearbyCallout q={calloutQuake} onOpen={() => showRegion(calloutQuake.id)} /> } : null}
         projection="mercator" plates={plates} toolsClassName={styles.mapTools}
         focus={focusQuake ? { key: focusQuake.id, lat: focusQuake.lat, lon: focusQuake.lon, span: REGION_SPAN, y: 0.42 }
+          : placeArea ? { key: `place:${worldReg ?? ''}|${region}`, lat: placeArea.lat, lon: placeArea.lon, spanX: placeArea.spanX, spanY: placeArea.spanY, y: 0.42 }
           : regionView ? { key: `wr:${worldReg}`, ...regionView, y: 0.42 } : null}
         felt={feltOn ? grid : []} onReset={focusId ? exitRegion : undefined}
         onLocate={locate.go} here={device} />

@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Borrar filtros</Ui> lo deja todo como estaba.</li>
           </ul>
           <p>En <strong>Capas</strong> puedes mostrar los <strong>límites de las placas</strong> tectónicas. El panel también muestra la leyenda de magnitudes.</p>
-          <Callout><p>Al elegir una región, el mapa también hace zoom hacia ella y el globo gira para mostrarla.</p></Callout>
+          <Callout><p>Al elegir una región o un lugar, el mapa también hace zoom hacia allí y el globo gira para mostrarlo.</p></Callout>
         </div>
         <Shot src="filters" alt="Panel de filtros abierto: periodo, magnitud, región y lugar" caption="El panel de filtros" />
       </div>
