@@ -316,6 +316,7 @@
     "version_app": "App-Version {v} ({b})",
     "version_web": "Web-Version {r}",
     "delete": "Konto löschen",
+    "danger_zone": "Gefahrenzone",
     "delete_h": "Konto löschen?",
     "delete_p": "Dein Konto, deine gespeicherten Orte und Warneinstellungen werden dauerhaft gelöscht. Gesendete Spürmeldungen bleiben ohne deinen Namen erhalten.",
     "delete_sub": "Kündige zuerst dein sisma+-Abo und lösche dann dein Konto.",

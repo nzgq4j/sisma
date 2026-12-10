@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Cambiare indirizzo email</strong>: non è ancora possibile nell’app. Scrivi a <a href={`mailto:${MAIL}`}>{MAIL}</a> dal tuo indirizzo attuale.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Sezione Account in Profilo: aiuto e supporto, nome visualizzato, email, password ed esci, con elimina account in una scheda a parte bordata di rosso" caption="Account, in fondo a Profilo" />
+        <Shot src="me" alt="Sezione Account in Profilo: aiuto e supporto, nome visualizzato, email, password ed esci" caption="Account, in Profilo" />
       </div>
 
       <h3 id="delete-account">Elimina il tuo account</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>Se hai sisma+, annullalo prima (vedi <Link href="/help/plus#cancel">Annullare sisma+</Link>). sisma non elimina un account con un abbonamento che si sta ancora rinnovando.</li>
-            <li>In <Ui>Profilo</Ui>, tocca <Ui>Elimina account</Ui>, poi <Ui>Elimina definitivamente</Ui>.</li>
+            <li>In <Ui>Profilo</Ui>, scorri fino a <Ui>Zona pericolosa</Ui> in fondo, tocca <Ui>Elimina account</Ui>, poi <Ui>Elimina definitivamente</Ui>.</li>
           </ol>
           <p>Questo rimuove definitivamente il tuo account, i luoghi salvati e le impostazioni degli avvisi. Le segnalazioni di risentimento che hai inviato vengono conservate senza il tuo nome. Eliminare l’account non elimina l’app Android; disinstallala a parte se vuoi. La nostra <Link href="/privacy#delete">informativa sulla privacy</Link> spiega cosa succede ai tuoi dati.</p>
         </div>

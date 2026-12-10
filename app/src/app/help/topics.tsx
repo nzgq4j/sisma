@@ -275,7 +275,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Change your email address</strong>: this isn’t possible in the app yet. Write to <a href={`mailto:${MAIL}`}>{MAIL}</a> from your current address.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Account section in Me: help and support, display name, email, password and sign out, with delete account in its own card outlined in red" caption="Account, at the bottom of Me" />
+        <Shot src="me" alt="Account section in Me: help and support, display name, email, password and sign out" caption="Account, in Me" />
       </div>
 
       <h3 id="delete-account">Delete your account</h3>
@@ -283,7 +283,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>If you have sisma+, cancel it first (see <Link href="/help/plus#cancel">Cancel sisma+</Link>). sisma won’t delete an account with a subscription that is still renewing.</li>
-            <li>In <Ui>Me</Ui>, tap <Ui>Delete account</Ui>, then <Ui>Delete permanently</Ui>.</li>
+            <li>In <Ui>Me</Ui>, scroll to <Ui>Danger Zone</Ui> at the bottom, tap <Ui>Delete account</Ui>, then <Ui>Delete permanently</Ui>.</li>
           </ol>
           <p>This permanently removes your account, saved locations and alert settings. Felt reports you sent are kept without your name. Deleting the account doesn’t delete the Android app; uninstall it separately if you want to. Our <Link href="/privacy#delete">privacy policy</Link> explains what happens to your data.</p>
         </div>

@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>更改邮箱地址</strong>：目前还无法在应用中更改。请用你当前的邮箱写信至 <a href={`mailto:${MAIL}`}>{MAIL}</a>。</li>
           </ul>
         </div>
-        <Shot src="me" alt="“我的”中的账户部分：帮助与支持、显示名称、邮箱、密码和退出登录；删除账户位于单独的红框卡片中" caption="账户，位于“我的”底部" />
+        <Shot src="me" alt="“我的”中的账户部分：帮助与支持、显示名称、邮箱、密码和退出登录" caption="“我的”中的账户" />
       </div>
 
       <h3 id="delete-account">删除你的账户</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>如果你订阅了 sisma+，请先取消（请参阅<Link href="/help/plus#cancel">取消 sisma+</Link>）。sisma 不会删除仍在自动续订的账户。</li>
-            <li>在<Ui>我的</Ui>中点按<Ui>删除账户</Ui>，然后点按<Ui>永久删除</Ui>。</li>
+            <li>在<Ui>我的</Ui>中滚动到底部的<Ui>危险区域</Ui>，点按<Ui>删除账户</Ui>，然后点按<Ui>永久删除</Ui>。</li>
           </ol>
           <p>这会永久删除你的账户、已保存的地点和提醒设置。你提交过的有感报告会保留，但不含你的姓名。删除账户不会删除 Android 应用；如有需要，请另行卸载。我们的<Link href="/privacy#delete">隐私政策</Link>说明了你的数据会如何处理。</p>
         </div>
