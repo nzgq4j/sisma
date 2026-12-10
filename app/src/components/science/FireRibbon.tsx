@@ -28,7 +28,7 @@ import {
 import { MAX_SPAN_DAYS, type DepthFilter } from '@/lib/ribbon/history';
 import type { RibbonVolcano, VolcanoResponse, VolcanoStatus } from '@/lib/ribbon/volcanoes';
 import {
-  DEPTH_BANDS, GROUPS, MIN_MAGS, PERIODS, PERIOD_MS, POLL_MS, RELIEF, STALE_MS, depthColour, fromRow, markerOpacity, markerRadius,
+  GROUPS, MAG_KEY, MIN_MAGS, PERIODS, PERIOD_MS, POLL_MS, RELIEF, STALE_MS, fromRow, quakeColour, markerOpacity, markerRadius,
   type GroupId, type MinMag, type Period, type Relief, type RibbonQuake, type RibbonResponse, type TerrainResponse,
 } from '@/lib/ribbon/shared';
 
@@ -507,7 +507,7 @@ export function FireRibbonPage() {
                     {largest.map(q => (
                       <li key={q.id}>
                         <button type="button" aria-pressed={q.id === sel} onClick={() => { pickQuake(q.id); setShow(x => ({ ...x, quakes: true })); goTo(q.x - 400, q.x + 400); }}>
-                          <i style={{ background: depthColour(q.depth) }} aria-hidden="true" />
+                          <i style={{ background: quakeColour(q.mag) }} aria-hidden="true" />
                           <b>M{q.mag !== null ? mag1.format(q.mag) : '–'}</b>
                           <span>{q.place ?? k.regions[GROUPS[q.from]]}</span>
                         </button>
@@ -568,16 +568,12 @@ function Key({ volcanoes, terrain, relief, view }: { volcanoes: boolean; terrain
   const { m, nf } = useT();
   const k = m.ribbon;
   const dist = useDistance();
-  const edges = [0, ...DEPTH_BANDS.map(b => b.max)];
   return (
     <div className={styles.key}>
       <p className={styles.keyRow}>
-        <b>{k.key_depth}</b>
-        {DEPTH_BANDS.map((b, i) => (
-          <span key={b.color}>
-            <i style={{ background: b.color }} aria-hidden="true" />
-            {b.max === Infinity ? `> ${dist.depth(edges[i])}` : `${nf.format(Math.round(dist.units === 'mi' ? edges[i] / KM_PER_MI : edges[i]))}–${dist.depth(b.max)}`}
-          </span>
+        <b>{k.key_colour}</b>
+        {MAG_KEY.map(b => (
+          <span key={b.color}><i style={{ background: b.color }} aria-hidden="true" />{b.label}</span>
         ))}
       </p>
       <p className={styles.keyRow}>
@@ -654,7 +650,7 @@ function Detail({ q, onClose, when }: { q: RibbonQuake; onClose: () => void; whe
   return (
     <DetailWindow title={q.place ?? region} onClose={onClose}>
       <div className={styles.detailHead}>
-        <i style={{ background: depthColour(q.depth) }} aria-hidden="true" />
+        <i style={{ background: quakeColour(q.mag) }} aria-hidden="true" />
         <h2>{q.place ?? region}</h2>
         <button type="button" className={styles.close} onClick={onClose} aria-label={k.d_close}><span className="ms" aria-hidden="true">close</span></button>
       </div>
@@ -936,10 +932,10 @@ function Plot({ d, quakes, volcanoes, terrain, relief, period, fresh, selected, 
       const y = sy(q.depth), r = markerRadius(q.mag);
       g.globalAlpha = markerOpacity(now - q.time, period);
       g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2);
-      g.fillStyle = depthColour(q.depth); g.fill();
+      g.fillStyle = quakeColour(q.mag); g.fill();
       if (r >= 3) { g.lineWidth = 1.5; g.strokeStyle = BG; g.stroke(); }
       if (pulse > 0 && fresh.has(q.id)) {
-        g.globalAlpha = 0.6 * pulse; g.lineWidth = 1.5; g.strokeStyle = depthColour(q.depth);
+        g.globalAlpha = 0.6 * pulse; g.lineWidth = 1.5; g.strokeStyle = quakeColour(q.mag);
         g.beginPath(); g.arc(x, y, r + 3 + (1 - pulse) * 8, 0, Math.PI * 2); g.stroke();
       }
     }

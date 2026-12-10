@@ -5,7 +5,7 @@
 import { useMemo, useState } from 'react';
 import { useT } from '@/i18n/I18nProvider';
 import { Sheet } from '@/components/Sheet';
-import { depthColour, type RibbonQuake } from '@/lib/ribbon/shared';
+import { quakeColour, type RibbonQuake } from '@/lib/ribbon/shared';
 import type { RibbonVolcano } from '@/lib/ribbon/volcanoes';
 import styles from './ribbon.module.css';
 
@@ -63,7 +63,7 @@ export function RibbonSearch({ open, onClose, quakes, volcanoes, onPickQuake, on
             {found.quakes.map(e => (
               <li key={e.id}>
                 <button type="button" onClick={() => { onPickQuake(e); onClose(); }}>
-                  <i style={{ background: depthColour(e.depth) }} aria-hidden="true" />
+                  <i style={{ background: quakeColour(e.mag) }} aria-hidden="true" />
                   <b>M{e.mag !== null ? mag1.format(e.mag) : '–'}</b>
                   <span>{e.place ?? e.id} · {when.format(e.time)}</span>
                 </button>
