@@ -316,6 +316,7 @@
     "version_app": "Uygulama sürümü {v} ({b})",
     "version_web": "Web sürümü {r}",
     "delete": "Hesabı sil",
+    "danger_zone": "Tehlikeli Bölge",
     "delete_h": "Hesabın silinsin mi?",
     "delete_p": "Bu işlem hesabını, kayıtlı konumlarını ve uyarı ayarlarını kalıcı olarak siler. Gönderdiğin hissedilen deprem bildirimleri adın olmadan saklanır.",
     "delete_sub": "Önce sisma+ aboneliğini iptal et, ardından hesabını sil.",

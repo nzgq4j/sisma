@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Filtreleri temizle</Ui> her şeyi eski haline getirir.</li>
           </ul>
           <p><strong>Katmanlar</strong> altında tektonik <strong>levha sınırlarını</strong> gösterebilirsin. Panelde büyüklük açıklaması da bulunur.</p>
-          <Callout><p>Bir bölge seçmek haritayı o bölgeye yakınlaştırır ve küreyi de ona doğru çevirir.</p></Callout>
+          <Callout><p>Bir bölge ya da yer seçmek haritayı oraya yakınlaştırır ve küreyi de ona doğru çevirir.</p></Callout>
         </div>
         <Shot src="filters" alt="Açık filtre paneli: zaman aralığı, büyüklük, bölge ve yer" caption="Filtre paneli" />
       </div>
@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>E-posta adresini değiştirme</strong>: bu henüz uygulamada mümkün değil. Mevcut adresinden <a href={`mailto:${MAIL}`}>{MAIL}</a> adresine yaz.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Profil’deki Hesap bölümü: yardım ve destek, görünen ad, e-posta, şifre ve çıkış; hesabı silme ise kırmızı çerçeveli ayrı bir kartta" caption="Hesap, Profil’in en altında" />
+        <Shot src="me" alt="Profil’deki Hesap bölümü: yardım ve destek, görünen ad, e-posta, şifre ve çıkış" caption="Hesap, Profil’de" />
       </div>
 
       <h3 id="delete-account">Hesabını sil</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>sisma+ aboneliğin varsa önce onu iptal et (bkz. <Link href="/help/plus#cancel">sisma+ iptali</Link>). sisma, yenilenmeye devam eden bir aboneliği olan hesabı silmez.</li>
-            <li><Ui>Profil</Ui> sekmesinde <Ui>Hesabı sil</Ui>, ardından <Ui>Kalıcı olarak sil</Ui> düğmesine dokun.</li>
+            <li><Ui>Profil</Ui> sekmesinde en alttaki <Ui>Tehlikeli Bölge</Ui> bölümüne in, <Ui>Hesabı sil</Ui>, ardından <Ui>Kalıcı olarak sil</Ui> düğmesine dokun.</li>
           </ol>
           <p>Bu işlem hesabını, kayıtlı konumlarını ve uyarı ayarlarını kalıcı olarak siler. Gönderdiğin hissedilme bildirimleri adın olmadan saklanır. Hesabı silmek Android uygulamasını silmez; istersen uygulamayı ayrıca kaldır. Verilerine ne olduğunu <Link href="/privacy#delete">gizlilik politikamız</Link> açıklar.</p>
         </div>

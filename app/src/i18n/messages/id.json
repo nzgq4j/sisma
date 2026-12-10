@@ -316,6 +316,7 @@
     "version_app": "Versi aplikasi {v} ({b})",
     "version_web": "Versi web {r}",
     "delete": "Hapus akun",
+    "danger_zone": "Zona Bahaya",
     "delete_h": "Hapus akun Anda?",
     "delete_p": "Ini akan menghapus akun, lokasi tersimpan, dan pengaturan peringatan secara permanen. Laporan guncangan yang Anda kirim tetap disimpan tanpa nama Anda.",
     "delete_sub": "Batalkan langganan sisma+ terlebih dahulu, lalu hapus akun Anda.",

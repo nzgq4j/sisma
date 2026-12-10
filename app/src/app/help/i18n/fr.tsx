@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Effacer les filtres</Ui> rétablit tout.</li>
           </ul>
           <p>Sous <strong>Calques</strong>, vous pouvez afficher les <strong>limites des plaques</strong> tectoniques. Le panneau affiche aussi la légende des magnitudes.</p>
-          <Callout><p>Choisir une région zoome aussi la carte sur elle et tourne le globe pour lui faire face.</p></Callout>
+          <Callout><p>Choisir une région ou un lieu zoome aussi la carte sur cette zone et tourne le globe pour lui faire face.</p></Callout>
         </div>
         <Shot src="filters" alt="Panneau des filtres ouvert : période, magnitude, région et lieu" caption="Le panneau des filtres" />
       </div>
@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Changer d’adresse e-mail</strong> : ce n’est pas encore possible dans l’app. Écrivez à <a href={`mailto:${MAIL}`}>{MAIL}</a> depuis votre adresse actuelle.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Section Compte dans Profil : aide et assistance, nom affiché, e-mail, mot de passe et déconnexion, avec la suppression du compte dans une carte à part, bordée de rouge" caption="Le compte, en bas de Profil" />
+        <Shot src="me" alt="Section Compte dans Profil : aide et assistance, nom affiché, e-mail, mot de passe et déconnexion" caption="Le compte, dans Profil" />
       </div>
 
       <h3 id="delete-account">Supprimer votre compte</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>Si vous avez sisma+, résiliez-le d’abord (voir <Link href="/help/plus#cancel">Résilier sisma+</Link>). sisma ne supprime pas un compte dont l’abonnement se renouvelle encore.</li>
-            <li>Dans <Ui>Profil</Ui>, touchez <Ui>Supprimer le compte</Ui>, puis <Ui>Supprimer définitivement</Ui>.</li>
+            <li>Dans <Ui>Profil</Ui>, faites défiler jusqu’à <Ui>Zone de danger</Ui>, tout en bas, touchez <Ui>Supprimer le compte</Ui>, puis <Ui>Supprimer définitivement</Ui>.</li>
           </ol>
           <p>Cela supprime définitivement votre compte, vos lieux enregistrés et vos réglages d’alerte. Les témoignages de ressenti que vous avez envoyés sont conservés sans votre nom. Supprimer le compte ne supprime pas l’app Android ; désinstallez-la séparément si vous le souhaitez. Notre <Link href="/privacy#delete">politique de confidentialité</Link> explique ce qu’il advient de vos données.</p>
         </div>

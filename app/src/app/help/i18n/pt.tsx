@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Limpar filtros</Ui> volta tudo ao padrão.</li>
           </ul>
           <p>Em <strong>Camadas</strong> você pode mostrar os <strong>limites das placas</strong> tectônicas. O painel também mostra a legenda de magnitude.</p>
-          <Callout><p>Escolher uma região também aproxima o mapa dela e gira o globo para mostrá-la de frente.</p></Callout>
+          <Callout><p>Escolher uma região ou um local também aproxima o mapa dessa área e gira o globo para mostrá-la de frente.</p></Callout>
         </div>
         <Shot src="filters" alt="Painel de filtros aberto: período, magnitude, região e local" caption="O painel de filtros" />
       </div>
@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Alterar seu endereço de e-mail</strong>: ainda não é possível no app. Escreva para <a href={`mailto:${MAIL}`}>{MAIL}</a> a partir do seu endereço atual.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Seção Conta em Perfil: ajuda e suporte, nome de exibição, e-mail, senha e sair, com excluir conta em um cartão próprio com borda vermelha" caption="Conta, no fim de Perfil" />
+        <Shot src="me" alt="Seção Conta em Perfil: ajuda e suporte, nome de exibição, e-mail, senha e sair" caption="Conta, em Perfil" />
       </div>
 
       <h3 id="delete-account">Excluir sua conta</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>Se você tem o sisma+, cancele primeiro (veja <Link href="/help/plus#cancel">Cancelar o sisma+</Link>). O sisma não exclui uma conta com uma assinatura que ainda está sendo renovada.</li>
-            <li>Em <Ui>Perfil</Ui>, toque em <Ui>Excluir conta</Ui> e depois em <Ui>Excluir permanentemente</Ui>.</li>
+            <li>Em <Ui>Perfil</Ui>, role até <Ui>Zona de perigo</Ui>, no fim, toque em <Ui>Excluir conta</Ui> e depois em <Ui>Excluir permanentemente</Ui>.</li>
           </ol>
           <p>Isso remove de forma permanente sua conta, seus locais salvos e suas configurações de alerta. Os relatos de percepção que você enviou são mantidos sem seu nome. Excluir a conta não remove o app para Android; desinstale-o separadamente se quiser. Nossa <Link href="/privacy#delete">política de privacidade</Link> explica o que acontece com seus dados.</p>
         </div>

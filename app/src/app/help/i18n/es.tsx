@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Borrar filtros</Ui> lo deja todo como estaba.</li>
           </ul>
           <p>En <strong>Capas</strong> puedes mostrar los <strong>límites de las placas</strong> tectónicas. El panel también muestra la leyenda de magnitudes.</p>
-          <Callout><p>Al elegir una región, el mapa también hace zoom hacia ella y el globo gira para mostrarla.</p></Callout>
+          <Callout><p>Al elegir una región o un lugar, el mapa también hace zoom hacia allí y el globo gira para mostrarlo.</p></Callout>
         </div>
         <Shot src="filters" alt="Panel de filtros abierto: periodo, magnitud, región y lugar" caption="El panel de filtros" />
       </div>
@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Cambiar tu dirección de correo</strong>: aún no se puede hacer en la app. Escribe a <a href={`mailto:${MAIL}`}>{MAIL}</a> desde tu dirección actual.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Sección Cuenta en Perfil: ayuda y soporte, nombre visible, correo, contraseña y cerrar sesión, con eliminar cuenta en su propia tarjeta con borde rojo" caption="Cuenta, al final de Perfil" />
+        <Shot src="me" alt="Sección Cuenta en Perfil: ayuda y soporte, nombre visible, correo, contraseña y cerrar sesión" caption="Cuenta, en Perfil" />
       </div>
 
       <h3 id="delete-account">Eliminar tu cuenta</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>Si tienes sisma+, cancélalo primero (consulta <Link href="/help/plus#cancel">Cancelar sisma+</Link>). sisma no elimina una cuenta con una suscripción que todavía se renueva.</li>
-            <li>En <Ui>Perfil</Ui>, toca <Ui>Eliminar cuenta</Ui> y luego <Ui>Eliminar para siempre</Ui>.</li>
+            <li>En <Ui>Perfil</Ui>, baja hasta <Ui>Zona de peligro</Ui> al final, toca <Ui>Eliminar cuenta</Ui> y luego <Ui>Eliminar para siempre</Ui>.</li>
           </ol>
           <p>Esto elimina para siempre tu cuenta, tus ubicaciones guardadas y tus ajustes de alertas. Los reportes de sismos sentidos que enviaste se conservan sin tu nombre. Eliminar la cuenta no elimina la app de Android; desinstálala por separado si quieres. Nuestra <Link href="/privacy#delete">política de privacidad</Link> explica qué pasa con tus datos.</p>
         </div>

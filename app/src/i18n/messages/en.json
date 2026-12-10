@@ -316,6 +316,7 @@
     "version_app": "App version {v} ({b})",
     "version_web": "Web version {r}",
     "delete": "Delete account",
+    "danger_zone": "Danger Zone",
     "delete_h": "Delete your account?",
     "delete_p": "This permanently removes your account, saved locations and alert settings. Felt reports you sent are kept without your name.",
     "delete_sub": "Cancel your sisma+ subscription first, then delete your account.",

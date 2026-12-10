@@ -316,6 +316,7 @@
     "version_app": "Versión de la app {v} ({b})",
     "version_web": "Versión web {r}",
     "delete": "Eliminar cuenta",
+    "danger_zone": "Zona de peligro",
     "delete_h": "¿Eliminar tu cuenta?",
     "delete_p": "Esto elimina para siempre tu cuenta, tus ubicaciones guardadas y tus alertas. Los reportes de sismos sentidos se conservan sin tu nombre.",
     "delete_sub": "Primero cancela tu suscripción a sisma+ y después elimina tu cuenta.",

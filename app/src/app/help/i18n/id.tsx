@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Hapus filter</Ui> mengembalikan semuanya.</li>
           </ul>
           <p>Di bagian <strong>Lapisan</strong> Anda bisa menampilkan <strong>batas lempeng</strong> tektonik. Panel ini juga menampilkan legenda magnitudo.</p>
-          <Callout><p>Memilih wilayah juga memperbesar peta ke wilayah itu dan memutar globe agar menghadapnya.</p></Callout>
+          <Callout><p>Memilih wilayah atau tempat juga memperbesar peta ke sana dan memutar globe agar menghadapnya.</p></Callout>
         </div>
         <Shot src="filters" alt="Panel filter terbuka: rentang waktu, magnitudo, wilayah, dan tempat" caption="Panel filter" />
       </div>
@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>Mengubah alamat email</strong>: belum bisa dilakukan di aplikasi. Kirim email ke <a href={`mailto:${MAIL}`}>{MAIL}</a> dari alamat Anda saat ini.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Bagian Akun di Saya: bantuan dan dukungan, nama tampilan, email, kata sandi, dan keluar, dengan hapus akun di kartu tersendiri berbingkai merah" caption="Akun, di bagian bawah Saya" />
+        <Shot src="me" alt="Bagian Akun di Saya: bantuan dan dukungan, nama tampilan, email, kata sandi, dan keluar" caption="Akun, di Saya" />
       </div>
 
       <h3 id="delete-account">Menghapus akun Anda</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>Jika Anda punya sisma+, batalkan dulu (lihat <Link href="/help/plus#cancel">Membatalkan sisma+</Link>). sisma tidak akan menghapus akun yang langganannya masih diperpanjang.</li>
-            <li>Di <Ui>Saya</Ui>, ketuk <Ui>Hapus akun</Ui>, lalu <Ui>Hapus permanen</Ui>.</li>
+            <li>Di <Ui>Saya</Ui>, gulir ke <Ui>Zona Bahaya</Ui> di bagian paling bawah, ketuk <Ui>Hapus akun</Ui>, lalu <Ui>Hapus permanen</Ui>.</li>
           </ol>
           <p>Ini menghapus akun, lokasi tersimpan, dan setelan peringatan Anda secara permanen. Laporan guncangan yang Anda kirim tetap disimpan tanpa nama Anda. Menghapus akun tidak menghapus aplikasi Android; copot pemasangannya secara terpisah jika Anda mau. <Link href="/privacy#delete">Kebijakan privasi</Link> kami menjelaskan apa yang terjadi pada data Anda.</p>
         </div>

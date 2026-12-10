@@ -131,7 +131,7 @@ export const TOPICS: Topic[] = [
             <li><Ui>Filter zurücksetzen</Ui> stellt alles wieder her.</li>
           </ul>
           <p>Unter <strong>Ebenen</strong> kannst du tektonische <strong>Plattengrenzen</strong> einblenden. Das Feld zeigt außerdem die Magnitudenlegende.</p>
-          <Callout><p>Wenn du eine Region wählst, zoomt die Karte auch dorthin und der Globus dreht sich zu ihr.</p></Callout>
+          <Callout><p>Wenn du eine Region oder einen Ort wählst, zoomt die Karte auch dorthin und der Globus dreht sich dorthin.</p></Callout>
         </div>
         <Shot src="filters" alt="Geöffnetes Filterfeld: Zeitraum, Magnitude, Region und Ort" caption="Das Filterfeld" />
       </div>
@@ -262,7 +262,7 @@ export const TOPICS: Topic[] = [
             <li><strong>E-Mail-Adresse ändern</strong>: Das ist in der App noch nicht möglich. Schreib von deiner aktuellen Adresse an <a href={`mailto:${MAIL}`}>{MAIL}</a>.</li>
           </ul>
         </div>
-        <Shot src="me" alt="Kontobereich unter Profil: Hilfe & Support, Anzeigename, E-Mail, Passwort und Abmelden, darunter Konto löschen in einer eigenen, rot umrandeten Karte" caption="Konto, ganz unten unter Profil" />
+        <Shot src="me" alt="Kontobereich unter Profil: Hilfe & Support, Anzeigename, E-Mail, Passwort und Abmelden" caption="Konto, unter Profil" />
       </div>
 
       <h3 id="delete-account">Konto löschen</h3>
@@ -270,7 +270,7 @@ export const TOPICS: Topic[] = [
         <div>
           <ol className={s.steps}>
             <li>Wenn du sisma+ hast, kündige es zuerst (siehe <Link href="/help/plus#cancel">sisma+ kündigen</Link>). sisma löscht kein Konto mit einem Abo, das sich noch verlängert.</li>
-            <li>Tippe unter <Ui>Profil</Ui> auf <Ui>Konto löschen</Ui> und dann auf <Ui>Endgültig löschen</Ui>.</li>
+            <li>Scrolle unter <Ui>Profil</Ui> ganz nach unten zur <Ui>Gefahrenzone</Ui>, tippe auf <Ui>Konto löschen</Ui> und dann auf <Ui>Endgültig löschen</Ui>.</li>
           </ol>
           <p>Dadurch werden dein Konto, deine gespeicherten Orte und Warneinstellungen dauerhaft gelöscht. Gesendete Spürmeldungen bleiben ohne deinen Namen erhalten. Das Löschen des Kontos entfernt nicht die Android-App; deinstalliere sie bei Bedarf separat. Unsere <Link href="/privacy#delete">Datenschutzerklärung</Link> erklärt, was mit deinen Daten passiert.</p>
         </div>
