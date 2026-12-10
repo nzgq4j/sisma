@@ -1067,7 +1067,6 @@
     "cam_section": "Coupe",
     "cam_top": "Vue du dessus",
     "chart_label_3d": "Vue 3D de {n} séismes entre {a} et {b} le long du tracé, avec le relief et la profondeur.",
-    "hint_3d": "Faites glisser pour tourner, ou pour déplacer avec Déplacer activé ; pincez ou faites défiler pour zoomer ; touchez un point ou un triangle pour les détails.",
     "drag_move": "Déplacer",
     "reset_view": "Réinitialiser la vue",
     "prev": "Reculer le long du tracé",

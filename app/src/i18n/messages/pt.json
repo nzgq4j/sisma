@@ -1067,7 +1067,6 @@
     "cam_section": "Corte transversal",
     "cam_top": "De cima",
     "chart_label_3d": "Visualização 3D de {n} terremotos entre {a} e {b} ao longo da rota, com relevo e profundidade.",
-    "hint_3d": "Arraste para girar, ou para deslocar com Mover ativado; use o gesto de pinça ou role para ampliar; toque em um ponto ou triângulo para ver detalhes.",
     "drag_move": "Mover",
     "reset_view": "Redefinir vista",
     "prev": "Voltar ao longo da rota",

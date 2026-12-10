@@ -1067,7 +1067,6 @@
     "cam_section": "Querschnitt",
     "cam_top": "Von oben",
     "chart_label_3d": "3D-Ansicht von {n} Erdbeben zwischen {a} und {b} entlang der Route, mit Gelände und Tiefe.",
-    "hint_3d": "Ziehen zum Drehen, mit Verschieben zum Verschieben; mit zwei Fingern oder Scrollen zoomen; Punkt oder Dreieck antippen für Details.",
     "drag_move": "Verschieben",
     "reset_view": "Ansicht zurücksetzen",
     "prev": "Entlang der Route zurück",

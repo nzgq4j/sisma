@@ -738,7 +738,6 @@ function View3D({ d, win, setWin, cam, setCam, quakes, frame, volcanoes, showTer
         <Ribbon3D centre={win.centre} span={win.span} quakes={quakes} frame={frame} volcanoes={volcanoes} showTerrain={showTerrain} relief={relief} camera={cam} onCamera={setCam} tools={tools}
           period={period} now={now} selected={selected} selectedV={selectedV} onSelect={onSelect} onSelectV={onSelectV} labels={labels} />
       </div>
-      <p className={styles.hint3d}>{k.hint_3d}</p>
       <div className={styles.zoom}>
         <button type="button" onClick={() => move(-1)} disabled={win.centre <= lo} aria-label={k.prev}><span className="ms" aria-hidden="true">chevron_left</span></button>
         <span>{k.window.replace('{a}', dist.dist(Math.max(0, win.centre - win.span / 2))).replace('{b}', dist.dist(Math.min(d.lengthKm, win.centre + win.span / 2)))}</span>

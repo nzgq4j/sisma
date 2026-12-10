@@ -1067,7 +1067,6 @@
     "cam_section": "Kesit",
     "cam_top": "Yukarıdan",
     "chart_label_3d": "Rota boyunca {a} ile {b} arasındaki {n} depremin arazi ve derinlikle 3B görünümü.",
-    "hint_3d": "Döndürmek için sürükleyin, Taşı açıkken kaydırmak için sürükleyin; yakınlaştırmak için kıstırın veya kaydırın; ayrıntılar için bir noktaya ya da üçgene dokunun.",
     "drag_move": "Taşı",
     "reset_view": "Görünümü sıfırla",
     "prev": "Rota boyunca geri git",
