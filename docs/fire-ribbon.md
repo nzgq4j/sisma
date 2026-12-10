@@ -400,40 +400,6 @@ the play and info buttons are smaller. The play controls in history mode, search
   event kept once, with its latest values; source values unchanged; depth classes; marker size and opacity bounds.
 - Checked by hand on 26 November 2026 with the live feed: 9,580 events in the past 30 days, 9,246 of them earthquakes.
 
-## Volcano terrain in 3D (Copernicus DEM)
-
-A volcano's details (tap its triangle or cone, or pick it in search or the lists) offer **Terrain in 3D**
-(`components/science/VolcanoTerrain.tsx`): a full-screen Three.js view of the 36 km × 36 km around the catalogue
-position, sisma+ only.
-
-- **Source**: Copernicus DEM GLO-30 Public (1 arc second, about 30 m), the 2021 release, read from the Cloud
-  Optimized GeoTIFFs in the public S3 bucket `copernicus-dem-30m` (registry.opendata.aws/copernicus-dem; tile names
-  `Copernicus_DSM_COG_10_<N|S>dd_00_<E|W>ddd_00_DEM`, by the tile's south-west corner; checked for Fuji, N35 E138, and
-  Cotopaxi, S01 W079). Where a GLO-30 tile is not public (a few countries), GLO-90 (`copernicus-dem-90m`, 3 arc
-  seconds) is used. Open ocean has no tiles: height 0, the dataset's own convention. Tiles are 1° and about 43 MB; only
-  byte ranges are read (HTTP range requests through `geotiff` 3.0.5), using the tiles' internal overviews.
-- **Processing** (`lib/ribbon/volcano-terrain.ts`, tested): a 360 × 360 grid of 100 m cells, square in kilometres,
-  centred on the volcano; each cell is filled from the tile its centre falls in (patches can span up to four tiles,
-  including across the 180° meridian), with bilinear resampling. Fill values become 0. Heights in whole metres.
-- **API**: `GET /api/science/ribbon/volcano-terrain?n=<volcano number>` (sisma+; the position comes from the
-  Smithsonian catalogue, never from the request). About 340 KB of JSON; kept for 30 days on the server, a day in the
-  browser.
-- **Drawing**: one mesh, north at the back; normals from the surface under a light from the north-west at 45° (as on a
-  hillshade) plus sky light. Colours from height and slope: muted green below about 600 m, brown and ochre to about
-  2,000 m, mineral grey above, dark volcanic rock on slopes steeper than about 22–40°, deep blue at sea level. No snow is
-  drawn: the data has no snow or ice layer. *True scale* or *Heights ×2*, always labelled.
-- **What it is not**: a surface model (DSM), so heights include vegetation and buildings; no sea-floor depths (submarine
-  volcanoes, elevation below 0 in the catalogue, get a note instead of the button).
-- **Licence**: free for the general public under the Copernicus DEM licence; the view shows the notice the licence
-  requires for adapted data ("Produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space
-  GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved", and the WorldDEM-90
-  equivalent when GLO-90 is used), as given on dataspace.copernicus.eu (COP-DEM, User Obligations).
-- **Verification**: reading was checked against a synthetic tile in the same format (GDAL COG, DEFLATE with floating-point
-  predictor, 1024 px blocks, overviews) holding a known cone at Fuji: summit and the points 10 km north, south, west
-  and east came back within 10 m of the expected heights, north up and east right, reading 675 KB of the 3 MB file in
-  8 range requests. The real tiles could not be read from the development environment (no access to AWS); the bucket's
-  listing, tile names and range support were checked from the database.
-
 ## Known limits
 
 - The region list comes from the catalogue's subregions, not from the Smithsonian's Ring of Fire page (not reachable

@@ -231,20 +231,3 @@
 .mapZoom button { width: 36px; height: 36px; border: 0; border-radius: 12px; background: rgba(14, 26, 46, .82); color: #E9EDF5; cursor: pointer; display: grid; place-items: center; }
 .mapZoom button:disabled { opacity: .4; cursor: default; }
 .mapZoom button:not(:disabled):hover { background: rgba(40, 56, 86, .95); }
-
-/* Volcano terrain in 3D (VolcanoTerrain.tsx): full screen over the page and the details window (1200); below sheets. */
-.vt { position: fixed; inset: 0; z-index: 1250; display: flex; flex-direction: column; gap: 10px; background: var(--bg); overscroll-behavior: contain;
-  padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left)); }
-.vtHead { display: flex; align-items: center; gap: 10px; }
-.vtHead h2 { flex: 1; min-width: 0; margin: 0; font-size: 18px; display: flex; flex-direction: column; }
-.vtSub { font-size: 12px; font-weight: 600; color: var(--ink2); }
-.vtView { position: relative; flex: 1; min-height: 240px; border-radius: 18px; overflow: hidden; background: #0B1220; }
-.vtCanvas { position: absolute; inset: 0; }
-.vtMsg { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; padding: 20px; text-align: center; color: #D6E0F0; font-size: 14px; }
-.vtFactor { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 10px; background: rgba(11, 18, 32, .78); color: #F2F5FA; font-size: 12px; font-weight: 800; }
-.vtFoot { display: flex; flex-direction: column; gap: 6px; }
-.vtFoot > .modeSwitch { align-self: flex-start; }
-.vtInfo { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink2); }
-.vtNotice { margin: 0; font-size: 11px; line-height: 1.4; color: var(--ink2); }
-.vtBtn { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 14px; background: var(--violet-soft); color: var(--violet-text); font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
-.vtBtn :global(.ms) { font-size: 20px; }

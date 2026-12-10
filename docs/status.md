@@ -50,7 +50,8 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #249 | Map and Globe: choosing a Place in the filters zooms the map to its earthquakes and turns the globe to face them (as the desktop Overview already did); help updated in all 10 languages |
 | #249 | Me: Delete account moved to a Danger Zone section at the bottom of the page, below a dividing line (`acct.danger_zone`, 10 languages); help steps and the `me` / `delete` screenshots retaken in both themes and all languages |
 | #250 | Me: the Danger Zone title is centred between red dashed lines (replaces the grey dividing line); `me` help screenshots retaken |
-| (this PR) | Fire Ribbon: a volcano's terrain in 3D from the Copernicus DEM (from #188, reapplied onto current main): `lib/ribbon/volcano-terrain.ts`, `GET /api/science/ribbon/volcano-terrain`, `components/science/VolcanoTerrain.tsx`, opened from the volcano's details window over the page; `geotiff` 3.0.5. Tested with real tiles (Fuji, Villarrica, Mayon, Taveuni across 180°) |
+| #251 | Fire Ribbon: a volcano's terrain in 3D from the Copernicus DEM (from #188) — removed again by the next row |
+| (this PR) | Reverts #251: the volcano terrain view is taken out (owner's decision) and goes back to the backlog (see Open items) |
 
 **Android 1.4 (versionCode 7) is released** (sent for review on 6 Dec 2026), uploaded by hand in Play Console (release notes:
 `mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new
@@ -93,6 +94,10 @@ native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native cr
 - **Issue #227**: remove the push success-step logging once an iPhone registers and receives a test alert.
 - **iOS**: Apple Developer membership, then `docs/ios-setup.md` steps 2–4 (Sign in with Apple, the subscription in App
   Store Connect, the APNs key) and the App Store submission.
+- **Backlog: volcano terrain in 3D** (Fire Ribbon → a volcano's details → Terrain in 3D, Copernicus DEM, sisma+).
+  Shelved by the owner on 10 Dec 2026; not planned. The working version is commit `b507981` (#251, reapplied from #188
+  onto the current Fire Ribbon and tested with real tiles); to bring it back, revert this PR's revert commit and
+  re-run the checks. It adds `geotiff` and needs the Copernicus licence notice in the view.
 - `mobile/`: `npm install` reports 7 audit warnings (5 moderate, 1 high, 1 critical), not yet reviewed. Do not run
   `npm audit fix --force`: it can force major upgrades of the Capacitor plugins.
 - Many merged `claude/*` branches can be deleted on GitHub (the cloud sessions cannot delete branches).

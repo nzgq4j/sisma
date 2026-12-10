@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { unstable_cache } from 'next/cache';
 import { planForRequest } from '@/lib/auth';
-import { REPORT_URL, decodeMixed, weeklyReports, withReports, type VolcanoResponse, type WeeklyReport } from '@/lib/ribbon/volcanoes';
-import { catalogue } from '@/lib/ribbon/catalogue';
+import {
+  ERUPTION_URL, REPORT_URL, VOLCANO_URL, decodeMixed, eruptionHistory, ribbonVolcanoes, weeklyReports, withReports,
+  type VolcanoResponse, type WeeklyReport,
+} from '@/lib/ribbon/volcanoes';
 
 // GET /api/science/ribbon/volcanoes → the volcanoes of Science → Pacific Fire Ribbon (sisma+ only; plan checked here).
 // The Smithsonian catalogue and eruption history change rarely: downloaded at most once a day. The weekly activity
@@ -12,6 +14,14 @@ export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
 const get = (url: string) => fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(30_000) });
+
+const catalogue = unstable_cache(async () => {
+  const [v, e] = await Promise.all([get(VOLCANO_URL), get(ERUPTION_URL)]);
+  if (!v.ok || !e.ok) throw new Error(`GVP catalogue ${v.status}/${e.status}`);
+  const list = ribbonVolcanoes(await v.json(), eruptionHistory(await e.json()), new Map());
+  if (!list.length) throw new Error('GVP catalogue: no volcanoes on the ribbon');
+  return { retrieved: Date.now(), list };
+}, ['fire-ribbon-volcanoes', 'v1'], { revalidate: 86_400 });
 
 const report = unstable_cache(async () => {
   const r = await get(REPORT_URL);

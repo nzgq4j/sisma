@@ -41,8 +41,6 @@ import styles from './ribbon.module.css';
 const Ribbon3D = dynamic(() => import('./Ribbon3D'), { ssr: false });
 /** The linked map (world outlines and d3-geo), loaded with the data. */
 const RibbonMap = dynamic(() => import('./RibbonMap'), { ssr: false });
-/** A volcano's terrain in 3D (Copernicus DEM), loaded only when someone opens it. */
-const VolcanoTerrain = dynamic(() => import('./VolcanoTerrain'), { ssr: false });
 /** 3D window widths, km: from 100 km (close up; the terrain grid is 10 km) to 3,200 km. */
 const SPANS = [100, 200, 400, 800, 1600, 3200];
 const SPAN_DEFAULT = 1600;
@@ -583,8 +581,6 @@ function Key({ volcanoes, terrain, relief }: { volcanoes: boolean; terrain: Terr
  * full-screen view and the Controls panel can't hide it): bottom right on wide screens, across the bottom on phones.
  * It doesn't block the page: the ribbon and the map stay usable, and picking another dot updates it. Escape or ✕ closes.
  */
-const noop = () => {};
-
 function DetailWindow({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
   const close = useRef(onClose);
   useEffect(() => { close.current = onClose; });
@@ -641,8 +637,6 @@ function Detail({ q, onClose, when }: { q: RibbonQuake; onClose: () => void; whe
 
 function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }) {
   const { m, nf, locale } = useT();
-  const [terrain, setTerrain] = useState(false);
-  const closeTerrain = useCallback(() => setTerrain(false), []);
   const k = m.ribbon;
   const dist = useDistance();
   const f2 = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
@@ -666,8 +660,7 @@ function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }
     [k.v_number, String(v.n)],
   ];
   return (
-    // While the terrain view is open, Escape closes only that view (VolcanoTerrain handles it), not these details.
-    <DetailWindow title={v.name} onClose={terrain ? noop : onClose}>
+    <DetailWindow title={v.name} onClose={onClose}>
       <div className={styles.detailHead}>
         <Tri colour={VOLCANO_COLOURS[v.status]} size={14} />
         <h2>{v.name}</h2>
@@ -680,11 +673,6 @@ function VolcanoDetail({ v, onClose }: { v: RibbonVolcano; onClose: () => void }
           {v.report.sources && <p className={styles.reportSrc}>{k.v_sources.replace('{s}', v.report.sources)}</p>}
         </div>
       ) : <p className={styles.reportNote}>{v.status === 'unknown' ? k.v_unknown_note : k.v_no_report}</p>}
-      {v.elevation !== null && v.elevation < 0
-        ? <p className={styles.reportNote}>{k.vt_under}</p>
-        : <button type="button" className={styles.vtBtn} onClick={() => setTerrain(true)}><span className="ms" aria-hidden="true">landscape</span>{k.vt_open}</button>}
-      {/* Full screen over everything, the details included: rendered on the page body, not inside the details window. */}
-      {terrain && createPortal(<VolcanoTerrain n={v.n} name={v.name} onClose={closeTerrain} />, document.body)}
       <dl>
         {rows.map(([a, b]) => <div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}
       </dl>
