@@ -1,0 +1,52 @@
+# Deletes claude/* branches once their pull request is merged (cloud sessions cannot delete branches themselves).
+# - pull_request closed + merged: deletes that pull request's branch, if it still points at the merged commit.
+# - push to main that changes this file, or a manual run: deletes every claude/* branch whose head is exactly the head
+#   of a merged pull request (so branches with later, unmerged commits and closed-unmerged branches are kept).
+name: Prune merged branches
+
+on:
+  pull_request:
+    types: [closed]
+  push:
+    branches: [main]
+    paths: ['.github/workflows/prune-branches.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' || (github.event.pull_request.merged && github.event.pull_request.head.repo.full_name == github.repository)
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const prefix = 'claude/';
+            async function prune(ref, sha) {
+              if (!ref.startsWith(prefix)) return;
+              let head;
+              try { head = (await github.rest.repos.getBranch({ owner, repo, branch: ref })).data.commit.sha; }
+              catch { return; } // already gone
+              if (head !== sha) { core.info(`kept ${ref}: has commits after the merge`); return; }
+              const open = await github.rest.pulls.list({ owner, repo, state: 'open', head: `${owner}:${ref}` });
+              if (open.data.length) { core.info(`kept ${ref}: open pull request`); return; }
+              await github.rest.git.deleteRef({ owner, repo, ref: `heads/${ref}` });
+              core.info(`deleted ${ref}`);
+            }
+            if (context.eventName === 'pull_request') {
+              const pr = context.payload.pull_request;
+              await prune(pr.head.ref, pr.head.sha);
+              return;
+            }
+            const merged = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'closed', per_page: 100 });
+            const seen = new Set();
+            for (const pr of merged) {
+              if (!pr.merged_at || seen.has(pr.head.ref)) continue;
+              seen.add(pr.head.ref);
+              // The newest merged pull request for a branch comes first (list is newest first).
+              await prune(pr.head.ref, pr.head.sha);
+            }

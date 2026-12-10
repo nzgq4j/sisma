@@ -52,7 +52,8 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #250 | Me: the Danger Zone title is centred between red dashed lines (replaces the grey dividing line); `me` help screenshots retaken |
 | #251 | Fire Ribbon: a volcano's terrain in 3D from the Copernicus DEM (from #188) — removed again by the next row |
 | #252 | Reverts #251: the volcano terrain view is taken out (owner's decision) and goes back to the backlog (see Open items) |
-| (this PR) | Website footer: the app logo beside a larger sisma.io (22 px), linking to the top (home) or the home page (Privacy, Terms, Data sources) |
+| #253 | Website footer: the app logo beside a larger sisma.io (22 px), linking to the top (home) or the home page (Privacy, Terms, Data sources) |
+| (this PR) | `.github/workflows/prune-branches.yml`: deletes merged `claude/*` branches (all of them once when this lands, then each one when its pull request merges); branches with later commits, open pull requests or unmerged pull requests are kept |
 
 **Android 1.4 (versionCode 7) is released** (sent for review on 6 Dec 2026), uploaded by hand in Play Console (release notes:
 `mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new
@@ -101,7 +102,8 @@ native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native cr
   re-run the checks. It adds `geotiff` and needs the Copernicus licence notice in the view.
 - `mobile/`: `npm install` reports 7 audit warnings (5 moderate, 1 high, 1 critical), not yet reviewed. Do not run
   `npm audit fix --force`: it can force major upgrades of the Capacitor plugins.
-- Many merged `claude/*` branches can be deleted on GitHub (the cloud sessions cannot delete branches: the session proxy refuses both the API call and a deleting push with HTTP 403; delete them from the Mac with `gh`). Turning on Settings → General → "Automatically delete head branches" stops new ones piling up.
+- Merged `claude/*` branches are deleted by the Prune merged branches workflow (`.github/workflows/prune-branches.yml`); cloud
+  sessions cannot delete branches or change repository settings themselves (the session proxy refuses with HTTP 403).
 
 ## Working on the Android app locally (Windows, Android Studio)
 
