@@ -68,8 +68,12 @@
 .largest b { font-weight: 800; min-width: 40px; }
 .largest span { color: var(--ink2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .source { margin: 0; font-size: 12px; color: var(--ink2); text-wrap: pretty; }
-.camSeg { margin: 0 16px 8px; }
-.view3d { position: relative; height: min(440px, 62vh); background: #0B1220; }
+/* The 3D view fits above the collapsed Controls card, so the card never has to cover it: phones and tablets (app bar,
+   bottom navigation, card), narrower desktops (card 16 px from the bottom); docked from 1280 px (see the dashboard). */
+.view3d { position: relative; container-type: inline-size; background: #0B1220;
+  height: clamp(240px, calc(100dvh - 56px - 80px - env(safe-area-inset-bottom) - 84px - 24px), 440px); }
+@media (min-width: 1024px) { .view3d { height: clamp(260px, calc(100dvh - 84px - 16px - 48px), 440px); } }
+@media (min-width: 1280px) { .view3d { height: min(440px, 62vh); } }
 .host3d { position: absolute; inset: 0; }
 .host3d canvas { display: block; }
 .overlay3d { position: absolute; left: 12px; bottom: 10px; margin: 0; padding: 4px 10px; border-radius: 10px; background: rgba(11, 18, 32, .85); color: #E6EDF8; font-size: 12px; font-weight: 600; pointer-events: none; }
@@ -85,16 +89,24 @@
 .shareBtn { align-self: flex-start; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 16px; border-radius: 22px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .shareBtn :global(.ms) { font-size: 20px; color: var(--violet-text); }
 .shareBtn:hover { border-color: var(--violet); }
-/* 3D tools, top left (the compass is top right): Turn / Move for a one-finger or left-button drag, and Reset view. */
-.tools3d { position: absolute; top: 10px; left: 10px; display: flex; gap: 8px; align-items: center; }
-.dragSeg { display: flex; padding: 0; border-radius: 24px; background: rgba(11, 18, 32, .82); border: 1px solid rgba(190, 205, 230, .35); }
-.dragSeg button { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; gap: 4px; padding: 0 12px 0 9px; border: 0; border-radius: 22px; background: transparent; color: #C9D4E6; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
-.dragSeg button :global(.ms) { font-size: 18px; }
-.dragSeg button[aria-checked='true'] { background: #E6EDF8; color: #0B1220; }
-.dragSeg button:disabled { opacity: .4; cursor: default; }
-.reset3d { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid rgba(190, 205, 230, .35); background: rgba(11, 18, 32, .82); color: #E6EDF8; cursor: pointer; }
-.reset3d :global(.ms) { font-size: 22px; }
-@media (hover: hover) { .dragSeg button:not(:disabled):not([aria-checked='true']):hover, .reset3d:hover { color: #FFFFFF; background-color: rgba(60, 72, 96, .9); } }
+/* 3D tools on the view. Top left: the three views, Move (what a drag does) and Reset view; they wrap clear of the right
+   group on narrow views. Top right: search and full screen, the compass below. Labels show from 760 px of view width. */
+.tools3d { position: absolute; top: 10px; left: 10px; max-width: calc(100% - 124px); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.toolsRight3d { position: absolute; top: 10px; right: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.toolPair { display: flex; gap: 6px; }
+.camSeg3d { display: flex; border-radius: 23px; background: rgba(11, 18, 32, .82); border: 1px solid rgba(190, 205, 230, .35); }
+.camSeg3d button, .tool3d { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; padding: 0 10px;
+  border: 0; border-radius: 22px; background: transparent; color: #C9D4E6; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.tool3d { border: 1px solid rgba(190, 205, 230, .35); background: rgba(11, 18, 32, .82); color: #E6EDF8; }
+.camSeg3d button :global(.ms), .tool3d :global(.ms) { font-size: 20px; }
+.camSeg3d button[aria-selected='true'], .tool3d[aria-pressed='true'] { background: #E6EDF8; color: #0B1220; }
+.tool3d:disabled { opacity: .45; cursor: default; }
+.toolText { display: none; }
+@container (min-width: 760px) { .toolText { display: inline; } .camSeg3d button, .tool3d:has(.toolText) { padding: 0 14px 0 11px; } }
+@media (hover: hover) {
+  .camSeg3d button:not([aria-selected='true']):hover, .tool3d:not(:disabled):not([aria-pressed='true']):hover { color: #FFFFFF; background-color: rgba(60, 72, 96, .9); }
+}
+.toolsRight3d .compass { position: relative; top: auto; right: auto; }
 .compass { position: absolute; top: 10px; right: 10px; width: 56px; height: 56px; border-radius: 50%; background: rgba(11, 18, 32, .82); border: 1px solid rgba(190, 205, 230, .35); pointer-events: none; }
 .compass svg { position: absolute; inset: 0; width: 56px; height: 56px; }
 .compass span { position: absolute; left: 50%; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; line-height: 1; color: #FF8A7E; }
@@ -121,6 +133,11 @@
 .clock span { font-size: 12px; color: var(--ink2); }
 /* The time and count always stay on one line each, so the player never changes height while it plays. */
 .clock b, .clock span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clock span { font-variant-numeric: tabular-nums; }
+/* Hidden copies of the longest time and count: they give the clock one width for the whole playback, so the timeline
+   beside it stays still. No height, never seen or read. */
+.clockSizer { display: flex; flex-direction: column; height: 0; overflow: hidden; visibility: hidden; }
+.clockSizer b, .clockSizer span { overflow: visible; }
 .scrub { width: 100%; min-height: 32px; accent-color: #B26A00; }
 .scrubEnds { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--ink2); margin-top: -6px; }
 
@@ -217,8 +234,8 @@
 .dash, .dashTop, .dashMain, .dashSide { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .mapCell { display: flex; flex-direction: column; gap: 4px; }
 /* Desktop (the side navigation from 1024 px): the page uses the width beside the navigation. Up to 1279 px the column
-   stays as it was; from 1280 px it becomes a dashboard: the ribbon view across the top, the map and analysis below on
-   the left, the key, the selection and the lists in a narrower column on the right, each in its own card. */
+   stays as it was; from 1280 px it becomes a dashboard: the ribbon views, then the map and analysis, on the left; the
+   docked Controls card, the key, the selection and the lists in a narrower column on the right, each in its own card. */
 @media (min-width: 1024px) {
   .page { padding: 24px 28px 40px; max-width: 820px; margin: 0 auto; box-sizing: border-box; width: 100%; }
 }
@@ -226,7 +243,11 @@
   .page { max-width: 1680px; }
   .dashSection { background: transparent; padding: 0; }
   .dash { display: grid; grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
-  .dashTop { grid-column: 1 / -1; }
+  /* The views and, under them, the map and analysis on the left; the docked Controls card, the key, the selection and
+     the lists on the right, beside the views. */
+  .dashTop { grid-column: 1; grid-row: 1; }
+  .dashMain { grid-column: 1; grid-row: 2; }
+  .dashSide { grid-column: 2; grid-row: 1 / span 2; }
   .tile { background: var(--surface); border-radius: 22px; padding: 16px; }
   .dashSide { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; }
   /* Inside full screen the parts keep the plain look. */

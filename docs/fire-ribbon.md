@@ -223,10 +223,12 @@ The trench is on the left (Pacific) side of the route except at Papua New Guinea
 lies on the other side.
 
 **Relief modes** (brief §5): *True scale* uses the depth axis's scale for heights too (1 km of height = 1 km of depth);
-*Exaggerated ×10* multiplies land heights (above sea level) by 10; the sea floor stays at true scale, like earthquake
-depths, so the stretch never draws an earthquake above the sea floor (`reliefHeight`, lib/ribbon/shared.ts; profile, 3D
-and share card, whose land factor is ×20). Until 10 December 2026 the sea floor was stretched too, which put shallow
-subduction earthquakes above a trench drawn 70 km deep. The factor is written on the chart ("Land ×10") and in the key.
+*Exaggerated ×10* multiplies heights by 10. In the profile that includes the sea floor, so the trenches show (at true
+scale a 7 km trench is about 3 px on the 700 km axis); the factor is written on the chart ("Heights ×10") and the key
+says heights and sea-floor depths are stretched. The 3D view and the share card (land ×20) stretch land only and keep
+the sea floor at true scale (`reliefHeight`, lib/ribbon/shared.ts), so a shallow earthquake is never drawn above a
+trench surface stretched to 70 km; their key line (key_relief_3d) says so. The profile went land-only too on
+10 December 2026 (#255) and had its sea floor stretch restored the same day, because the trenches disappeared.
 Earthquake depths always use the depth axis and are never adjusted for the terrain above them. Depth reference:
 terrain is relative to EGM2008; USGS depths may be relative to the geoid, mean sea level or the stations' average
 height (see Earthquakes); the chart draws both from one sea-level line and says so.
@@ -253,12 +255,31 @@ with the Pacific side beyond), *Cross-section* (orthographic, looking along the 
 behind the arc on the right, as seen facing the direction of travel) and *From above* (orthographic: a map turned so the
 route runs left to right, which puts the Pacific side at the top). The scene places the left of the route (+y) at −Z,
 because Three.js is right-handed; until 27 November 2026 it was at +Z, which drew every window as a mirror image (for
-example the Pacific east of the Andes). Drag to turn, pinch or scroll to zoom. **Turn / Move** (top left of the view) sets what a one-finger or left-button
-drag does; with Move it slides the block (From above it always slides, Turn is disabled there). Two fingers, the right
-button and Shift-drag slide it in Turn mode too; in Move mode the right button turns. **Reset view** (beside it) puts
-the camera back where the chosen view starts.
+example the Pacific east of the Andes). Drag to turn, pinch or scroll to zoom.
+
+**Toolbar on the view** (no heading row above it): top left, the three views as icon buttons (their names show beside
+the icons when the view is at least 760 px wide), **Move** and **Reset view**; top right, **Search** and **Full screen**
+(in full screen these stay in the full-screen bar), with the compass below them. Every button is 44 px. **Move** sets what a
+one-finger or left-button drag does: off it turns the block, on it slides it (From above always slides, so Move is
+disabled there). Two fingers, the right button and Shift-drag slide when turning; with Move on the right button turns.
+**Reset view** puts the camera back where the chosen view starts, after stopping any glide left from a drag.
+
+**Framing** (`lib/ribbon/frame.ts`, tested): each view starts framed on the earthquakes in the window rather than the
+whole 700 km block: the 2nd to 98th percentile along the route (4% margin, at least 35% of the window), from the
+deepest (98th percentile, at least 60 km, plus 15 km) up to the exaggerated land, volcano cones and labels, and across
+from the 2nd to 98th percentile including the route line (±30 km, at least 300 km). Fewer than 3 earthquakes in the
+window: the whole block. In history mode it frames all of the range's earthquakes, not only those already played, so
+the camera doesn't move as they appear. *Angled* moves the camera as close as fits every corner of that box;
+*Cross-section* and *From above* fit it to the view. In those two flat views markers, cones and labels shrink by the
+same factor as the framing (to no less than 35%), so they keep about the size they have in the whole block. Region
+names show only in *Angled* (in the cross-section they would all fall on one spot, and from above they lie over the
+earthquakes); depth labels are hidden from above.
 Tapping a sphere or cone opens the same detail card as the profile. ◀ ▶ move half a window along the route; the region
 picker and the lists move both views.
+Until the person picks a stretch (◀ ▶, the region picker, search or a list), the window is centred on the largest
+earthquake of the live period, or in history of the whole range, not of the earthquakes played so far: it used to
+follow the largest one shown, so pressing Play moved the window, reloaded the terrain and reset the camera each time a
+larger earthquake appeared.
 
 **Terrain grid**: built on the database like step 3 (`supabase/migrations/*_ribbon_terrain_grid.sql`).
 `make_grid_pieces()` splits the route into stretches of up to 250 km with a 720 km band either side (272 pieces, every
@@ -343,7 +364,7 @@ the ribbon is ringed on the map. The band is drawn on a sphere from route.json (
 WGS84 transform across the corridor and 6 km along the route (tested), which is fine for drawing; event positions on
 the ribbon always come from the WGS84 transform.
 
-**Search** (magnifier next to Profile / 3D): volcanoes by name (accents and case ignored, names starting with the text
+**Search** (magnifier next to Profile / 3D; in 3D on the view's toolbar): volcanoes by name (accents and case ignored, names starting with the text
 first; the 681 catalogue volcanoes on the route), earthquakes by place text or exact USGS id, or by magnitude ("6",
 "M6", "6+" = that magnitude and above), largest first. It searches the earthquakes loaded (live: the period and filter;
 history: the whole range, ignoring the depth and region filters). Picking a result selects it, shows its layer, moves
@@ -380,7 +401,9 @@ the play head and trail); nothing is modelled or forecast.
 ## Controls card
 
 All the selectors are in a pull-up card pinned above the bottom navigation (16 px from the bottom on
-desktop), so the ribbon follows the title directly. Collapsed, the card shows its title, the number of earthquakes
+desktop), so the ribbon follows the title directly. On screens 1280 px and wider the card sits open in the right-hand
+column instead (`PullPanel` `docked`), above the key, so it never covers the views; there the views fill the left column.
+On narrower screens the 3D view's height is set so the whole view fits above the collapsed card. Collapsed, the card shows its title, the number of earthquakes
 shown and a one-line summary (for example "Live · 30 days · M2.5+ · Profile"); tap or drag it up to open it (half or
 nearly full height), drag it down or double-tap away from its controls to close it; picking a region closes it. It is
 the app's shared pull-up card (`components/stage/PullPanel.tsx`, extracted from the Map / Globe / Feed filter panel,
@@ -395,7 +418,7 @@ option. The playback details (range, found / on the ribbon, retrieved, catalogue
 ⓘ button in the player; loading and errors stay in the card. The player puts the timeline to the right of the time
 (below it on screens narrower than 600 px). The time and the count always stay on one line, so the player never changes height while it
 plays; on phones the time's size follows its column (17 px at most, smaller on narrow phones), and on screens up to 360 px
-the play and info buttons are smaller. The play controls in history mode, search, full screen and the 3D camera stay with the ribbon.
+the play and info buttons are smaller. The play controls in history mode, search, full screen and the 3D view's buttons stay with the ribbon.
 
 ## Verification
 

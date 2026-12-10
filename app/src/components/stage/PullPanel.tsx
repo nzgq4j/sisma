@@ -5,6 +5,7 @@
 // them. Like every selector (components/Sheet.tsx) it closes (collapses) on a swipe down (from the strip, or from the
 // content while it is scrolled to the top) and on a double tap away from its controls. `fixed` pins it above the bottom
 // navigation for scrolling pages instead of the bottom of a map stage. The snap can be controlled by the parent.
+// `docked` shows it as a plain card in the page flow, always open, with no handle (Fire Ribbon on wide screens).
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import styles from './panel.module.css';
 
@@ -19,8 +20,8 @@ const INTERACTIVE = 'button, a, input, select, textarea, label, summary, [role="
 /** App bar height on phones: a fixed panel opens at most to just below it. */
 const APP_BAR = 56;
 
-export function PullPanel({ fixed = false, className, label, icon, title, count, line, expand, collapse, children, outside, snap: snapIn, onSnap }: {
-  fixed?: boolean; className?: string;
+export function PullPanel({ fixed = false, docked = false, className, label, icon, title, count, line, expand, collapse, children, outside, snap: snapIn, onSnap }: {
+  fixed?: boolean; docked?: boolean; className?: string;
   /** Accessible name of the card. */
   label: string; icon: string; title: string; count?: ReactNode; line: ReactNode;
   /** Labels of the handle (for keyboards and screen readers). */
@@ -135,6 +136,16 @@ export function PullPanel({ fixed = false, className, label, icon, title, count,
   }, []);
 
   const h = drag ?? heightOf(snap);
+  if (docked) return (
+    <section ref={ref} className={[styles.docked, className].filter(Boolean).join(' ')} aria-label={label}>
+      <div className={styles.head}>
+        <span className={styles.title}><span className="ms" aria-hidden="true">{icon}</span>{title}</span>
+        {count !== undefined && <span className={styles.count}>{count}</span>}
+      </div>
+      <div ref={bodyRef} className={styles.dockedBody}>{children}</div>
+      {outside}
+    </section>
+  );
   return (
     <section ref={ref} data-filter-panel="" className={[styles.sheet, fixed && styles.fixed, className, drag !== null && styles.dragging].filter(Boolean).join(' ')} style={{ height: h }} aria-label={label}>
       <div className={styles.grip} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
