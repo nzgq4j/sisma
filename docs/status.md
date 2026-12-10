@@ -49,7 +49,8 @@ recently, what is still open, and how work is done here. Update it when somethin
 | #248 | Front page: Open the app, Google Play and Product Hunt in one row |
 | #249 | Map and Globe: choosing a Place in the filters zooms the map to its earthquakes and turns the globe to face them (as the desktop Overview already did); help updated in all 10 languages |
 | #249 | Me: Delete account moved to a Danger Zone section at the bottom of the page, below a dividing line (`acct.danger_zone`, 10 languages); help steps and the `me` / `delete` screenshots retaken in both themes and all languages |
-| (this PR) | Me: the Danger Zone title is centred between red dashed lines (replaces the grey dividing line); `me` help screenshots retaken |
+| #250 | Me: the Danger Zone title is centred between red dashed lines (replaces the grey dividing line); `me` help screenshots retaken |
+| (this PR) | Fire Ribbon: a volcano's terrain in 3D from the Copernicus DEM (from #188, reapplied onto current main): `lib/ribbon/volcano-terrain.ts`, `GET /api/science/ribbon/volcano-terrain`, `components/science/VolcanoTerrain.tsx`, opened from the volcano's details window over the page; `geotiff` 3.0.5. Tested with real tiles (Fuji, Villarrica, Mayon, Taveuni across 180°) |
 
 **Android 1.4 (versionCode 7) is released** (sent for review on 6 Dec 2026), uploaded by hand in Play Console (release notes:
 `mobile/store/release-notes-1.4.txt`). Next releases can use `mobile/store/play-release.mjs` (see the "Releasing a new
@@ -92,7 +93,6 @@ native libraries' symbol tables (`ndk.debugSymbolLevel`), for readable native cr
 - **Issue #227**: remove the push success-step logging once an iPhone registers and receives a test alert.
 - **iOS**: Apple Developer membership, then `docs/ios-setup.md` steps 2–4 (Sign in with Apple, the subscription in App
   Store Connect, the APNs key) and the App Store submission.
-- **PR #188** (volcano terrain): waiting for the owner's test.
 - `mobile/`: `npm install` reports 7 audit warnings (5 moderate, 1 high, 1 critical), not yet reviewed. Do not run
   `npm audit fix --force`: it can force major upgrades of the Capacitor plugins.
 - Many merged `claude/*` branches can be deleted on GitHub (the cloud sessions cannot delete branches).
