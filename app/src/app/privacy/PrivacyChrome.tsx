@@ -26,7 +26,10 @@ export function PrivacyChrome({ updated, children, doc = 'privacy' }: { updated:
       </main>
       <footer className={site.footer}>
         <div className={site.footerInner}>
-          <span className={site.footerMark}>sisma<span>.io</span></span>
+          <Link href="/" className={site.footerBrand}>
+            <LogoMark size={36} fixed />
+            <span className={site.footerMark}>sisma<span>.io</span></span>
+          </Link>
           <p className={site.footerText}>{w.warning}</p>
           <Link href="/sources" className={site.footerLink}>{m.data_sources}</Link>
           <Link href="/privacy" className={site.footerLink}>{w.privacy}</Link>
