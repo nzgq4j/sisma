@@ -276,6 +276,10 @@ names show only in *Angled* (in the cross-section they would all fall on one spo
 earthquakes); depth labels are hidden from above.
 Tapping a sphere or cone opens the same detail card as the profile. ◀ ▶ move half a window along the route; the region
 picker and the lists move both views.
+Until the person picks a stretch (◀ ▶, the region picker, search or a list), the window is centred on the largest
+earthquake of the live period, or in history of the whole range, not of the earthquakes played so far: it used to
+follow the largest one shown, so pressing Play moved the window, reloaded the terrain and reset the camera each time a
+larger earthquake appeared.
 
 **Terrain grid**: built on the database like step 3 (`supabase/migrations/*_ribbon_terrain_grid.sql`).
 `make_grid_pieces()` splits the route into stretches of up to 250 km with a 720 km band either side (272 pieces, every

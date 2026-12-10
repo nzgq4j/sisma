@@ -231,8 +231,15 @@ export function FireRibbonPage() {
   const active = useMemo(() => volcanoes.filter(reported)
     .sort((a, b) => STATUS_ORDER.indexOf(a.status) - STATUS_ORDER.indexOf(b.status) || a.x - b.x), [volcanoes]);
   const largest = useMemo(() => [...quakes].filter(q => q.mag !== null).sort((a, b) => (b.mag ?? 0) - (a.mag ?? 0)).slice(0, 8), [quakes]);
+  /** Where the 3D window goes until the person picks one: the largest earthquake of the live period, or in history of the
+   *  whole range (not only those played so far, so the window and camera stay put while it plays). */
+  const anchorX = useMemo(() => {
+    let best: RibbonQuake | null = null;
+    for (const q of history ? hAll : liveQuakes) if (q.mag !== null && (!best || q.mag > (best.mag ?? 0))) best = q;
+    return best?.x ?? null;
+  }, [history, hAll, liveQuakes]);
   /** The 3D window: chosen by the person, else around the largest earthquake (else Japan). */
-  const win3 = win ?? { centre: largest[0]?.x ?? ((st.s === 'ready' ? st.d.regions.find(r => r.group === 'japan')?.x0 : undefined) ?? 23000) + 400, span: SPAN_DEFAULT };
+  const win3 = win ?? { centre: anchorX ?? ((st.s === 'ready' ? st.d.regions.find(r => r.group === 'japan')?.x0 : undefined) ?? 23000) + 400, span: SPAN_DEFAULT };
   const now = useMinute();
   /** Selects an earthquake from the map or search: shows the layer, moves both views to it, and in history mode makes
    * sure it is on screen (play head at or after its time, no depth or region filter hiding it). */
