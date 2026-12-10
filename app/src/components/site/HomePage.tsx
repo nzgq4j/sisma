@@ -203,7 +203,10 @@ export function Home({ inDepth }: { inDepth: InDepthTeasers }) {
       <footer className={styles.footer}>
         <div className={`${styles.footerInner} ${styles.footerStack}`}>
           <div className={styles.footerRow}>
-            <span className={styles.footerMark}>sisma<span>.io</span></span>
+            <a href="#top" className={styles.footerBrand}>
+              <LogoMark size={36} fixed />
+              <span className={styles.footerMark}>sisma<span>.io</span></span>
+            </a>
             <SocialLinks label={w.follow} />
           </div>
           <div className={styles.footerRow}>
