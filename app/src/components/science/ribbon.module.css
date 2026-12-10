@@ -121,6 +121,11 @@
 .clock span { font-size: 12px; color: var(--ink2); }
 /* The time and count always stay on one line each, so the player never changes height while it plays. */
 .clock b, .clock span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.clock span { font-variant-numeric: tabular-nums; }
+/* Hidden copies of the longest time and count: they give the clock one width for the whole playback, so the timeline
+   beside it stays still. No height, never seen or read. */
+.clockSizer { display: flex; flex-direction: column; height: 0; overflow: hidden; visibility: hidden; }
+.clockSizer b, .clockSizer span { overflow: visible; }
 .scrub { width: 100%; min-height: 32px; accent-color: #B26A00; }
 .scrubEnds { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--ink2); margin-top: -6px; }
 

@@ -3,7 +3,7 @@
 // from GET /api/science/ribbon/history (USGS ComCat; sisma+) and plays them back on the same profile and 3D views as
 // the live data: a play head moves through the range and the views show the earthquakes up to it, fading with age.
 // The controls, status and frame are drawn in amber so a historical view is never mistaken for live monitoring.
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useT } from '@/i18n/I18nProvider';
 import { useAccount } from '@/components/Account';
 import { Sheet, SheetOptions } from '@/components/Sheet';
@@ -157,9 +157,11 @@ export function HistoryControls({ preset, range, setRange, depth, setDepth, now 
 }
 
 /** Play / pause, the timeline, the time shown, speed and trail. */
-export function Player({ from, to, head, setHead, playing, play, pause, speed, setSpeed, trail, setTrail, shown, when, onInfo }: {
+export function Player({ from, to, head, setHead, playing, play, pause, speed, setSpeed, trail, setTrail, shown, total, when, onInfo }: {
   from: number; to: number; head: number; setHead: (t: number) => void; playing: boolean; play: () => void; pause: () => void;
-  speed: number; setSpeed: (s: number) => void; trail: Trail; setTrail: (t: Trail) => void; shown: number; when: Intl.DateTimeFormat;
+  speed: number; setSpeed: (s: number) => void; trail: Trail; setTrail: (t: Trail) => void; shown: number;
+  /** The most earthquakes the count can show (all those loaded), to size it. */
+  total: number; when: Intl.DateTimeFormat;
   /** Opens the playback information (what was searched, what was found, the catalogue's limits). */
   onInfo: () => void;
 }) {
@@ -168,6 +170,13 @@ export function Player({ from, to, head, setHead, playing, play, pause, speed, s
   const [open, setOpen] = useState<null | 'speed' | 'trail'>(null);
   // The slider runs 0…1000 over the range (raw times in ms are too large for a range input to step through reliably).
   const span = Math.max(1, to - from), pos = Math.round(((head - from) / span) * 1000);
+  // The time and count keep one width while playing, so the timeline beside them doesn't move: hidden copies of the
+  // longest forms (every month, a two-digit day, morning and evening two-digit hours; the full count) size the column.
+  const widest = useMemo(() => {
+    const out: string[] = [];
+    for (let mo = 0; mo < 12; mo++) for (const h of [10, 22]) out.push(when.format(new Date(2026, mo, 28, h, 58)));
+    return [...new Set(out)];
+  }, [when]);
   return (
     <div className={styles.player}>
       {/* Play, the time shown, the timeline (to the right of the time on wide screens, below it on phones), info. */}
@@ -178,6 +187,10 @@ export function Player({ from, to, head, setHead, playing, play, pause, speed, s
         <div className={styles.clock} aria-live={playing ? 'off' : 'polite'}>
           <b>{when.format(head)}</b>
           <span>{k.h_shown.replace('{n}', nf.format(shown))}</span>
+          <span className={styles.clockSizer} aria-hidden="true">
+            {widest.map(w => <b key={w}>{w}</b>)}
+            <span>{k.h_shown.replace('{n}', nf.format(Math.max(total, shown)))}</span>
+          </span>
         </div>
         <div className={styles.scrubBox}>
           <input className={styles.scrub} type="range" min={0} max={1000} step={1} value={pos} aria-label={k.h_timeline}

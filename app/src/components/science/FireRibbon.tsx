@@ -309,7 +309,7 @@ export function FireRibbonPage() {
               <div className={`${styles.dashTop} ${styles.tile}`}>
               {history && hst.s === 'ready' && (
                 <Player from={hst.d.from} to={hst.d.to} head={pb.head} setHead={pb.setHead} playing={pb.playing} play={pb.play} pause={pb.pause}
-                  speed={pb.speed} setSpeed={pb.setSpeed} trail={trail} setTrail={setTrail} shown={hShown.length} when={when} onInfo={() => setChoice('info')} />
+                  speed={pb.speed} setSpeed={pb.setSpeed} trail={trail} setTrail={setTrail} shown={hShown.length} total={hAll.length} when={when} onInfo={() => setChoice('info')} />
               )}
               <div className={full ? styles.full : styles.viewArea} role={full ? 'dialog' : undefined} aria-modal={full || undefined} aria-label={full ? k.h1 : undefined}>
               <div className={styles.viewBar}>
